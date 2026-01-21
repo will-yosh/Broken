@@ -83,7 +83,7 @@ export default function Editor() {
       </aside>
 
       {/* Main content */}
-      <div className="flex min-h-0 flex-1 gap-2.5 p-2.5">
+      <div className="flex min-h-0 flex-1 gap-2.5 p-2.5 overflow-x-auto">
         {/* Chat pane */}
         <div className="flex w-[380px] shrink-0 flex-col rounded-lg bg-background shadow-sm border border-border/50 overflow-hidden">
           {/* Chat header */}
@@ -106,7 +106,7 @@ export default function Editor() {
         </div>
 
         {/* Editor pane */}
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col rounded-lg bg-background shadow-sm border border-border/50 overflow-hidden">
+        <div className="flex min-h-0 min-w-[600px] flex-1 flex-col rounded-lg bg-background shadow-sm border border-border/50 overflow-hidden">
           {/* Editor header */}
           <header className="flex items-center justify-between px-4 pt-3 pb-2">
             <div className="flex items-center gap-1.5">
@@ -138,7 +138,7 @@ export default function Editor() {
             </div>
 
             {/* Formatting toolbar */}
-            <div className="flex h-[52px] min-h-[52px] items-center rounded-lg bg-[var(--bg-component)] px-2">
+            <div className="flex h-[52px] min-h-[52px] items-center rounded-lg bg-[var(--bg-component)] px-2 overflow-x-auto">
               {/* Style dropdown */}
               <button className="flex w-[107px] items-center gap-0.5 py-1.5 pl-2 pr-1.5 text-sm hover:bg-muted rounded">
                 <span className="flex-1">Paragraph</span>
