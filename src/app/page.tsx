@@ -33,7 +33,7 @@ export default function Editor() {
   return (
     <div className="flex h-screen overflow-hidden bg-[var(--bg-subtle)]">
       {/* Sidebar */}
-      <aside className="flex w-[68px] shrink-0 flex-col justify-between py-2.5">
+      <aside className="flex w-[68px] shrink-0 flex-col items-center justify-between py-2.5">
         <div className="flex flex-col items-center gap-4">
           {/* Logo */}
           <div className="flex h-[56px] items-center justify-center">
