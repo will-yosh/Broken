@@ -46,7 +46,7 @@ export default function Editor() {
           </div>
 
           {/* Create button */}
-          <button className="flex size-9 items-center justify-center rounded-md border border-border bg-background">
+          <button className="flex size-9 items-center justify-center rounded-md border border-border bg-background hover:bg-black/5">
             <IconPlusLarge size={16} />
           </button>
 
@@ -55,23 +55,23 @@ export default function Editor() {
             <button className="flex size-9 items-center justify-center rounded-md bg-[var(--neutral-200)]">
               <IconHomeOpen size={16} />
             </button>
-            <button className="relative flex size-9 items-center justify-center rounded-md hover:bg-muted">
+            <button className="relative flex size-9 items-center justify-center rounded-md hover:bg-black/10">
               <IconInboxEmpty size={16} className="text-muted-foreground" />
               <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-[#409DA5]" />
             </button>
-            <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+            <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
               <IconToolbox size={16} className="text-muted-foreground" />
             </button>
-            <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+            <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
               <IconSquareCursor size={16} className="text-muted-foreground" />
             </button>
-            <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+            <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
               <IconClock size={16} className="text-muted-foreground" />
             </button>
-            <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+            <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
               <IconFolder1 size={16} className="text-muted-foreground" />
             </button>
-            <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+            <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
               <IconLibrary size={16} className="text-muted-foreground" />
             </button>
           </nav>
@@ -79,10 +79,10 @@ export default function Editor() {
 
         {/* Bottom nav */}
         <div className="flex flex-col items-center gap-1">
-          <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+          <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
             <IconSettingsSliderHor size={16} className="text-muted-foreground" />
           </button>
-          <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+          <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
             <IconCircleQuestionmark size={16} className="text-muted-foreground" />
           </button>
         </div>
