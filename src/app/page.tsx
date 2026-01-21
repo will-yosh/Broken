@@ -19,10 +19,12 @@ import { IconBold } from "@central-icons-react/round-outlined-radius-2-stroke-2/
 import { IconItalic } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconItalic";
 import { IconUnderline } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconUnderline";
 import { IconStrikeThrough } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconStrikeThrough";
-import { IconAlignmentLeft } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconAlignmentLeft";
+import { IconBarsThree2 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconBarsThree2";
 import { IconAlignmentCenter } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconAlignmentCenter";
 import { IconAlignmentRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconAlignmentRight";
-import { IconChainLink1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChainLink1";
+import { IconChainLink3 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChainLink3";
+import { IconListBullets } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconListBullets";
+import { IconNumberedList } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconNumberedList";
 import { IconChevronDownSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronDownSmall";
 import { IconCrossLarge } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCrossLarge";
 import { IconClock } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconClock";
@@ -211,11 +213,11 @@ export default function Editor() {
 
                   {/* Lists */}
                   <button className="flex w-12 items-center justify-between py-1.5 pl-2 pr-1.5 hover:bg-muted rounded">
-                    <span className="text-sm">•≡</span>
+                    <IconListBullets size={16} />
                     <IconChevronDownSmall size={12} className="text-muted-foreground" />
                   </button>
                   <button className="flex w-12 items-center justify-between py-1.5 pl-2 pr-1.5 hover:bg-muted rounded">
-                    <span className="text-sm">1≡</span>
+                    <IconNumberedList size={16} />
                     <IconChevronDownSmall size={12} className="text-muted-foreground" />
                   </button>
 
@@ -225,7 +227,7 @@ export default function Editor() {
 
                   {/* Alignment */}
                   <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
-                    <IconAlignmentLeft size={16} />
+                    <IconBarsThree2 size={16} />
                   </button>
                   <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
                     <IconAlignmentCenter size={16} />
@@ -240,7 +242,7 @@ export default function Editor() {
 
                   {/* Link */}
                   <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
-                    <IconChainLink1 size={16} />
+                    <IconChainLink3 size={16} />
                   </button>
                 </>
               )}
