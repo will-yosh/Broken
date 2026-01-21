@@ -120,11 +120,16 @@ export default function Editor() {
               <IconPencil size={12} className="text-muted-foreground" />
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm">
+              {/* Collapsed menu button - visible on small screens */}
+              <button className="flex md:hidden size-8 items-center justify-center rounded hover:bg-muted">
+                <IconDotGrid1x3Horizontal size={16} className="text-muted-foreground" />
+              </button>
+              {/* Full action buttons - hidden on small screens */}
+              <Button variant="outline" size="sm" className="hidden md:flex">
                 <IconPeopleAdd2 size={16} />
                 Share
               </Button>
-              <Button size="sm">
+              <Button size="sm" className="hidden md:flex">
                 <IconArrowInbox size={16} />
                 Export
               </Button>
