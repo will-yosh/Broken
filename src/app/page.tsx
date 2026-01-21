@@ -37,7 +37,7 @@ export default function Editor() {
         <div className="flex flex-col items-center gap-4">
           {/* Logo */}
           <div className="flex h-[56px] items-center justify-center">
-            <div className="flex size-9 items-center justify-center rounded bg-foreground text-xs font-bold text-background">
+            <div className="flex size-5 items-center justify-center rounded bg-foreground text-[8px] font-bold text-background">
               WL
             </div>
           </div>
