@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { IconHome } from "@central-icons-react/round-filled-radius-2-stroke-2/IconHome";
 import { IconFolder1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconFolder1";
@@ -25,6 +28,8 @@ import { IconClock } from "@central-icons-react/round-outlined-radius-2-stroke-2
 import { IconFiles } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconFiles";
 
 export default function Editor() {
+  const [activeTab, setActiveTab] = useState<"home" | "insert" | "layout">("home");
+
   return (
     <div className="flex h-screen overflow-hidden bg-[var(--bg-subtle)]">
       {/* Sidebar */}
@@ -132,96 +137,185 @@ export default function Editor() {
           <div className="flex flex-col px-4 pb-2">
             {/* Tabs */}
             <div className="flex gap-4 px-2">
-              <button className="border-b border-foreground py-2 text-sm font-medium">Home</button>
-              <button className="py-2 text-sm text-muted-foreground hover:text-foreground">Insert</button>
-              <button className="py-2 text-sm text-muted-foreground hover:text-foreground">Layout</button>
+              <button 
+                onClick={() => setActiveTab("home")}
+                className={`py-2 text-sm ${activeTab === "home" ? "border-b border-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                Home
+              </button>
+              <button 
+                onClick={() => setActiveTab("insert")}
+                className={`py-2 text-sm ${activeTab === "insert" ? "border-b border-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                Insert
+              </button>
+              <button 
+                onClick={() => setActiveTab("layout")}
+                className={`py-2 text-sm ${activeTab === "layout" ? "border-b border-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                Layout
+              </button>
             </div>
 
             {/* Formatting toolbar */}
             <div className="flex h-[52px] min-h-[52px] items-center rounded-lg bg-[var(--bg-component)] px-2 overflow-x-auto">
-              {/* Style dropdown */}
-              <button className="flex w-[107px] items-center gap-0.5 py-1.5 pl-2 pr-1.5 text-sm hover:bg-muted rounded">
-                <span className="flex-1">Paragraph</span>
-                <IconChevronDownSmall size={12} className="text-muted-foreground" />
-              </button>
+              {activeTab === "home" && (
+                <>
+                  {/* Style dropdown */}
+                  <button className="flex w-[107px] items-center gap-0.5 py-1.5 pl-2 pr-1.5 text-sm hover:bg-muted rounded">
+                    <span className="flex-1">Paragraph</span>
+                    <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                  </button>
 
-              {/* Font dropdown */}
-              <button className="flex max-w-[128px] items-center gap-0.5 py-1.5 pl-2 pr-1.5 text-sm hover:bg-muted rounded">
-                <span className="flex-1 truncate">Times New Roman</span>
-                <IconChevronDownSmall size={12} className="text-muted-foreground" />
-              </button>
+                  {/* Font dropdown */}
+                  <button className="flex max-w-[128px] items-center gap-0.5 py-1.5 pl-2 pr-1.5 text-sm hover:bg-muted rounded">
+                    <span className="flex-1 truncate">Times New Roman</span>
+                    <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                  </button>
 
-              {/* Size dropdown */}
-              <button className="flex min-w-[48px] items-center gap-0.5 py-1.5 pl-2 pr-1.5 text-sm hover:bg-muted rounded">
-                <span className="flex-1">11</span>
-                <IconChevronDownSmall size={12} className="text-muted-foreground" />
-              </button>
+                  {/* Size dropdown */}
+                  <button className="flex min-w-[48px] items-center gap-0.5 py-1.5 pl-2 pr-1.5 text-sm hover:bg-muted rounded">
+                    <span className="flex-1">11</span>
+                    <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                  </button>
 
-              <div className="flex h-8 items-center justify-center px-1">
-                <div className="h-3 w-px bg-border" />
-              </div>
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-border" />
+                  </div>
 
-              {/* Text formatting */}
-              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
-                <IconBold size={16} />
-              </button>
-              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
-                <IconItalic size={16} />
-              </button>
-              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
-                <IconUnderline size={16} />
-              </button>
-              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
-                <IconStrikeThrough size={16} />
-              </button>
+                  {/* Text formatting */}
+                  <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                    <IconBold size={16} />
+                  </button>
+                  <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                    <IconItalic size={16} />
+                  </button>
+                  <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                    <IconUnderline size={16} />
+                  </button>
+                  <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                    <IconStrikeThrough size={16} />
+                  </button>
 
-              <div className="flex h-8 items-center justify-center px-1">
-                <div className="h-3 w-px bg-border" />
-              </div>
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-border" />
+                  </div>
 
-              {/* Color picker */}
-              <button className="flex w-12 items-center justify-between py-1.5 pl-2 pr-1.5 hover:bg-muted rounded">
-                <div className="size-3.5 rounded-full bg-foreground" />
-                <IconChevronDownSmall size={12} className="text-muted-foreground" />
-              </button>
+                  {/* Color picker */}
+                  <button className="flex w-12 items-center justify-between py-1.5 pl-2 pr-1.5 hover:bg-muted rounded">
+                    <div className="size-3.5 rounded-full bg-foreground" />
+                    <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                  </button>
 
-              <div className="flex h-8 items-center justify-center px-1">
-                <div className="h-3 w-px bg-border" />
-              </div>
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-border" />
+                  </div>
 
-              {/* Lists */}
-              <button className="flex w-12 items-center justify-between py-1.5 pl-2 pr-1.5 hover:bg-muted rounded">
-                <span className="text-sm">•≡</span>
-                <IconChevronDownSmall size={12} className="text-muted-foreground" />
-              </button>
-              <button className="flex w-12 items-center justify-between py-1.5 pl-2 pr-1.5 hover:bg-muted rounded">
-                <span className="text-sm">1≡</span>
-                <IconChevronDownSmall size={12} className="text-muted-foreground" />
-              </button>
+                  {/* Lists */}
+                  <button className="flex w-12 items-center justify-between py-1.5 pl-2 pr-1.5 hover:bg-muted rounded">
+                    <span className="text-sm">•≡</span>
+                    <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                  </button>
+                  <button className="flex w-12 items-center justify-between py-1.5 pl-2 pr-1.5 hover:bg-muted rounded">
+                    <span className="text-sm">1≡</span>
+                    <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                  </button>
 
-              <div className="flex h-8 items-center justify-center px-1">
-                <div className="h-3 w-px bg-border" />
-              </div>
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-border" />
+                  </div>
 
-              {/* Alignment */}
-              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
-                <IconAlignmentLeft size={16} />
-              </button>
-              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
-                <IconAlignmentCenter size={16} />
-              </button>
-              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
-                <IconAlignmentRight size={16} />
-              </button>
+                  {/* Alignment */}
+                  <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                    <IconAlignmentLeft size={16} />
+                  </button>
+                  <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                    <IconAlignmentCenter size={16} />
+                  </button>
+                  <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                    <IconAlignmentRight size={16} />
+                  </button>
 
-              <div className="flex h-8 items-center justify-center px-1">
-                <div className="h-3 w-px bg-border" />
-              </div>
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-border" />
+                  </div>
 
-              {/* Link */}
-              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
-                <IconChainLink1 size={16} />
-              </button>
+                  {/* Link */}
+                  <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                    <IconChainLink1 size={16} />
+                  </button>
+                </>
+              )}
+
+              {activeTab === "insert" && (
+                <>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Table
+                  </button>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Picture
+                  </button>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Shapes
+                  </button>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Chart
+                  </button>
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-border" />
+                  </div>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Header
+                  </button>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Footer
+                  </button>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Page Number
+                  </button>
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-border" />
+                  </div>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Comment
+                  </button>
+                </>
+              )}
+
+              {activeTab === "layout" && (
+                <>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Margins
+                  </button>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Orientation
+                  </button>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Size
+                  </button>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Columns
+                  </button>
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-border" />
+                  </div>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Breaks
+                  </button>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Line Numbers
+                  </button>
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-border" />
+                  </div>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Indent
+                  </button>
+                  <button className="flex items-center gap-1.5 py-1.5 px-2 text-sm hover:bg-muted rounded">
+                    Spacing
+                  </button>
+                </>
+              )}
             </div>
           </div>
 
