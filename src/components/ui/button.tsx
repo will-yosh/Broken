@@ -5,28 +5,29 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  "inline-flex items-center justify-center gap-1 whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 disabled:bg-[#f1efec] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default:
+          "bg-[#1a1917] text-[#f7f6f4] hover:bg-[#4e4b46] active:bg-[#6a6660] focus-visible:shadow-[0px_1px_2px_0px_rgba(0,0,0,0.4),0px_0px_0px_1px_#18181b,0px_0px_0px_2px_white,0px_0px_0px_4px_rgba(26,25,23,0.6)]",
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "bg-[#e11d48] text-[#f7f6f4] hover:bg-[#be123c] active:bg-[#9f1239] focus-visible:shadow-[0px_1px_2px_0px_rgba(190,18,60,0.4),0px_0px_0px_1px_#be123c,0px_0px_0px_2px_white,0px_0px_0px_4px_rgba(26,25,23,0.6)]",
         outline:
-          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+          "bg-white border border-[#f1efec] text-[#1a1917] hover:bg-[#f1efec] hover:border-[#e4e1dd] active:bg-[#e4e1dd] focus-visible:shadow-[0px_1px_2px_0px_rgba(0,0,0,0.12),0px_0px_0px_1px_#f1efec,0px_0px_0px_2px_white,0px_0px_0px_4px_rgba(26,25,23,0.6)]",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+          "bg-white border border-[#f1efec] text-[#1a1917] hover:bg-[#f1efec] hover:border-[#e4e1dd] active:bg-[#e4e1dd] focus-visible:shadow-[0px_1px_2px_0px_rgba(0,0,0,0.12),0px_0px_0px_1px_#f1efec,0px_0px_0px_2px_white,0px_0px_0px_4px_rgba(26,25,23,0.6)]",
         ghost:
-          "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
-        link: "text-primary underline-offset-4 hover:underline",
+          "text-[#1a1917] hover:bg-[#f1efec] active:bg-[#e4e1dd]",
+        link: "text-[#1a1917] underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-3",
-        sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
-        lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
-        icon: "size-9",
-        "icon-sm": "size-8",
-        "icon-lg": "size-10",
+        default: "h-8 px-3 py-1.5 text-sm rounded-lg",
+        sm: "h-6 px-2 py-1 text-xs rounded-md gap-1",
+        lg: "h-10 px-4 py-2 text-base rounded-lg",
+        icon: "size-8 rounded-lg",
+        "icon-sm": "size-6 rounded-md",
+        "icon-lg": "size-10 rounded-lg",
       },
     },
     defaultVariants: {

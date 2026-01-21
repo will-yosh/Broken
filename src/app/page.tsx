@@ -116,26 +116,26 @@ export default function Editor() {
           {/* Editor header */}
           <header className="flex items-center justify-between px-4 pt-3 pb-2">
             <div className="flex items-center gap-1.5">
-              <span className="text-sm font-medium">Stock Purchase Agreement 9.docx</span>
+              <span className="text-sm font-medium">Residential Lease Agreement.docx</span>
               <IconPencil size={12} className="text-muted-foreground" />
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm">
+              <Button variant="outline">
                 <IconPeopleAdd2 size={16} />
                 Share
               </Button>
-              <Button size="sm">
+              <Button>
                 <IconArrowInbox size={16} />
                 Export
               </Button>
-              <button className="flex size-8 items-center justify-center rounded hover:bg-muted ml-1">
-                <IconCrossLarge size={16} className="text-muted-foreground" />
-              </button>
+              <Button variant="ghost" size="icon">
+                <IconCrossLarge size={16} />
+              </Button>
             </div>
           </header>
 
           {/* Toolbar */}
-          <div className="flex flex-col px-4 pb-2">
+          <div className="flex flex-col px-4">
             {/* Tabs */}
             <div className="flex gap-4 px-2 ml-2">
               <button 
@@ -322,11 +322,101 @@ export default function Editor() {
 
           {/* Document area */}
           <div className="flex-1 overflow-auto px-4 py-8">
-            <div className="mx-auto max-w-[816px] min-h-[1056px] bg-white shadow-sm border border-border/30 p-[96px]">
-              {/* Document content would go here */}
-              <p className="text-black text-[11px] leading-relaxed" style={{ fontFamily: "Times New Roman, serif" }}>
-                {Array(50).fill("Placeholder").join(" ")}
+            <div className="mx-auto max-w-[816px] min-h-[1056px] bg-white shadow-[0px_0px_0px_1px_rgba(236,235,233,1)] p-[96px]">
+              <h1 className="text-black text-[18px] font-bold text-center mb-6" style={{ fontFamily: "Times New Roman, serif" }}>
+                RESIDENTIAL LEASE AGREEMENT
+              </h1>
+              
+              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: "Times New Roman, serif" }}>
+                This Residential Lease Agreement ("Agreement") is entered into as of this 15th day of January, 2026, by and between:
               </p>
+
+              <p className="text-black text-[11px] leading-relaxed mb-2" style={{ fontFamily: "Times New Roman, serif" }}>
+                <strong>LANDLORD:</strong> Maximilian "Max" Fluffington III, a distinguished Siberian Husky of silver and white coat, residing at 742 Barkley Avenue, Emeryville, California 94608 (hereinafter referred to as "Landlord" or "Good Boy")
+              </p>
+
+              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: "Times New Roman, serif" }}>
+                <strong>TENANT:</strong> Luna Moonhowler, an energetic Alaskan Husky of black and copper markings, currently of 1847 Treat Boulevard, Walnut Creek, California 94597 (hereinafter referred to as "Tenant" or "Very Good Girl")
+              </p>
+
+              <h2 className="text-black text-[14px] font-bold mt-6 mb-3" style={{ fontFamily: "Times New Roman, serif" }}>
+                ARTICLE I: PREMISES
+              </h2>
+
+              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: "Times New Roman, serif" }}>
+                Landlord hereby agrees to lease to Tenant the property located at 2847 Hollis Street, Unit 4B, Emeryville, California 94608 (the "Premises"), including one (1) bedroom with premium window access for neighborhood surveillance, one (1) bathroom with tile floors optimal for cooling during summer months, a living area with southern exposure suitable for extended sunbathing sessions, and a kitchen equipped with treat storage facilities.
+              </p>
+
+              <h2 className="text-black text-[14px] font-bold mt-6 mb-3" style={{ fontFamily: "Times New Roman, serif" }}>
+                ARTICLE II: TERM OF LEASE
+              </h2>
+
+              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: "Times New Roman, serif" }}>
+                The term of this Lease shall be for a period of twenty-four (24) months, commencing on February 1, 2026, and terminating on January 31, 2028, unless sooner terminated or extended pursuant to the terms hereof. This period has been calculated to encompass exactly two (2) complete shedding seasons per year, totaling four (4) major shedding events, also known as "Fur Explosions" or "The Fluffening."
+              </p>
+
+              <h2 className="text-black text-[14px] font-bold mt-6 mb-3" style={{ fontFamily: "Times New Roman, serif" }}>
+                ARTICLE III: RENT AND PAYMENT
+              </h2>
+
+              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: "Times New Roman, serif" }}>
+                Tenant agrees to pay Landlord monthly rent in the amount of two thousand three hundred dollars ($2,300.00), payable in advance on the first day of each calendar month. Payment may be rendered in U.S. currency, certified check, or the equivalent value in premium bacon treats (market rate applies, minimum quality grade: applewood smoked).
+              </p>
+
+              <h2 className="text-black text-[14px] font-bold mt-6 mb-3" style={{ fontFamily: "Times New Roman, serif" }}>
+                ARTICLE IV: FUR MANAGEMENT AND SHEDDING RESPONSIBILITIES
+              </h2>
+
+              <p className="text-black text-[11px] leading-relaxed mb-2" style={{ fontFamily: "Times New Roman, serif" }}>
+                <strong>Section 4.1 - Acknowledgment of Shedding:</strong> Both parties acknowledge and accept that, as Huskies, they are blessed with magnificent double coats that shed prolifically. Tenant understands that the phrase "a little fur never hurt anyone" shall be the governing philosophy of this tenancy.
+              </p>
+
+              <p className="text-black text-[11px] leading-relaxed mb-2" style={{ fontFamily: "Times New Roman, serif" }}>
+                <strong>Section 4.2 - Regular Maintenance:</strong> Tenant shall be responsible for weekly vacuuming of all floors, furniture, and any surfaces where fur has accumulated to a depth exceeding one-quarter inch (0.25"). Landlord agrees to provide one (1) Dyson Animal vacuum cleaner, pre-loaded with seventeen (17) replacement filters.
+              </p>
+
+              <p className="text-black text-[11px] leading-relaxed mb-2" style={{ fontFamily: "Times New Roman, serif" }}>
+                <strong>Section 4.3 - Seasonal Shedding Events:</strong> During bi-annual "coat blow" periods (typically occurring in Spring and Fall), Tenant agrees to increase cleaning frequency to daily and shall not lodge complaints about fur tumbleweeds, regardless of size. Any fur accumulation resembling a "second dog" shall be addressed within forty-eight (48) hours.
+              </p>
+
+              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: "Times New Roman, serif" }}>
+                <strong>Section 4.4 - Shared Brushing Duties:</strong> Both parties agree to participate in mutual brushing sessions no less than twice weekly. The party being brushed shall remain reasonably still and resist the urge to dramatically flop over or initiate zoomies mid-session.
+              </p>
+
+              <h2 className="text-black text-[14px] font-bold mt-6 mb-3" style={{ fontFamily: "Times New Roman, serif" }}>
+                ARTICLE V: NOISE AND HOWLING PROVISIONS
+              </h2>
+
+              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: "Times New Roman, serif" }}>
+                Tenant acknowledges that the Premises are located within a residential building and agrees to limit excessive howling, awoo-ing, and dramatic vocalizations to the hours between 8:00 AM and 9:00 PM, except in cases of emergency (including but not limited to: mail carrier sightings, squirrel invasions, or the sound of treat bags opening anywhere within a three-block radius).
+              </p>
+
+              <h2 className="text-black text-[14px] font-bold mt-6 mb-3" style={{ fontFamily: "Times New Roman, serif" }}>
+                ARTICLE VI: MISCELLANEOUS PROVISIONS
+              </h2>
+
+              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: "Times New Roman, serif" }}>
+                <strong>6.1</strong> Tenant shall have unlimited access to the apartment's air conditioning system during summer months. <strong>6.2</strong> The couch is hereby designated as a communal napping zone. <strong>6.3</strong> Neither party shall judge the other for excessive treat consumption. <strong>6.4</strong> Snow days shall be celebrated with mandatory outdoor play sessions.
+              </p>
+
+              <p className="text-black text-[11px] leading-relaxed mt-8 mb-2" style={{ fontFamily: "Times New Roman, serif" }}>
+                IN WITNESS WHEREOF, the parties have executed this Agreement as of the date first written above.
+              </p>
+
+              <div className="flex justify-between mt-12">
+                <div className="text-black text-[11px]" style={{ fontFamily: "Times New Roman, serif" }}>
+                  <p className="mb-8">_________________________</p>
+                  <p><strong>Max Fluffington III</strong></p>
+                  <p>Landlord</p>
+                  <p className="text-[10px] italic mt-1">(paw print acceptable)</p>
+                </div>
+                <div className="text-black text-[11px]" style={{ fontFamily: "Times New Roman, serif" }}>
+                  <p className="mb-8">_________________________</p>
+                  <p><strong>Luna Moonhowler</strong></p>
+                  <p>Tenant</p>
+                  <p className="text-[10px] italic mt-1">(paw print acceptable)</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
