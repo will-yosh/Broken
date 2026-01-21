@@ -323,7 +323,9 @@ export default function Editor() {
           <div className="flex-1 overflow-auto px-4 py-8">
             <div className="mx-auto max-w-[816px] min-h-[1056px] bg-white shadow-sm border border-border/30 p-[96px]">
               {/* Document content would go here */}
-              <p className="text-muted-foreground/50 font-serif">Start typing...</p>
+              <p className="text-black text-[9px] leading-relaxed" style={{ fontFamily: "Times New Roman, serif" }}>
+                {Array(40).fill("Placeholder").join(" ")}
+              </p>
             </div>
           </div>
         </div>
