@@ -139,19 +139,19 @@ export default function Editor() {
             <div className="flex gap-4 px-2">
               <button 
                 onClick={() => setActiveTab("home")}
-                className={`py-2 text-sm font-medium ${activeTab === "home" ? "border-b border-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                className={`py-2 text-sm font-medium border-b ${activeTab === "home" ? "border-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
               >
                 Home
               </button>
               <button 
                 onClick={() => setActiveTab("insert")}
-                className={`py-2 text-sm font-medium ${activeTab === "insert" ? "border-b border-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                className={`py-2 text-sm font-medium border-b ${activeTab === "insert" ? "border-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
               >
                 Insert
               </button>
               <button 
                 onClick={() => setActiveTab("layout")}
-                className={`py-2 text-sm font-medium ${activeTab === "layout" ? "border-b border-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                className={`py-2 text-sm font-medium border-b ${activeTab === "layout" ? "border-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
               >
                 Layout
               </button>
