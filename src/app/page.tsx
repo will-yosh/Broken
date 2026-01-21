@@ -28,6 +28,7 @@ import { IconNumberedList } from "@central-icons-react/round-outlined-radius-2-s
 import { IconChevronDownSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronDownSmall";
 import { IconCrossLarge } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCrossLarge";
 import { IconClock } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconClock";
+import { IconPencil } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPencil";
 
 export default function Editor() {
   const [activeTab, setActiveTab] = useState<"home" | "insert" | "layout">("home");
@@ -116,7 +117,7 @@ export default function Editor() {
           <header className="flex items-center justify-between px-4 pt-3 pb-2">
             <div className="flex items-center gap-1.5">
               <span className="text-sm font-medium">Stock Purchase Agreement 9.docx</span>
-              <span className="text-[10px] text-muted-foreground">✎</span>
+              <IconPencil size={12} className="text-muted-foreground" />
             </div>
             <div className="flex items-center gap-2">
               <Button variant="outline" size="sm">
@@ -136,7 +137,7 @@ export default function Editor() {
           {/* Toolbar */}
           <div className="flex flex-col px-4 pb-2">
             {/* Tabs */}
-            <div className="flex gap-4 px-2">
+            <div className="flex gap-4 px-2 ml-2">
               <button 
                 onClick={() => setActiveTab("home")}
                 className={`py-2 text-sm font-medium border-b ${activeTab === "home" ? "border-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
