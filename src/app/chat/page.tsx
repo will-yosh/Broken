@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { IconHomeOpen } from "@central-icons-react/round-filled-radius-2-stroke-2/IconHomeOpen";
 import { IconFolder1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconFolder1";
@@ -18,53 +18,116 @@ import { IconDotGrid1x3Horizontal } from "@central-icons-react/round-outlined-ra
 import { IconAtom } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconAtom";
 import { IconMicrophone } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconMicrophone";
 import { IconBubbleSparkle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconBubbleSparkle";
+import { IconStopCircle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconStopCircle";
 
 interface Message {
   id: string;
   role: "user" | "assistant";
   content: string;
-  timestamp: Date;
 }
 
 type ComposerState = "default" | "hover" | "focused" | "typed";
 
 export default function Chat() {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: "1",
-      role: "assistant",
-      content: "Hello! I'm your AI assistant. How can I help you today?",
-      timestamp: new Date(),
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [composerState, setComposerState] = useState<ComposerState>("default");
+  const [isLoading, setIsLoading] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
-  const handleSend = () => {
-    if (!input.trim()) return;
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const handleSend = async () => {
+    if (!input.trim() || isLoading) return;
 
     const userMessage: Message = {
       id: Date.now().toString(),
       role: "user",
-      content: input,
-      timestamp: new Date(),
+      content: input.trim(),
     };
 
-    setMessages((prev) => [...prev, userMessage]);
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
     setInput("");
-    setComposerState("focused");
+    setComposerState("default");
+    setIsLoading(true);
 
-    // Simulate AI response
-    setTimeout(() => {
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: "Thanks for your message! I'm a demo assistant, so I can't provide real responses yet. But this is how the chat interface works.",
-        timestamp: new Date(),
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
-    }, 1000);
+    // Create assistant message placeholder
+    const assistantMessageId = (Date.now() + 1).toString();
+    setMessages((prev) => [
+      ...prev,
+      { id: assistantMessageId, role: "assistant", content: "" },
+    ]);
+
+    try {
+      abortControllerRef.current = new AbortController();
+
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: newMessages.map((m) => ({
+            role: m.role,
+            content: m.content,
+          })),
+        }),
+        signal: abortControllerRef.current.signal,
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to get response");
+      }
+
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder();
+
+      if (reader) {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          const text = decoder.decode(value, { stream: true });
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === assistantMessageId
+                ? { ...m, content: m.content + text }
+                : m
+            )
+          );
+        }
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") {
+        // User cancelled the request
+        return;
+      }
+      console.error("Error:", error);
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === assistantMessageId
+            ? { ...m, content: "Sorry, something went wrong. Please try again." }
+            : m
+        )
+      );
+    } finally {
+      setIsLoading(false);
+      abortControllerRef.current = null;
+    }
+  };
+
+  const handleStop = () => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      setIsLoading(false);
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -80,6 +143,12 @@ export default function Chat() {
       setComposerState("typed");
     } else {
       setComposerState("focused");
+    }
+
+    // Auto-resize textarea
+    if (textareaRef.current) {
+      textareaRef.current.style.height = "auto";
+      textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 200)}px`;
     }
   };
 
@@ -237,24 +306,48 @@ export default function Chat() {
           {/* Messages area */}
           <div className="flex-1 overflow-auto">
             <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
+              {messages.length === 0 && (
+                <div className="flex flex-col items-center justify-center h-[400px] text-center">
+                  <div className="flex size-12 items-center justify-center rounded-xl bg-foreground text-background text-lg font-bold mb-4">
+                    AI
+                  </div>
+                  <h2 className="text-xl font-semibold mb-2">How can I help you today?</h2>
+                  <p className="text-muted-foreground text-sm max-w-md">
+                    Ask me anything - I can help with writing, analysis, coding, research, and much more.
+                  </p>
+                </div>
+              )}
               {messages.map((message) => (
                 <div
                   key={message.id}
                   className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
                 >
+                  {message.role === "assistant" && (
+                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-foreground text-background text-xs font-bold mr-3 mt-1">
+                      AI
+                    </div>
+                  )}
                   <div
-                    className={`max-w-[85%] rounded-2xl px-4 py-3 ${
+                    className={`max-w-[85%] ${
                       message.role === "user"
-                        ? "bg-foreground text-background"
-                        : "bg-[var(--bg-component)]"
+                        ? "rounded-2xl bg-foreground text-background px-4 py-3"
+                        : "pt-1"
                     }`}
                   >
                     <p className="text-sm leading-relaxed whitespace-pre-wrap">
                       {message.content}
+                      {isLoading && message.role === "assistant" && !message.content && (
+                        <span className="inline-flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-pulse" />
+                          <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-pulse [animation-delay:0.2s]" />
+                          <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-pulse [animation-delay:0.4s]" />
+                        </span>
+                      )}
                     </p>
                   </div>
                 </div>
               ))}
+              <div ref={messagesEndRef} />
             </div>
           </div>
 
@@ -277,8 +370,9 @@ export default function Chat() {
                     onKeyDown={handleKeyDown}
                     placeholder="Ask Harvey anything. Type @ to add sources."
                     rows={1}
-                    className="w-full resize-none bg-transparent text-base outline-none placeholder:text-[#848079] text-foreground leading-6"
-                    style={{ minHeight: "24px", maxHeight: "120px" }}
+                    disabled={isLoading}
+                    className="w-full resize-none bg-transparent text-base outline-none placeholder:text-[#848079] text-foreground leading-6 disabled:opacity-50"
+                    style={{ minHeight: "24px", maxHeight: "200px" }}
                   />
                 </div>
 
@@ -313,7 +407,14 @@ export default function Chat() {
                       </button>
                     </div>
 
-                    {isTyped ? (
+                    {isLoading ? (
+                      <button
+                        onClick={handleStop}
+                        className="flex size-8 items-center justify-center rounded-md bg-foreground text-background hover:bg-foreground/90"
+                      >
+                        <IconStopCircle size={16} />
+                      </button>
+                    ) : isTyped ? (
                       <button
                         onClick={handleSend}
                         className="flex size-8 items-center justify-center rounded-md bg-foreground text-background hover:bg-foreground/90"
