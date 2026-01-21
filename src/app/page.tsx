@@ -43,14 +43,12 @@ export default function Editor() {
           </div>
 
           {/* Create button */}
-          <div className="px-4">
-            <button className="flex size-9 items-center justify-center rounded-md border border-border bg-background">
-              <IconPlusLarge size={16} />
-            </button>
-          </div>
+          <button className="flex size-9 items-center justify-center rounded-md border border-border bg-background">
+            <IconPlusLarge size={16} />
+          </button>
 
           {/* Navigation */}
-          <nav className="flex flex-col items-center px-4">
+          <nav className="flex flex-col items-center">
             <button className="flex size-9 items-center justify-center rounded-md bg-[var(--neutral-200)]">
               <IconHomeOpen size={16} />
             </button>
@@ -77,7 +75,7 @@ export default function Editor() {
         </div>
 
         {/* Bottom nav */}
-        <div className="flex flex-col items-center gap-1 px-4">
+        <div className="flex flex-col items-center gap-1">
           <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
             <IconSettingsSliderHor size={16} className="text-muted-foreground" />
           </button>
