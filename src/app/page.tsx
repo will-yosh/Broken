@@ -26,9 +26,9 @@ import { IconFiles } from "@central-icons-react/round-outlined-radius-2-stroke-2
 
 export default function Editor() {
   return (
-    <div className="flex h-screen bg-accent">
+    <div className="flex h-screen overflow-hidden bg-accent">
       {/* Sidebar */}
-      <aside className="flex w-[68px] flex-col justify-between py-3">
+      <aside className="flex w-[68px] shrink-0 flex-col justify-between py-2.5">
         <div className="flex flex-col items-center gap-4">
           {/* Logo */}
           <div className="flex h-[56px] items-center justify-center">
@@ -83,9 +83,9 @@ export default function Editor() {
       </aside>
 
       {/* Main content */}
-      <div className="flex flex-1 gap-2.5 pr-2.5 py-2.5">
+      <div className="flex min-h-0 flex-1 gap-2.5 p-2.5">
         {/* Chat pane */}
-        <div className="flex w-[380px] shrink-0 flex-col rounded-lg bg-background shadow-sm border border-border/50">
+        <div className="flex w-[380px] shrink-0 flex-col rounded-lg bg-background shadow-sm border border-border/50 overflow-hidden">
           {/* Chat header */}
           <header className="flex items-center justify-between px-2.5 py-3 min-h-[56px]">
             <div className="flex items-center">
@@ -100,13 +100,13 @@ export default function Editor() {
           </header>
 
           {/* Chat content */}
-          <div className="flex-1 px-4 py-3">
+          <div className="flex-1 overflow-auto px-4 py-3">
             {/* Chat messages would go here */}
           </div>
         </div>
 
         {/* Editor pane */}
-        <div className="flex min-w-0 flex-1 flex-col rounded-lg bg-background shadow-sm border border-border/50 overflow-hidden">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col rounded-lg bg-background shadow-sm border border-border/50 overflow-hidden">
           {/* Editor header */}
           <header className="flex items-center justify-between px-4 pt-3 pb-2">
             <div className="flex items-center gap-1.5">
