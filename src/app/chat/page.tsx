@@ -20,6 +20,8 @@ import { IconMicrophone } from "@central-icons-react/round-outlined-radius-2-str
 import { IconBubbleSparkle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconBubbleSparkle";
 import { IconStopCircle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconStopCircle";
 import { IconGlobe } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconGlobe";
+import { IconArrowUndoUp } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconArrowUndoUp";
+import { IconArrowRedoDown } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconArrowRedoDown";
 
 interface Message {
   id: string;
@@ -255,7 +257,7 @@ export default function Chat() {
         {/* Chat history sidebar */}
         <div className="flex w-[280px] shrink-0 flex-col rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9] overflow-hidden">
           <header className="flex items-center justify-between px-4 h-14 border-b">
-            <span className="text-sm font-medium">Chat History</span>
+            <span className="text-sm font-medium">Chat history</span>
             <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
               <IconDotGrid1x3Horizontal size={16} />
             </button>
@@ -318,6 +320,7 @@ export default function Chat() {
                   <p className="text-muted-foreground text-sm max-w-md">
                     Ask me anything - I can help with writing, analysis, coding, research, and much more.
                   </p>
+                  <span className="mt-8 text-xs text-muted-foreground/50 tracking-wide">Placeholder area</span>
                 </div>
               )}
               {messages.map((message) => (
@@ -383,6 +386,12 @@ export default function Chat() {
                 <div className="flex items-center justify-between px-3 pb-3">
                   {/* Left side buttons */}
                   <div className="flex items-center">
+                    <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5 text-[#524f49]">
+                      <IconArrowUndoUp size={16} />
+                    </button>
+                    <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5 text-[#524f49]">
+                      <IconArrowRedoDown size={16} />
+                    </button>
                     <button className="flex items-center gap-1 h-8 px-2 pr-3 rounded-lg hover:bg-black/5 text-[#524f49]">
                       <IconPaperclip1 size={16} />
                       <span className="text-sm font-medium">Files</span>
@@ -438,7 +447,7 @@ export default function Chat() {
                       </button>
                     ) : (
                       <>
-                        <div className="w-0.5 h-3 bg-[#e4e1dd]" />
+                        <div className="w-0.5 h-3 bg-[#c5c2be]" />
                         <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5">
                           <IconMicrophone size={16} className="text-foreground" />
                         </button>
