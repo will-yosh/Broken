@@ -31,7 +31,7 @@ export default function Editor() {
   const [activeTab, setActiveTab] = useState<"home" | "insert" | "layout">("home");
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[var(--bg-subtle)]">
+    <div className="flex h-screen overflow-hidden bg-accent">
       {/* Sidebar */}
       <aside className="flex w-[68px] shrink-0 flex-col items-center justify-between py-2.5">
         <div className="flex flex-col items-center gap-4">
