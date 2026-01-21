@@ -2,11 +2,15 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { IconHome } from "@central-icons-react/round-filled-radius-2-stroke-2/IconHome";
+import { IconHomeOpen } from "@central-icons-react/round-filled-radius-2-stroke-2/IconHomeOpen";
 import { IconFolder1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconFolder1";
 import { IconSettingsSliderHor } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconSettingsSliderHor";
 import { IconCircleQuestionmark } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCircleQuestionmark";
-import { IconPlusSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPlusSmall";
+import { IconPlusLarge } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPlusLarge";
+import { IconInboxEmpty } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconInboxEmpty";
+import { IconToolbox } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconToolbox";
+import { IconSquareCursor } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconSquareCursor";
+import { IconLibrary } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLibrary";
 import { IconArrowLeft } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconArrowLeft";
 import { IconDotGrid1x3Horizontal } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconDotGrid1x3Horizontal";
 import { IconPeopleAdd2 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPeopleAdd2";
@@ -20,12 +24,8 @@ import { IconAlignmentCenter } from "@central-icons-react/round-outlined-radius-
 import { IconAlignmentRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconAlignmentRight";
 import { IconChainLink1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChainLink1";
 import { IconChevronDownSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronDownSmall";
-import { IconBooks } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconBooks";
-import { IconWindowCursor } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconWindowCursor";
 import { IconCrossLarge } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCrossLarge";
-import { IconBubbleSparkle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconBubbleSparkle";
 import { IconClock } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconClock";
-import { IconFiles } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconFiles";
 
 export default function Editor() {
   const [activeTab, setActiveTab] = useState<"home" | "insert" | "layout">("home");
@@ -45,24 +45,24 @@ export default function Editor() {
           {/* Create button */}
           <div className="px-4">
             <button className="flex size-9 items-center justify-center rounded-md border border-border bg-background">
-              <IconPlusSmall size={16} />
+              <IconPlusLarge size={16} />
             </button>
           </div>
 
-{/* Navigation */}
-            <nav className="flex flex-col items-center px-4">
+          {/* Navigation */}
+          <nav className="flex flex-col items-center px-4">
             <button className="flex size-9 items-center justify-center rounded-md bg-[var(--neutral-200)]">
-              <IconHome size={16} />
+              <IconHomeOpen size={16} />
             </button>
             <button className="relative flex size-9 items-center justify-center rounded-md hover:bg-muted">
-              <IconBubbleSparkle size={16} className="text-muted-foreground" />
+              <IconInboxEmpty size={16} className="text-muted-foreground" />
               <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-[#409DA5]" />
             </button>
             <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
-              <IconFiles size={16} className="text-muted-foreground" />
+              <IconToolbox size={16} className="text-muted-foreground" />
             </button>
             <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
-              <IconWindowCursor size={16} className="text-muted-foreground" />
+              <IconSquareCursor size={16} className="text-muted-foreground" />
             </button>
             <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
               <IconClock size={16} className="text-muted-foreground" />
@@ -71,7 +71,7 @@ export default function Editor() {
               <IconFolder1 size={16} className="text-muted-foreground" />
             </button>
             <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
-              <IconBooks size={16} className="text-muted-foreground" />
+              <IconLibrary size={16} className="text-muted-foreground" />
             </button>
           </nav>
         </div>
