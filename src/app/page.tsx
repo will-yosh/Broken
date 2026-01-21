@@ -89,7 +89,7 @@ export default function Editor() {
       </aside>
 
       {/* Main content */}
-      <div className="flex min-h-0 flex-1 gap-2.5 py-2.5 px-2.5 overflow-x-auto">
+      <div className="flex min-h-0 flex-1 gap-2.5 py-2.5 pr-2.5 pl-1 overflow-x-auto">
         {/* Chat pane */}
         <div className="flex w-[380px] shrink-0 flex-col rounded-lg bg-background shadow-sm border border-border/50 overflow-hidden">
           {/* Chat header */}
