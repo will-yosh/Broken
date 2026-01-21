@@ -91,7 +91,7 @@ export default function Editor() {
       {/* Main content */}
       <div className="flex min-h-0 flex-1 gap-2.5 py-2.5 pr-2.5 pl-1 overflow-x-auto">
         {/* Chat pane */}
-        <div className="flex w-[380px] shrink-0 flex-col rounded-lg bg-background shadow-sm border border-border/50 overflow-hidden">
+        <div className="flex w-[380px] shrink-0 flex-col rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9] overflow-hidden">
           {/* Chat header */}
           <header className="flex items-center justify-between px-2.5 py-3 min-h-[56px]">
             <div className="flex items-center">
@@ -112,7 +112,7 @@ export default function Editor() {
         </div>
 
         {/* Editor pane */}
-        <div className="flex min-h-0 min-w-[600px] flex-1 flex-col rounded-lg bg-background shadow-sm border border-border/50 overflow-hidden">
+        <div className="flex min-h-0 min-w-[600px] flex-1 flex-col rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9] overflow-hidden">
           {/* Editor header */}
           <header className="flex items-center justify-between px-4 pt-3 pb-2">
             <div className="flex items-center gap-1.5">
@@ -120,16 +120,11 @@ export default function Editor() {
               <IconPencil size={12} className="text-muted-foreground" />
             </div>
             <div className="flex items-center gap-2">
-              {/* Collapsed menu button - visible on small screens */}
-              <button className="flex md:hidden size-8 items-center justify-center rounded hover:bg-muted">
-                <IconDotGrid1x3Horizontal size={16} className="text-muted-foreground" />
-              </button>
-              {/* Full action buttons - hidden on small screens */}
-              <Button variant="outline" size="sm" className="hidden md:flex">
+              <Button variant="outline" size="sm">
                 <IconPeopleAdd2 size={16} />
                 Share
               </Button>
-              <Button size="sm" className="hidden md:flex">
+              <Button size="sm">
                 <IconArrowInbox size={16} />
                 Export
               </Button>
