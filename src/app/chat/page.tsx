@@ -19,6 +19,7 @@ import { IconAtom } from "@central-icons-react/round-outlined-radius-2-stroke-2/
 import { IconMicrophone } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconMicrophone";
 import { IconBubbleSparkle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconBubbleSparkle";
 import { IconStopCircle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconStopCircle";
+import { IconGlobe } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconGlobe";
 
 interface Message {
   id: string;
@@ -33,6 +34,7 @@ export default function Chat() {
   const [input, setInput] = useState("");
   const [composerState, setComposerState] = useState<ComposerState>("default");
   const [isLoading, setIsLoading] = useState(false);
+  const [webSearchEnabled, setWebSearchEnabled] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -78,6 +80,7 @@ export default function Chat() {
             role: m.role,
             content: m.content,
           })),
+          webSearch: webSearchEnabled,
         }),
         signal: abortControllerRef.current.signal,
       });
@@ -399,6 +402,18 @@ export default function Chat() {
                   {/* Right side buttons */}
                   <div className="flex items-center gap-2">
                     <div className="flex items-center">
+                      {/* Web Search Toggle */}
+                      <button
+                        onClick={() => setWebSearchEnabled(!webSearchEnabled)}
+                        className={`flex size-8 items-center justify-center rounded-md transition-colors ${
+                          webSearchEnabled
+                            ? "bg-blue-100 text-blue-600"
+                            : "hover:bg-black/5 text-foreground"
+                        }`}
+                        title={webSearchEnabled ? "Web search enabled" : "Enable web search"}
+                      >
+                        <IconGlobe size={16} />
+                      </button>
                       <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5">
                         <IconAtom size={16} className="text-foreground" />
                       </button>
@@ -431,6 +446,16 @@ export default function Chat() {
                     )}
                   </div>
                 </div>
+
+                {/* Web search indicator */}
+                {webSearchEnabled && (
+                  <div className="px-4 pb-3 -mt-1">
+                    <div className="flex items-center gap-1.5 text-xs text-blue-600">
+                      <IconGlobe size={12} />
+                      <span>Web search enabled - responses will include live internet results</span>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
