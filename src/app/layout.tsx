@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "UI Prototypes",
+  title: "Text Editor Prototype",
   description: "Rapid UI prototyping playground",
 };
 
