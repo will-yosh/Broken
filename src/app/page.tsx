@@ -1,10 +1,229 @@
-import { IconRainbow } from "@central-icons-react/round-filled-radius-2-stroke-2/IconRainbow";
+import { Button } from "@/components/ui/button";
+import { IconHome } from "@central-icons-react/round-filled-radius-2-stroke-2/IconHome";
+import { IconFolder1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconFolder1";
+import { IconSettingsSliderHor } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconSettingsSliderHor";
+import { IconCircleQuestionmark } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCircleQuestionmark";
+import { IconPlusSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPlusSmall";
+import { IconArrowLeft } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconArrowLeft";
+import { IconDotGrid1x3Horizontal } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconDotGrid1x3Horizontal";
+import { IconPeopleAdd2 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPeopleAdd2";
+import { IconArrowInbox } from "@central-icons-react/round-filled-radius-2-stroke-2/IconArrowInbox";
+import { IconBold } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconBold";
+import { IconItalic } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconItalic";
+import { IconUnderline } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconUnderline";
+import { IconStrikeThrough } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconStrikeThrough";
+import { IconAlignmentLeft } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconAlignmentLeft";
+import { IconAlignmentCenter } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconAlignmentCenter";
+import { IconAlignmentRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconAlignmentRight";
+import { IconChainLink1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChainLink1";
+import { IconChevronDownSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronDownSmall";
+import { IconBooks } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconBooks";
+import { IconWindowCursor } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconWindowCursor";
+import { IconCrossLarge } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCrossLarge";
+import { IconBubbleSparkle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconBubbleSparkle";
+import { IconClock } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconClock";
+import { IconFiles } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconFiles";
 
-export default function Home() {
+export default function Editor() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4">
-      <IconRainbow size={64} />
-      <h1 className="text-4xl font-bold">Hello World</h1>
-    </main>
+    <div className="flex h-screen bg-accent">
+      {/* Sidebar */}
+      <aside className="flex w-[68px] flex-col justify-between py-3">
+        <div className="flex flex-col items-center gap-4">
+          {/* Logo */}
+          <div className="flex h-[56px] items-center justify-center">
+            <div className="flex size-9 items-center justify-center rounded bg-foreground text-xs font-bold text-background">
+              WL
+            </div>
+          </div>
+
+          {/* Create button */}
+          <div className="px-4">
+            <button className="flex size-9 items-center justify-center rounded-md border border-border bg-background">
+              <IconPlusSmall size={16} />
+            </button>
+          </div>
+
+{/* Navigation */}
+            <nav className="flex flex-col items-center px-4">
+            <button className="flex size-9 items-center justify-center rounded-md bg-[var(--neutral-200)]">
+              <IconHome size={16} />
+            </button>
+            <button className="relative flex size-9 items-center justify-center rounded-md hover:bg-muted">
+              <IconBubbleSparkle size={16} className="text-muted-foreground" />
+              <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-[#409DA5]" />
+            </button>
+            <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+              <IconFiles size={16} className="text-muted-foreground" />
+            </button>
+            <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+              <IconWindowCursor size={16} className="text-muted-foreground" />
+            </button>
+            <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+              <IconClock size={16} className="text-muted-foreground" />
+            </button>
+            <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+              <IconFolder1 size={16} className="text-muted-foreground" />
+            </button>
+            <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+              <IconBooks size={16} className="text-muted-foreground" />
+            </button>
+          </nav>
+        </div>
+
+        {/* Bottom nav */}
+        <div className="flex flex-col items-center gap-1 px-4">
+          <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+            <IconSettingsSliderHor size={16} className="text-muted-foreground" />
+          </button>
+          <button className="flex size-9 items-center justify-center rounded-md hover:bg-muted">
+            <IconCircleQuestionmark size={16} className="text-muted-foreground" />
+          </button>
+        </div>
+      </aside>
+
+      {/* Main content */}
+      <div className="flex flex-1 gap-2.5 pr-2.5 py-2.5">
+        {/* Chat pane */}
+        <div className="flex w-[380px] shrink-0 flex-col rounded-lg bg-background shadow-sm border border-border/50">
+          {/* Chat header */}
+          <header className="flex items-center justify-between px-2.5 py-3 min-h-[56px]">
+            <div className="flex items-center">
+              <button className="flex size-8 items-center justify-center rounded-md hover:bg-muted">
+                <IconArrowLeft size={16} />
+              </button>
+              <span className="px-1.5 text-sm font-medium">New thread</span>
+            </div>
+            <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+              <IconDotGrid1x3Horizontal size={16} />
+            </button>
+          </header>
+
+          {/* Chat content */}
+          <div className="flex-1 px-4 py-3">
+            {/* Chat messages would go here */}
+          </div>
+        </div>
+
+        {/* Editor pane */}
+        <div className="flex min-w-0 flex-1 flex-col rounded-lg bg-background shadow-sm border border-border/50 overflow-hidden">
+          {/* Editor header */}
+          <header className="flex items-center justify-between px-4 pt-3 pb-2">
+            <div className="flex items-center gap-1.5">
+              <span className="text-sm font-medium">Stock Purchase Agreement 9.docx</span>
+              <span className="text-[10px] text-muted-foreground">✎</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button variant="outline" size="sm">
+                <IconPeopleAdd2 size={16} />
+                Share
+              </Button>
+              <Button size="sm">
+                <IconArrowInbox size={16} />
+                Export
+              </Button>
+              <button className="flex size-8 items-center justify-center rounded hover:bg-muted ml-1">
+                <IconCrossLarge size={16} className="text-muted-foreground" />
+              </button>
+            </div>
+          </header>
+
+          {/* Toolbar */}
+          <div className="px-4 pb-2">
+            {/* Tabs */}
+            <div className="flex gap-4 px-2 mb-2">
+              <button className="border-b border-foreground pb-2 text-sm font-medium">Home</button>
+              <button className="pb-2 text-sm text-muted-foreground hover:text-foreground">Insert</button>
+              <button className="pb-2 text-sm text-muted-foreground hover:text-foreground">Layout</button>
+            </div>
+
+            {/* Formatting toolbar */}
+            <div className="flex items-center gap-1 rounded-lg bg-[var(--bg-component)] px-2 py-2">
+              {/* Style dropdown */}
+              <button className="flex items-center gap-0.5 px-2 py-1.5 text-sm hover:bg-muted rounded">
+                <span>Paragraph</span>
+                <IconChevronDownSmall size={12} className="text-muted-foreground" />
+              </button>
+
+              {/* Font dropdown */}
+              <button className="flex items-center gap-0.5 px-2 py-1.5 text-sm hover:bg-muted rounded max-w-[128px]">
+                <span className="truncate">Times New Roman</span>
+                <IconChevronDownSmall size={12} className="text-muted-foreground" />
+              </button>
+
+              {/* Size dropdown */}
+              <button className="flex items-center gap-0.5 px-2 py-1.5 text-sm hover:bg-muted rounded min-w-[48px]">
+                <span>11</span>
+                <IconChevronDownSmall size={12} className="text-muted-foreground" />
+              </button>
+
+              <div className="mx-1 h-3 w-px bg-border" />
+
+              {/* Text formatting */}
+              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                <IconBold size={16} />
+              </button>
+              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                <IconItalic size={16} />
+              </button>
+              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                <IconUnderline size={16} />
+              </button>
+              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                <IconStrikeThrough size={16} />
+              </button>
+
+              <div className="mx-1 h-3 w-px bg-border" />
+
+              {/* Color picker */}
+              <button className="flex items-center gap-0.5 px-2 py-1.5 hover:bg-muted rounded">
+                <div className="size-3.5 rounded-full bg-foreground" />
+                <IconChevronDownSmall size={12} className="text-muted-foreground" />
+              </button>
+
+              <div className="mx-1 h-3 w-px bg-border" />
+
+              {/* Lists */}
+              <button className="flex items-center gap-0.5 px-2 py-1.5 hover:bg-muted rounded">
+                <span className="text-sm">•≡</span>
+                <IconChevronDownSmall size={12} className="text-muted-foreground" />
+              </button>
+              <button className="flex items-center gap-0.5 px-2 py-1.5 hover:bg-muted rounded">
+                <span className="text-sm">1≡</span>
+                <IconChevronDownSmall size={12} className="text-muted-foreground" />
+              </button>
+
+              <div className="mx-1 h-3 w-px bg-border" />
+
+              {/* Alignment */}
+              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                <IconAlignmentLeft size={16} />
+              </button>
+              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                <IconAlignmentCenter size={16} />
+              </button>
+              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                <IconAlignmentRight size={16} />
+              </button>
+
+              <div className="mx-1 h-3 w-px bg-border" />
+
+              {/* Link */}
+              <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
+                <IconChainLink1 size={16} />
+              </button>
+            </div>
+          </div>
+
+          {/* Document area */}
+          <div className="flex-1 overflow-auto px-4 py-8">
+            <div className="mx-auto max-w-[816px] min-h-[1056px] bg-white shadow-sm border border-border/30 p-[96px]">
+              {/* Document content would go here */}
+              <p className="text-muted-foreground/50 font-serif">Start typing...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
