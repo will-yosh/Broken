@@ -101,6 +101,7 @@
   /* Background colors */
   --bg-primary: #ffffff;
   --bg-accent: #f6f5f4;
+  --bg-subtle: #f7f6f4;
   --bg-component: #f7f6f4;
 
   /* Border colors */
@@ -170,6 +171,7 @@
   /* Background colors */
   --bg-primary: #1a1917;
   --bg-accent: #2a2826;
+  --bg-subtle: #2a2826;
   --bg-component: #2a2826;
 
   /* Border colors */
