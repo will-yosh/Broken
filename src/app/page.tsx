@@ -129,35 +129,37 @@ export default function Editor() {
           </header>
 
           {/* Toolbar */}
-          <div className="px-4 pb-2">
+          <div className="flex flex-col px-4 pb-2">
             {/* Tabs */}
-            <div className="flex gap-4 px-2 mb-2">
-              <button className="border-b border-foreground pb-2 text-sm font-medium">Home</button>
-              <button className="pb-2 text-sm text-muted-foreground hover:text-foreground">Insert</button>
-              <button className="pb-2 text-sm text-muted-foreground hover:text-foreground">Layout</button>
+            <div className="flex gap-4 px-2">
+              <button className="border-b border-foreground py-2 text-sm font-medium">Home</button>
+              <button className="py-2 text-sm text-muted-foreground hover:text-foreground">Insert</button>
+              <button className="py-2 text-sm text-muted-foreground hover:text-foreground">Layout</button>
             </div>
 
             {/* Formatting toolbar */}
-            <div className="flex items-center gap-1 rounded-lg bg-[var(--bg-component)] px-2 py-2">
+            <div className="flex h-[52px] min-h-[52px] items-center rounded-lg bg-[var(--bg-component)] px-2">
               {/* Style dropdown */}
-              <button className="flex items-center gap-0.5 px-2 py-1.5 text-sm hover:bg-muted rounded">
-                <span>Paragraph</span>
+              <button className="flex w-[107px] items-center gap-0.5 py-1.5 pl-2 pr-1.5 text-sm hover:bg-muted rounded">
+                <span className="flex-1">Paragraph</span>
                 <IconChevronDownSmall size={12} className="text-muted-foreground" />
               </button>
 
               {/* Font dropdown */}
-              <button className="flex items-center gap-0.5 px-2 py-1.5 text-sm hover:bg-muted rounded max-w-[128px]">
-                <span className="truncate">Times New Roman</span>
+              <button className="flex max-w-[128px] items-center gap-0.5 py-1.5 pl-2 pr-1.5 text-sm hover:bg-muted rounded">
+                <span className="flex-1 truncate">Times New Roman</span>
                 <IconChevronDownSmall size={12} className="text-muted-foreground" />
               </button>
 
               {/* Size dropdown */}
-              <button className="flex items-center gap-0.5 px-2 py-1.5 text-sm hover:bg-muted rounded min-w-[48px]">
-                <span>11</span>
+              <button className="flex min-w-[48px] items-center gap-0.5 py-1.5 pl-2 pr-1.5 text-sm hover:bg-muted rounded">
+                <span className="flex-1">11</span>
                 <IconChevronDownSmall size={12} className="text-muted-foreground" />
               </button>
 
-              <div className="mx-1 h-3 w-px bg-border" />
+              <div className="flex h-8 items-center justify-center px-1">
+                <div className="h-3 w-px bg-border" />
+              </div>
 
               {/* Text formatting */}
               <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
@@ -173,27 +175,33 @@ export default function Editor() {
                 <IconStrikeThrough size={16} />
               </button>
 
-              <div className="mx-1 h-3 w-px bg-border" />
+              <div className="flex h-8 items-center justify-center px-1">
+                <div className="h-3 w-px bg-border" />
+              </div>
 
               {/* Color picker */}
-              <button className="flex items-center gap-0.5 px-2 py-1.5 hover:bg-muted rounded">
+              <button className="flex w-12 items-center justify-between py-1.5 pl-2 pr-1.5 hover:bg-muted rounded">
                 <div className="size-3.5 rounded-full bg-foreground" />
                 <IconChevronDownSmall size={12} className="text-muted-foreground" />
               </button>
 
-              <div className="mx-1 h-3 w-px bg-border" />
+              <div className="flex h-8 items-center justify-center px-1">
+                <div className="h-3 w-px bg-border" />
+              </div>
 
               {/* Lists */}
-              <button className="flex items-center gap-0.5 px-2 py-1.5 hover:bg-muted rounded">
+              <button className="flex w-12 items-center justify-between py-1.5 pl-2 pr-1.5 hover:bg-muted rounded">
                 <span className="text-sm">•≡</span>
                 <IconChevronDownSmall size={12} className="text-muted-foreground" />
               </button>
-              <button className="flex items-center gap-0.5 px-2 py-1.5 hover:bg-muted rounded">
+              <button className="flex w-12 items-center justify-between py-1.5 pl-2 pr-1.5 hover:bg-muted rounded">
                 <span className="text-sm">1≡</span>
                 <IconChevronDownSmall size={12} className="text-muted-foreground" />
               </button>
 
-              <div className="mx-1 h-3 w-px bg-border" />
+              <div className="flex h-8 items-center justify-center px-1">
+                <div className="h-3 w-px bg-border" />
+              </div>
 
               {/* Alignment */}
               <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
@@ -206,7 +214,9 @@ export default function Editor() {
                 <IconAlignmentRight size={16} />
               </button>
 
-              <div className="mx-1 h-3 w-px bg-border" />
+              <div className="flex h-8 items-center justify-center px-1">
+                <div className="h-3 w-px bg-border" />
+              </div>
 
               {/* Link */}
               <button className="flex size-8 items-center justify-center rounded hover:bg-muted">
