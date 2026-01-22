@@ -118,6 +118,7 @@ export default function Editor() {
   const [fontSize, setFontSize] = useState("11");
   const [isEditingFontSize, setIsEditingFontSize] = useState(false);
   const [zoomLevel, setZoomLevel] = useState("100");
+  const [isEditingZoom, setIsEditingZoom] = useState(false);
   const [separatePages, setSeparatePages] = useState(true);
   const [textStyle, setTextStyle] = useState("Normal");
   const [selectedFont, setSelectedFont] = useState("Times New Roman");
@@ -127,6 +128,7 @@ export default function Editor() {
   const [zoomSliderOpacity, setZoomSliderOpacity] = useState(0);
   const fontSizeInputRef = useRef<HTMLInputElement>(null);
   const fileNameInputRef = useRef<HTMLInputElement>(null);
+  const zoomInputRef = useRef<HTMLInputElement>(null);
   const documentAreaRef = useRef<HTMLDivElement>(null);
   const zoomSliderRef = useRef<HTMLDivElement>(null);
 
@@ -198,6 +200,13 @@ export default function Editor() {
       fileNameInputRef.current.select();
     }
   }, [isEditingFileName]);
+
+  useEffect(() => {
+    if (isEditingZoom && zoomInputRef.current) {
+      zoomInputRef.current.focus();
+      zoomInputRef.current.select();
+    }
+  }, [isEditingZoom]);
 
   // Track mouse position for zoom slider proximity effect
   const handleDocumentAreaMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
@@ -572,6 +581,71 @@ export default function Editor() {
                     <div className="h-3 w-px bg-border" />
                   </div>
 
+                  {/* Zoom level input */}
+                  <div className="flex h-8 w-[62px] items-center rounded-lg hover:bg-black/5 active:bg-black/10 transition-all">
+                    {isEditingZoom ? (
+                      <input
+                        ref={zoomInputRef}
+                        type="text"
+                        value={zoomLevel}
+                        onChange={(e) => {
+                          const value = e.target.value.replace(/[^0-9]/g, '');
+                          setZoomLevel(value);
+                        }}
+                        onBlur={() => {
+                          setIsEditingZoom(false);
+                          const num = parseInt(zoomLevel);
+                          if (!zoomLevel || num < 25) setZoomLevel("25");
+                          else if (num > 200) setZoomLevel("200");
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            setIsEditingZoom(false);
+                            const num = parseInt(zoomLevel);
+                            if (!zoomLevel || num < 25) setZoomLevel("25");
+                            else if (num > 200) setZoomLevel("200");
+                          }
+                          if (e.key === "Escape") {
+                            setIsEditingZoom(false);
+                          }
+                        }}
+                        className="h-8 w-[42px] bg-transparent pl-2 text-sm font-medium outline-none cursor-text ring-1 ring-foreground/50 rounded-md"
+                      />
+                    ) : (
+                      <button 
+                        className="h-8 w-[42px] pl-2 text-sm font-medium cursor-text text-left"
+                        onClick={() => setIsEditingZoom(true)}
+                      >
+                        {zoomLevel}%
+                      </button>
+                    )}
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <button className="h-8 w-[20px] flex items-center justify-center cursor-pointer hover:bg-black/5 rounded">
+                          <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                        </button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="start" alignOffset={-42} className="min-w-[70px]">
+                        {[50, 75, 90, 100, 125, 150, 200].map((zoom) => (
+                          <DropdownMenuItem 
+                            key={zoom} 
+                            onClick={() => setZoomLevel(String(zoom))}
+                            className="flex items-center justify-between"
+                          >
+                            <span>{zoom}%</span>
+                            {zoomLevel === String(zoom) && (
+                              <IconCheckmark1 size={14} className="text-muted-foreground" />
+                            )}
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
+
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-border" />
+                  </div>
+
                   {/* Font dropdown */}
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -848,34 +922,6 @@ export default function Editor() {
                       <DropdownMenuItem>
                         Clear formatting
                       </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-
-                  <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
-                  </div>
-
-                  {/* Zoom dropdown */}
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="tertiary" className="w-[70px] justify-between gap-0.5 pl-2 pr-1.5 data-[state=open]:bg-black/10">
-                        <span>{zoomLevel}%</span>
-                        <IconChevronDownSmall size={12} className="text-muted-foreground" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="start" className="min-w-[80px]">
-                      {[50, 75, 90, 100, 125, 150, 200].map((zoom) => (
-                        <DropdownMenuItem 
-                          key={zoom} 
-                          onClick={() => setZoomLevel(String(zoom))}
-                          className="flex items-center justify-between"
-                        >
-                          <span>{zoom}%</span>
-                          {zoomLevel === String(zoom) && (
-                            <IconCheckmark1 size={14} className="text-muted-foreground" />
-                          )}
-                        </DropdownMenuItem>
-                      ))}
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </>
