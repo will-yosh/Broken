@@ -666,7 +666,7 @@ export default function Editor() {
                     )}
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <button className="h-8 w-[20px] flex items-center justify-center cursor-pointer hover:bg-black/5 rounded">
+                        <button className="h-8 w-[20px] flex items-center justify-center cursor-pointer hover:bg-black/5 rounded-r-lg">
                           <IconChevronDownSmall size={12} className="text-muted-foreground" />
                         </button>
                       </DropdownMenuTrigger>
@@ -753,7 +753,7 @@ export default function Editor() {
                     )}
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <button className="h-8 w-[20px] flex items-center justify-center cursor-pointer hover:bg-black/5 rounded">
+                        <button className="h-8 w-[20px] flex items-center justify-center cursor-pointer hover:bg-black/5 rounded-r-lg">
                           <IconChevronDownSmall size={12} className="text-muted-foreground" />
                         </button>
                       </DropdownMenuTrigger>
