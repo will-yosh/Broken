@@ -22,6 +22,12 @@ import { IconStopCircle } from "@central-icons-react/round-outlined-radius-2-str
 import { IconGlobe } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconGlobe";
 import { IconArrowUndoUp } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconArrowUndoUp";
 import { IconArrowRedoDown } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconArrowRedoDown";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface Message {
   id: string;
@@ -198,6 +204,7 @@ export default function Chat() {
   const isTyped = composerState === "typed";
 
   return (
+    <TooltipProvider delayDuration={300}>
     <div className="flex h-screen overflow-hidden bg-accent">
       {/* Sidebar */}
       <aside className="flex w-[68px] shrink-0 flex-col items-center justify-between py-2.5">
@@ -386,25 +393,50 @@ export default function Chat() {
                 <div className="flex items-center justify-between px-3 pb-3">
                   {/* Left side buttons */}
                   <div className="flex items-center">
-                    <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5 text-[#524f49]">
-                      <IconArrowUndoUp size={16} />
-                    </button>
-                    <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5 text-[#524f49]">
-                      <IconArrowRedoDown size={16} />
-                    </button>
-                    <button className="flex items-center gap-1 h-8 px-2 pr-3 rounded-lg hover:bg-black/5 text-[#524f49]">
-                      <IconPaperclip1 size={16} />
-                      <span className="text-sm font-medium">Files</span>
-                    </button>
-                    <button className="flex items-center gap-1 h-8 px-2 pr-3 rounded-lg hover:bg-black/5 text-[#524f49]">
-                      <IconLibrary size={16} />
-                      <span className="text-sm font-medium">Sources</span>
-                    </button>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5 text-[#524f49]">
+                          <IconArrowUndoUp size={16} />
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent>Undo</TooltipContent>
+                    </Tooltip>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5 text-[#524f49]">
+                          <IconArrowRedoDown size={16} />
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent>Redo</TooltipContent>
+                    </Tooltip>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <button className="flex items-center gap-1 h-8 px-2 pr-3 rounded-lg hover:bg-black/5 text-[#524f49]">
+                          <IconPaperclip1 size={16} />
+                          <span className="text-sm font-medium">Files</span>
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent>Attach files</TooltipContent>
+                    </Tooltip>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <button className="flex items-center gap-1 h-8 px-2 pr-3 rounded-lg hover:bg-black/5 text-[#524f49]">
+                          <IconLibrary size={16} />
+                          <span className="text-sm font-medium">Sources</span>
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent>Add sources</TooltipContent>
+                    </Tooltip>
                     {isTyped && (
-                      <button className="flex items-center gap-1 h-8 px-2 pr-3 rounded-lg hover:bg-black/5 text-[#524f49]">
-                        <IconBubbleSparkle size={16} />
-                        <span className="text-sm font-medium">Improve</span>
-                      </button>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button className="flex items-center gap-1 h-8 px-2 pr-3 rounded-lg hover:bg-black/5 text-[#524f49]">
+                            <IconBubbleSparkle size={16} />
+                            <span className="text-sm font-medium">Improve</span>
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent>Improve prompt</TooltipContent>
+                      </Tooltip>
                     )}
                   </div>
 
@@ -412,45 +444,76 @@ export default function Chat() {
                   <div className="flex items-center gap-2">
                     <div className="flex items-center">
                       {/* Web Search Toggle */}
-                      <button
-                        onClick={() => setWebSearchEnabled(!webSearchEnabled)}
-                        className={`flex size-8 items-center justify-center rounded-md transition-colors ${
-                          webSearchEnabled
-                            ? "bg-blue-100 text-blue-600"
-                            : "hover:bg-black/5 text-foreground"
-                        }`}
-                        title={webSearchEnabled ? "Web search enabled" : "Enable web search"}
-                      >
-                        <IconGlobe size={16} />
-                      </button>
-                      <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5">
-                        <IconAtom size={16} className="text-foreground" />
-                      </button>
-                      <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5">
-                        <IconSettingsSliderHor size={16} className="text-foreground" />
-                      </button>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button
+                            onClick={() => setWebSearchEnabled(!webSearchEnabled)}
+                            className={`flex size-8 items-center justify-center rounded-md transition-colors ${
+                              webSearchEnabled
+                                ? "bg-blue-100 text-blue-600"
+                                : "hover:bg-black/5 text-foreground"
+                            }`}
+                          >
+                            <IconGlobe size={16} />
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          {webSearchEnabled ? "Disable web search" : "Enable web search"}
+                        </TooltipContent>
+                      </Tooltip>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5">
+                            <IconAtom size={16} className="text-foreground" />
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent>Model</TooltipContent>
+                      </Tooltip>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5">
+                            <IconSettingsSliderHor size={16} className="text-foreground" />
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent>Settings</TooltipContent>
+                      </Tooltip>
                     </div>
 
                     {isLoading ? (
-                      <button
-                        onClick={handleStop}
-                        className="flex size-8 items-center justify-center rounded-md bg-foreground text-background hover:bg-foreground/90"
-                      >
-                        <IconStopCircle size={16} />
-                      </button>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button
+                            onClick={handleStop}
+                            className="flex size-8 items-center justify-center rounded-md bg-foreground text-background hover:bg-foreground/90"
+                          >
+                            <IconStopCircle size={16} />
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent>Stop</TooltipContent>
+                      </Tooltip>
                     ) : isTyped ? (
-                      <button
-                        onClick={handleSend}
-                        className="flex size-8 items-center justify-center rounded-md bg-foreground text-background hover:bg-foreground/90"
-                      >
-                        <IconArrowRight size={16} />
-                      </button>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button
+                            onClick={handleSend}
+                            className="flex size-8 items-center justify-center rounded-md bg-foreground text-background hover:bg-foreground/90"
+                          >
+                            <IconArrowRight size={16} />
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent>Send</TooltipContent>
+                      </Tooltip>
                     ) : (
                       <>
                         <div className="w-0.5 h-3 bg-[#c5c2be]" />
-                        <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5">
-                          <IconMicrophone size={16} className="text-foreground" />
-                        </button>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <button className="flex size-8 items-center justify-center rounded-md hover:bg-black/5">
+                              <IconMicrophone size={16} className="text-foreground" />
+                            </button>
+                          </TooltipTrigger>
+                          <TooltipContent>Voice input</TooltipContent>
+                        </Tooltip>
                       </>
                     )}
                   </div>
@@ -471,5 +534,6 @@ export default function Chat() {
         </div>
       </div>
     </div>
+    </TooltipProvider>
   );
 }

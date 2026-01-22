@@ -2,6 +2,16 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
+import { useEditor, EditorContent } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import Underline from "@tiptap/extension-underline";
+import TextAlign from "@tiptap/extension-text-align";
+import Link from "@tiptap/extension-link";
+import { TextStyle } from "@tiptap/extension-text-style";
+import { Color } from "@tiptap/extension-color";
+import FontFamily from "@tiptap/extension-font-family";
+import Highlight from "@tiptap/extension-highlight";
+import { FontSize } from "@/lib/tiptap-extensions";
 import { IconHomeOpen } from "@central-icons-react/round-filled-radius-2-stroke-2/IconHomeOpen";
 import { IconFolder1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconFolder1";
 import { IconSettingsSliderHor } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconSettingsSliderHor";
@@ -22,6 +32,7 @@ import { IconStrikeThrough } from "@central-icons-react/round-outlined-radius-2-
 import { IconBarsThree2 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconBarsThree2";
 import { IconAlignmentCenter } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconAlignmentCenter";
 import { IconAlignmentRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconAlignmentRight";
+import { IconAlignmentJustify } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconAlignmentJustify";
 import { IconChainLink3 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChainLink3";
 import { IconCheckmark1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCheckmark1";
 import { IconListBullets } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconListBullets";
@@ -43,6 +54,64 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+// Initial document content as HTML
+const initialContent = `
+<h1 style="text-align: center; font-size: 18px; font-weight: bold; margin-bottom: 24px;">RESIDENTIAL LEASE AGREEMENT</h1>
+
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">This Residential Lease Agreement ("Agreement") is entered into as of this 15th day of January, 2026, by and between:</p>
+
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 8px;"><strong>LANDLORD:</strong> Maximilian "Max" Fluffington III, a distinguished Siberian Husky of silver and white coat, residing at 742 Barkley Avenue, Emeryville, California 94608 (hereinafter referred to as "Landlord" or "Good Boy")</p>
+
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;"><strong>TENANT:</strong> Luna Moonhowler, an energetic Alaskan Husky of black and copper markings, currently of 1847 Treat Boulevard, Walnut Creek, California 94597 (hereinafter referred to as "Tenant" or "Very Good Girl")</p>
+
+<h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE I: PREMISES</h2>
+
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Landlord hereby agrees to lease to Tenant the property located at 2847 Hollis Street, Unit 4B, Emeryville, California 94608 (the "Premises"), including one (1) bedroom with premium window access for neighborhood surveillance, one (1) bathroom with tile floors optimal for cooling during summer months, a living area with southern exposure suitable for extended sunbathing sessions, and a kitchen equipped with treat storage facilities.</p>
+
+<h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE II: TERM OF LEASE</h2>
+
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">The term of this Lease shall be for a period of twenty-four (24) months, commencing on February 1, 2026, and terminating on January 31, 2028, unless sooner terminated or extended pursuant to the terms hereof. This period has been calculated to encompass exactly two (2) complete shedding seasons per year, totaling four (4) major shedding events, also known as "Fur Explosions" or "The Fluffening."</p>
+
+<h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE III: RENT AND PAYMENT</h2>
+
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant agrees to pay Landlord monthly rent in the amount of two thousand three hundred dollars ($2,300.00), payable in advance on the first day of each calendar month. Payment may be rendered in U.S. currency, certified check, or the equivalent value in premium bacon treats (market rate applies, minimum quality grade: applewood smoked).</p>
+
+<h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE IV: FUR MANAGEMENT AND SHEDDING RESPONSIBILITIES</h2>
+
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 8px;"><strong>Section 4.1 - Acknowledgment of Shedding:</strong> Both parties acknowledge and accept that, as Huskies, they are blessed with magnificent double coats that shed prolifically. Tenant understands that the phrase "a little fur never hurt anyone" shall be the governing philosophy of this tenancy.</p>
+
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 8px;"><strong>Section 4.2 - Regular Maintenance:</strong> Tenant shall be responsible for weekly vacuuming of all floors, furniture, and any surfaces where fur has accumulated to a depth exceeding one-quarter inch (0.25"). Landlord agrees to provide one (1) Dyson Animal vacuum cleaner, pre-loaded with seventeen (17) replacement filters.</p>
+
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 8px;"><strong>Section 4.3 - Seasonal Shedding Events:</strong> During bi-annual "coat blow" periods (typically occurring in Spring and Fall), Tenant agrees to increase cleaning frequency to daily and shall not lodge complaints about fur tumbleweeds, regardless of size. Any fur accumulation resembling a "second dog" shall be addressed within forty-eight (48) hours.</p>
+
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;"><strong>Section 4.4 - Shared Brushing Duties:</strong> Both parties agree to participate in mutual brushing sessions no less than twice weekly. The party being brushed shall remain reasonably still and resist the urge to dramatically flop over or initiate zoomies mid-session.</p>
+
+<h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE V: NOISE AND HOWLING PROVISIONS</h2>
+
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant acknowledges that the Premises are located within a residential building and agrees to limit excessive howling, awoo-ing, and dramatic vocalizations to the hours between 8:00 AM and 9:00 PM, except in cases of emergency (including but not limited to: mail carrier sightings, squirrel invasions, or the sound of treat bags opening anywhere within a three-block radius).</p>
+
+<h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE VI: MISCELLANEOUS PROVISIONS</h2>
+
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;"><strong>6.1</strong> Tenant shall have unlimited access to the apartment's air conditioning system during summer months. <strong>6.2</strong> The couch is hereby designated as a communal napping zone. <strong>6.3</strong> Neither party shall judge the other for excessive treat consumption. <strong>6.4</strong> Snow days shall be celebrated with mandatory outdoor play sessions.</p>
+
+<p style="font-size: 11px; line-height: 1.6; margin-top: 32px; margin-bottom: 8px;">IN WITNESS WHEREOF, the parties have executed this Agreement as of the date first written above.</p>
+
+<div style="display: flex; justify-content: space-between; margin-top: 48px;">
+  <div style="font-size: 11px;">
+    <p style="margin-bottom: 32px;">_________________________</p>
+    <p><strong>Max Fluffington III</strong></p>
+    <p>Landlord</p>
+    <p style="font-size: 10px; font-style: italic; margin-top: 4px;">(paw print acceptable)</p>
+  </div>
+  <div style="font-size: 11px;">
+    <p style="margin-bottom: 32px;">_________________________</p>
+    <p><strong>Luna Moonhowler</strong></p>
+    <p>Tenant</p>
+    <p style="font-size: 10px; font-style: italic; margin-top: 4px;">(paw print acceptable)</p>
+  </div>
+</div>
+`;
+
 export default function Editor() {
   const [activeTab, setActiveTab] = useState<"home" | "insert" | "layout" | "references" | "review" | "view">("home");
   const [documentMode, setDocumentMode] = useState<"editing" | "reviewing" | "viewing">("editing");
@@ -50,10 +119,6 @@ export default function Editor() {
   const [isEditingFontSize, setIsEditingFontSize] = useState(false);
   const [zoomLevel, setZoomLevel] = useState("100");
   const [separatePages, setSeparatePages] = useState(true);
-  const [isBold, setIsBold] = useState(false);
-  const [isItalic, setIsItalic] = useState(false);
-  const [isUnderline, setIsUnderline] = useState(false);
-  const [isStrikethrough, setIsStrikethrough] = useState(false);
   const [textStyle, setTextStyle] = useState("Normal");
   const [selectedFont, setSelectedFont] = useState("Times New Roman");
   const [fileName, setFileName] = useState("Residential Lease Agreement.docx");
@@ -64,6 +129,37 @@ export default function Editor() {
   const fileNameInputRef = useRef<HTMLInputElement>(null);
   const documentAreaRef = useRef<HTMLDivElement>(null);
   const zoomSliderRef = useRef<HTMLDivElement>(null);
+
+  // Initialize Tiptap editor
+  const editor = useEditor({
+    extensions: [
+      StarterKit.configure({
+        heading: {
+          levels: [1, 2, 3],
+        },
+      }),
+      Underline,
+      TextAlign.configure({
+        types: ["heading", "paragraph"],
+      }),
+      Link.configure({
+        openOnClick: false,
+      }),
+      TextStyle,
+      Color,
+      FontFamily,
+      FontSize,
+      Highlight,
+    ],
+    content: initialContent,
+    immediatelyRender: false,
+    editorProps: {
+      attributes: {
+        class: "outline-none min-h-full",
+        style: `font-family: 'Times New Roman', Times, serif; color: #000;`,
+      },
+    },
+  });
 
   const colorOptions = [
     { name: "Black", value: "#000000" },
@@ -88,10 +184,6 @@ export default function Editor() {
     { name: "Verdana", family: "Verdana, Geneva, sans-serif" },
     { name: "Trebuchet MS", family: "'Trebuchet MS', sans-serif" },
   ];
-
-  const getSelectedFontFamily = () => {
-    return fontOptions.find(f => f.name === selectedFont)?.family || "'Times New Roman', Times, serif";
-  };
 
   useEffect(() => {
     if (isEditingFontSize && fontSizeInputRef.current) {
@@ -137,6 +229,120 @@ export default function Editor() {
   const handleZoomChange = (newZoom: number) => {
     setZoomLevel(String(Math.round(newZoom)));
   };
+
+  // Toolbar action handlers
+  const handleBold = () => {
+    editor?.chain().focus().toggleBold().run();
+  };
+
+  const handleItalic = () => {
+    editor?.chain().focus().toggleItalic().run();
+  };
+
+  const handleUnderline = () => {
+    editor?.chain().focus().toggleUnderline().run();
+  };
+
+  const handleStrikethrough = () => {
+    editor?.chain().focus().toggleStrike().run();
+  };
+
+  const handleAlignLeft = () => {
+    editor?.chain().focus().setTextAlign("left").run();
+  };
+
+  const handleAlignCenter = () => {
+    editor?.chain().focus().setTextAlign("center").run();
+  };
+
+  const handleAlignRight = () => {
+    editor?.chain().focus().setTextAlign("right").run();
+  };
+
+  const handleAlignJustify = () => {
+    editor?.chain().focus().setTextAlign("justify").run();
+  };
+
+  const handleBulletList = () => {
+    editor?.chain().focus().toggleBulletList().run();
+  };
+
+  const handleOrderedList = () => {
+    editor?.chain().focus().toggleOrderedList().run();
+  };
+
+  const handleUndo = () => {
+    editor?.chain().focus().undo().run();
+  };
+
+  const handleRedo = () => {
+    editor?.chain().focus().redo().run();
+  };
+
+  const handleFontChange = (fontName: string) => {
+    setSelectedFont(fontName);
+    const font = fontOptions.find(f => f.name === fontName);
+    if (font && editor) {
+      editor.chain().focus().setFontFamily(font.family).run();
+    }
+  };
+
+  const handleFontSizeChange = (size: string) => {
+    setFontSize(size);
+    if (editor) {
+      // @ts-expect-error - custom extension command
+      editor.chain().focus().setFontSize(`${size}pt`).run();
+    }
+  };
+
+  const handleColorChange = (color: string) => {
+    setSelectedColor(color);
+    editor?.chain().focus().setColor(color).run();
+  };
+
+  const handleLink = () => {
+    const url = window.prompt("Enter URL:");
+    if (url && editor) {
+      editor.chain().focus().setLink({ href: url }).run();
+    }
+  };
+
+  const handleStyleChange = (style: string) => {
+    setTextStyle(style);
+    if (!editor) return;
+
+    switch (style) {
+      case "Normal":
+        editor.chain().focus().setParagraph().run();
+        break;
+      case "Heading 1":
+        editor.chain().focus().toggleHeading({ level: 1 }).run();
+        break;
+      case "Heading 2":
+        editor.chain().focus().toggleHeading({ level: 2 }).run();
+        break;
+      case "Title":
+        editor.chain().focus().toggleHeading({ level: 1 }).run();
+        break;
+      case "Subtitle":
+        editor.chain().focus().toggleHeading({ level: 2 }).run();
+        break;
+      default:
+        editor.chain().focus().setParagraph().run();
+    }
+  };
+
+  // Check active states
+  const isBold = editor?.isActive("bold") ?? false;
+  const isItalic = editor?.isActive("italic") ?? false;
+  const isUnderline = editor?.isActive("underline") ?? false;
+  const isStrikethrough = editor?.isActive("strike") ?? false;
+  const isAlignLeft = editor?.isActive({ textAlign: "left" }) ?? true;
+  const isAlignCenter = editor?.isActive({ textAlign: "center" }) ?? false;
+  const isAlignRight = editor?.isActive({ textAlign: "right" }) ?? false;
+  const isAlignJustify = editor?.isActive({ textAlign: "justify" }) ?? false;
+  const isBulletList = editor?.isActive("bulletList") ?? false;
+  const isOrderedList = editor?.isActive("orderedList") ?? false;
 
   return (
     <div className="flex h-screen overflow-hidden bg-accent">
@@ -345,10 +551,20 @@ export default function Editor() {
               {activeTab === "home" && (
                 <>
                   {/* Undo/Redo */}
-                  <Button variant="tertiary" size="icon">
+                  <Button 
+                    variant="tertiary" 
+                    size="icon"
+                    onClick={handleUndo}
+                    disabled={!editor?.can().undo()}
+                  >
                     <IconStepBack size={16} />
                   </Button>
-                  <Button variant="tertiary" size="icon" disabled>
+                  <Button 
+                    variant="tertiary" 
+                    size="icon" 
+                    onClick={handleRedo}
+                    disabled={!editor?.can().redo()}
+                  >
                     <IconStepForwards size={16} />
                   </Button>
 
@@ -368,7 +584,7 @@ export default function Editor() {
                       {fontOptions.map((font) => (
                         <DropdownMenuItem 
                           key={font.name} 
-                          onClick={() => setSelectedFont(font.name)}
+                          onClick={() => handleFontChange(font.name)}
                           className="flex items-center justify-between"
                         >
                           <span style={{ fontFamily: font.family }}>{font.name}</span>
@@ -394,11 +610,13 @@ export default function Editor() {
                         onBlur={() => {
                           setIsEditingFontSize(false);
                           if (!fontSize || parseInt(fontSize) < 1) setFontSize("11");
+                          handleFontSizeChange(fontSize || "11");
                         }}
                         onKeyDown={(e) => {
                           if (e.key === "Enter") {
                             setIsEditingFontSize(false);
                             if (!fontSize || parseInt(fontSize) < 1) setFontSize("11");
+                            handleFontSizeChange(fontSize || "11");
                           }
                           if (e.key === "Escape") {
                             setIsEditingFontSize(false);
@@ -424,7 +642,7 @@ export default function Editor() {
                         {[8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 26, 28, 36, 48, 72].map((size) => (
                           <DropdownMenuItem 
                             key={size} 
-                            onClick={() => setFontSize(String(size))}
+                            onClick={() => handleFontSizeChange(String(size))}
                             className="flex items-center justify-between"
                           >
                             <span>{size}</span>
@@ -446,7 +664,7 @@ export default function Editor() {
                     variant="tertiary" 
                     size="icon"
                     className={isBold ? "bg-black/10" : ""}
-                    onClick={() => setIsBold(!isBold)}
+                    onClick={handleBold}
                   >
                     <IconBold size={16} />
                   </Button>
@@ -454,7 +672,7 @@ export default function Editor() {
                     variant="tertiary" 
                     size="icon"
                     className={isItalic ? "bg-black/10" : ""}
-                    onClick={() => setIsItalic(!isItalic)}
+                    onClick={handleItalic}
                   >
                     <IconItalic size={16} />
                   </Button>
@@ -462,7 +680,7 @@ export default function Editor() {
                     variant="tertiary" 
                     size="icon"
                     className={isUnderline ? "bg-black/10" : ""}
-                    onClick={() => setIsUnderline(!isUnderline)}
+                    onClick={handleUnderline}
                   >
                     <IconUnderline size={16} />
                   </Button>
@@ -470,7 +688,7 @@ export default function Editor() {
                     variant="tertiary" 
                     size="icon"
                     className={isStrikethrough ? "bg-black/10" : ""}
-                    onClick={() => setIsStrikethrough(!isStrikethrough)}
+                    onClick={handleStrikethrough}
                   >
                     <IconStrikeThrough size={16} />
                   </Button>
@@ -491,7 +709,7 @@ export default function Editor() {
                       {colorOptions.map((color) => (
                         <DropdownMenuItem
                           key={color.value}
-                          onClick={() => setSelectedColor(color.value)}
+                          onClick={() => handleColorChange(color.value)}
                           className="flex items-center gap-2.5"
                         >
                           <div
@@ -517,11 +735,19 @@ export default function Editor() {
                   </div>
 
                   {/* Lists */}
-                  <Button variant="tertiary" className="w-12 justify-between pl-2 pr-1.5">
+                  <Button 
+                    variant="tertiary" 
+                    className={`w-12 justify-between pl-2 pr-1.5 ${isBulletList ? "bg-black/10" : ""}`}
+                    onClick={handleBulletList}
+                  >
                     <IconListBullets size={16} />
                     <IconChevronDownSmall size={12} className="text-muted-foreground" />
                   </Button>
-                  <Button variant="tertiary" className="w-12 justify-between pl-2 pr-1.5">
+                  <Button 
+                    variant="tertiary" 
+                    className={`w-12 justify-between pl-2 pr-1.5 ${isOrderedList ? "bg-black/10" : ""}`}
+                    onClick={handleOrderedList}
+                  >
                     <IconNumberedList size={16} />
                     <IconChevronDownSmall size={12} className="text-muted-foreground" />
                   </Button>
@@ -531,14 +757,37 @@ export default function Editor() {
                   </div>
 
                   {/* Alignment */}
-                  <Button variant="tertiary" size="icon">
+                  <Button 
+                    variant="tertiary" 
+                    size="icon"
+                    className={isAlignLeft ? "bg-black/10" : ""}
+                    onClick={handleAlignLeft}
+                  >
                     <IconBarsThree2 size={16} />
                   </Button>
-                  <Button variant="tertiary" size="icon">
+                  <Button 
+                    variant="tertiary" 
+                    size="icon"
+                    className={isAlignCenter ? "bg-black/10" : ""}
+                    onClick={handleAlignCenter}
+                  >
                     <IconAlignmentCenter size={16} />
                   </Button>
-                  <Button variant="tertiary" size="icon">
+                  <Button 
+                    variant="tertiary" 
+                    size="icon"
+                    className={isAlignRight ? "bg-black/10" : ""}
+                    onClick={handleAlignRight}
+                  >
                     <IconAlignmentRight size={16} />
+                  </Button>
+                  <Button 
+                    variant="tertiary" 
+                    size="icon"
+                    className={isAlignJustify ? "bg-black/10" : ""}
+                    onClick={handleAlignJustify}
+                  >
+                    <IconAlignmentJustify size={16} />
                   </Button>
 
                   <div className="flex h-8 items-center justify-center px-1">
@@ -546,7 +795,12 @@ export default function Editor() {
                   </div>
 
                   {/* Link */}
-                  <Button variant="tertiary" size="icon">
+                  <Button 
+                    variant="tertiary" 
+                    size="icon"
+                    className={editor?.isActive("link") ? "bg-black/10" : ""}
+                    onClick={handleLink}
+                  >
                     <IconChainLink3 size={16} />
                   </Button>
 
@@ -563,25 +817,25 @@ export default function Editor() {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="w-[180px]">
-                      <DropdownMenuItem onClick={() => setTextStyle("Normal")}>
+                      <DropdownMenuItem onClick={() => handleStyleChange("Normal")}>
                         Normal
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setTextStyle("Heading 1")}>
+                      <DropdownMenuItem onClick={() => handleStyleChange("Heading 1")}>
                         <span className="text-lg font-bold">Heading 1</span>
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setTextStyle("Heading 2")}>
+                      <DropdownMenuItem onClick={() => handleStyleChange("Heading 2")}>
                         <span className="text-base font-bold">Heading 2</span>
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setTextStyle("Title")}>
+                      <DropdownMenuItem onClick={() => handleStyleChange("Title")}>
                         <span className="text-xl font-semibold">Title</span>
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setTextStyle("Subtitle")}>
+                      <DropdownMenuItem onClick={() => handleStyleChange("Subtitle")}>
                         <span className="text-base text-muted-foreground">Subtitle</span>
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setTextStyle("Emphasis")}>
+                      <DropdownMenuItem onClick={() => handleStyleChange("Emphasis")}>
                         <span className="italic">Emphasis</span>
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setTextStyle("Strong")}>
+                      <DropdownMenuItem onClick={() => handleStyleChange("Strong")}>
                         <span className="font-bold">Strong</span>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
@@ -699,100 +953,10 @@ export default function Editor() {
             onMouseLeave={handleDocumentAreaMouseLeave}
           >
             <div className="mx-auto max-w-[816px] min-h-[1056px] bg-white shadow-[0px_0px_0px_1px_rgba(236,235,233,1)] p-[96px]">
-              <h1 className="text-black text-[18px] font-bold text-center mb-6" style={{ fontFamily: getSelectedFontFamily() }}>
-                RESIDENTIAL LEASE AGREEMENT
-              </h1>
-              
-              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: getSelectedFontFamily() }}>
-                This Residential Lease Agreement ("Agreement") is entered into as of this 15th day of January, 2026, by and between:
-              </p>
-
-              <p className="text-black text-[11px] leading-relaxed mb-2" style={{ fontFamily: getSelectedFontFamily() }}>
-                <strong>LANDLORD:</strong> Maximilian "Max" Fluffington III, a distinguished Siberian Husky of silver and white coat, residing at 742 Barkley Avenue, Emeryville, California 94608 (hereinafter referred to as "Landlord" or "Good Boy")
-              </p>
-
-              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: getSelectedFontFamily() }}>
-                <strong>TENANT:</strong> Luna Moonhowler, an energetic Alaskan Husky of black and copper markings, currently of 1847 Treat Boulevard, Walnut Creek, California 94597 (hereinafter referred to as "Tenant" or "Very Good Girl")
-              </p>
-
-              <h2 className="text-black text-[14px] font-bold mt-6 mb-3" style={{ fontFamily: getSelectedFontFamily() }}>
-                ARTICLE I: PREMISES
-              </h2>
-
-              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: getSelectedFontFamily() }}>
-                Landlord hereby agrees to lease to Tenant the property located at 2847 Hollis Street, Unit 4B, Emeryville, California 94608 (the "Premises"), including one (1) bedroom with premium window access for neighborhood surveillance, one (1) bathroom with tile floors optimal for cooling during summer months, a living area with southern exposure suitable for extended sunbathing sessions, and a kitchen equipped with treat storage facilities.
-              </p>
-
-              <h2 className="text-black text-[14px] font-bold mt-6 mb-3" style={{ fontFamily: getSelectedFontFamily() }}>
-                ARTICLE II: TERM OF LEASE
-              </h2>
-
-              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: getSelectedFontFamily() }}>
-                The term of this Lease shall be for a period of twenty-four (24) months, commencing on February 1, 2026, and terminating on January 31, 2028, unless sooner terminated or extended pursuant to the terms hereof. This period has been calculated to encompass exactly two (2) complete shedding seasons per year, totaling four (4) major shedding events, also known as "Fur Explosions" or "The Fluffening."
-              </p>
-
-              <h2 className="text-black text-[14px] font-bold mt-6 mb-3" style={{ fontFamily: getSelectedFontFamily() }}>
-                ARTICLE III: RENT AND PAYMENT
-              </h2>
-
-              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: getSelectedFontFamily() }}>
-                Tenant agrees to pay Landlord monthly rent in the amount of two thousand three hundred dollars ($2,300.00), payable in advance on the first day of each calendar month. Payment may be rendered in U.S. currency, certified check, or the equivalent value in premium bacon treats (market rate applies, minimum quality grade: applewood smoked).
-              </p>
-
-              <h2 className="text-black text-[14px] font-bold mt-6 mb-3" style={{ fontFamily: getSelectedFontFamily() }}>
-                ARTICLE IV: FUR MANAGEMENT AND SHEDDING RESPONSIBILITIES
-              </h2>
-
-              <p className="text-black text-[11px] leading-relaxed mb-2" style={{ fontFamily: getSelectedFontFamily() }}>
-                <strong>Section 4.1 - Acknowledgment of Shedding:</strong> Both parties acknowledge and accept that, as Huskies, they are blessed with magnificent double coats that shed prolifically. Tenant understands that the phrase "a little fur never hurt anyone" shall be the governing philosophy of this tenancy.
-              </p>
-
-              <p className="text-black text-[11px] leading-relaxed mb-2" style={{ fontFamily: getSelectedFontFamily() }}>
-                <strong>Section 4.2 - Regular Maintenance:</strong> Tenant shall be responsible for weekly vacuuming of all floors, furniture, and any surfaces where fur has accumulated to a depth exceeding one-quarter inch (0.25"). Landlord agrees to provide one (1) Dyson Animal vacuum cleaner, pre-loaded with seventeen (17) replacement filters.
-              </p>
-
-              <p className="text-black text-[11px] leading-relaxed mb-2" style={{ fontFamily: getSelectedFontFamily() }}>
-                <strong>Section 4.3 - Seasonal Shedding Events:</strong> During bi-annual "coat blow" periods (typically occurring in Spring and Fall), Tenant agrees to increase cleaning frequency to daily and shall not lodge complaints about fur tumbleweeds, regardless of size. Any fur accumulation resembling a "second dog" shall be addressed within forty-eight (48) hours.
-              </p>
-
-              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: getSelectedFontFamily() }}>
-                <strong>Section 4.4 - Shared Brushing Duties:</strong> Both parties agree to participate in mutual brushing sessions no less than twice weekly. The party being brushed shall remain reasonably still and resist the urge to dramatically flop over or initiate zoomies mid-session.
-              </p>
-
-              <h2 className="text-black text-[14px] font-bold mt-6 mb-3" style={{ fontFamily: getSelectedFontFamily() }}>
-                ARTICLE V: NOISE AND HOWLING PROVISIONS
-              </h2>
-
-              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: getSelectedFontFamily() }}>
-                Tenant acknowledges that the Premises are located within a residential building and agrees to limit excessive howling, awoo-ing, and dramatic vocalizations to the hours between 8:00 AM and 9:00 PM, except in cases of emergency (including but not limited to: mail carrier sightings, squirrel invasions, or the sound of treat bags opening anywhere within a three-block radius).
-              </p>
-
-              <h2 className="text-black text-[14px] font-bold mt-6 mb-3" style={{ fontFamily: getSelectedFontFamily() }}>
-                ARTICLE VI: MISCELLANEOUS PROVISIONS
-              </h2>
-
-              <p className="text-black text-[11px] leading-relaxed mb-4" style={{ fontFamily: getSelectedFontFamily() }}>
-                <strong>6.1</strong> Tenant shall have unlimited access to the apartment's air conditioning system during summer months. <strong>6.2</strong> The couch is hereby designated as a communal napping zone. <strong>6.3</strong> Neither party shall judge the other for excessive treat consumption. <strong>6.4</strong> Snow days shall be celebrated with mandatory outdoor play sessions.
-              </p>
-
-              <p className="text-black text-[11px] leading-relaxed mt-8 mb-2" style={{ fontFamily: getSelectedFontFamily() }}>
-                IN WITNESS WHEREOF, the parties have executed this Agreement as of the date first written above.
-              </p>
-
-              <div className="flex justify-between mt-12">
-                <div className="text-black text-[11px]" style={{ fontFamily: getSelectedFontFamily() }}>
-                  <p className="mb-8">_________________________</p>
-                  <p><strong>Max Fluffington III</strong></p>
-                  <p>Landlord</p>
-                  <p className="text-[10px] italic mt-1">(paw print acceptable)</p>
-                </div>
-                <div className="text-black text-[11px]" style={{ fontFamily: getSelectedFontFamily() }}>
-                  <p className="mb-8">_________________________</p>
-                  <p><strong>Luna Moonhowler</strong></p>
-                  <p>Tenant</p>
-                  <p className="text-[10px] italic mt-1">(paw print acceptable)</p>
-                </div>
-              </div>
+              <EditorContent 
+                editor={editor} 
+                className="prose prose-sm max-w-none [&_.ProseMirror]:min-h-[800px] [&_.ProseMirror]:outline-none [&_.ProseMirror_h1]:text-center [&_.ProseMirror_h1]:text-[18px] [&_.ProseMirror_h1]:font-bold [&_.ProseMirror_h1]:mb-6 [&_.ProseMirror_h2]:text-[14px] [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_h2]:mt-6 [&_.ProseMirror_h2]:mb-3 [&_.ProseMirror_p]:text-[11px] [&_.ProseMirror_p]:leading-relaxed [&_.ProseMirror_p]:mb-4 [&_.ProseMirror_ul]:text-[11px] [&_.ProseMirror_ol]:text-[11px]"
+              />
             </div>
 
             {/* Zoom Slider - hidden for now, change false to true to re-enable */}
