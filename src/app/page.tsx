@@ -68,7 +68,7 @@ import {
 // Helper component for keyboard shortcut display
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="ml-auto inline-flex items-center justify-center font-sans text-[11px] font-medium text-background/70">
+    <kbd className="ml-auto inline-flex items-center justify-center font-sans text-background/70">
       {children}
     </kbd>
   );
