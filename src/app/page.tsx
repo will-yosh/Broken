@@ -44,10 +44,13 @@ import { IconPencil } from "@central-icons-react/round-outlined-radius-2-stroke-
 import { IconStepBack } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconStepBack";
 import { IconStepForwards } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconStepForwards";
 import { IconColorPalette } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconColorPalette";
+import { IconChevronDoubleLeft } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronDoubleLeft";
+import { IconChevronDoubleRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronDoubleRight";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
@@ -126,6 +129,11 @@ export default function Editor() {
   const [isEditingFileName, setIsEditingFileName] = useState(false);
   const [selectedColor, setSelectedColor] = useState("#000000");
   const [zoomSliderOpacity, setZoomSliderOpacity] = useState(0);
+  const [isChatCollapsed, setIsChatCollapsed] = useState(false);
+  const [bulletListStyle, setBulletListStyle] = useState<"disc" | "circle" | "square">("disc");
+  const [orderedListStyle, setOrderedListStyle] = useState<"decimal" | "lower-alpha" | "upper-alpha" | "lower-roman" | "upper-roman">("decimal");
+  const [bulletDropdownOpen, setBulletDropdownOpen] = useState(false);
+  const [orderedDropdownOpen, setOrderedDropdownOpen] = useState(false);
   const fontSizeInputRef = useRef<HTMLInputElement>(null);
   const fileNameInputRef = useRef<HTMLInputElement>(null);
   const zoomInputRef = useRef<HTMLInputElement>(null);
@@ -273,11 +281,33 @@ export default function Editor() {
   };
 
   const handleBulletList = () => {
-    editor?.chain().focus().toggleBulletList().run();
+    if (!editor) return;
+    editor.chain().focus().toggleBulletList().run();
   };
 
   const handleOrderedList = () => {
-    editor?.chain().focus().toggleOrderedList().run();
+    if (!editor) return;
+    editor.chain().focus().toggleOrderedList().run();
+  };
+
+  const handleBulletListStyle = (style: "disc" | "circle" | "square") => {
+    setBulletListStyle(style);
+    setBulletDropdownOpen(false);
+    if (!editor) return;
+    // If not in a bullet list, create one first
+    if (!editor.isActive("bulletList")) {
+      editor.chain().focus().toggleBulletList().run();
+    }
+  };
+
+  const handleOrderedListStyle = (style: "decimal" | "lower-alpha" | "upper-alpha" | "lower-roman" | "upper-roman") => {
+    setOrderedListStyle(style);
+    setOrderedDropdownOpen(false);
+    if (!editor) return;
+    // If not in an ordered list, create one first
+    if (!editor.isActive("orderedList")) {
+      editor.chain().focus().toggleOrderedList().run();
+    }
   };
 
   const handleUndo = () => {
@@ -411,6 +441,7 @@ export default function Editor() {
       {/* Main content */}
       <div className="flex min-h-0 flex-1 gap-2.5 py-2.5 pr-2.5 pl-1 overflow-x-auto">
         {/* Chat pane */}
+        {!isChatCollapsed && (
         <div className="flex w-[380px] shrink-0 flex-col rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9] overflow-hidden">
           {/* Chat header */}
           <header className="flex items-center justify-between px-2.5 py-3 min-h-[56px]">
@@ -430,12 +461,26 @@ export default function Editor() {
             {/* Chat messages would go here */}
           </div>
         </div>
+        )}
 
         {/* Editor pane */}
         <div className="flex min-h-0 min-w-[600px] flex-1 flex-col rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9] overflow-hidden">
           {/* Editor header */}
           <header className="flex items-center justify-between px-4 pt-3 pb-2">
             <div className="flex items-center gap-1.5">
+              {/* Collapse/Expand chat button */}
+              <Button 
+                variant="ghost" 
+                size="icon"
+                onClick={() => setIsChatCollapsed(!isChatCollapsed)}
+                className="size-8"
+              >
+                {isChatCollapsed ? (
+                  <IconChevronDoubleRight size={16} />
+                ) : (
+                  <IconChevronDoubleLeft size={16} />
+                )}
+              </Button>
               {/* Word document icon */}
               <div className="flex size-[20px] shrink-0 items-center justify-center rounded-[4px] bg-[rgba(21,93,252,0.06)]">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -808,23 +853,128 @@ export default function Editor() {
                     <div className="h-3 w-px bg-border" />
                   </div>
 
-                  {/* Lists */}
-                  <Button 
-                    variant="tertiary" 
-                    className={`w-12 justify-between pl-2 pr-1.5 ${isBulletList ? "bg-black/10" : ""}`}
-                    onClick={handleBulletList}
-                  >
-                    <IconListBullets size={16} />
-                    <IconChevronDownSmall size={12} className="text-muted-foreground" />
-                  </Button>
-                  <Button 
-                    variant="tertiary" 
-                    className={`w-12 justify-between pl-2 pr-1.5 ${isOrderedList ? "bg-black/10" : ""}`}
-                    onClick={handleOrderedList}
-                  >
-                    <IconNumberedList size={16} />
-                    <IconChevronDownSmall size={12} className="text-muted-foreground" />
-                  </Button>
+                  {/* Lists - Split Buttons */}
+                  {/* Bullet List Split Button */}
+                  <div className={`flex h-8 w-12 items-center rounded-lg transition-all ${isBulletList ? "bg-black/10" : "hover:bg-black/5 active:bg-black/10"}`}>
+                    <button
+                      onClick={handleBulletList}
+                      className="flex h-8 w-[28px] items-center justify-center"
+                    >
+                      <IconListBullets size={16} />
+                    </button>
+                    <DropdownMenu open={bulletDropdownOpen} onOpenChange={setBulletDropdownOpen}>
+                      <DropdownMenuTrigger asChild>
+                        <button className="flex h-8 w-[20px] items-center justify-center cursor-pointer hover:bg-black/5 rounded-r-lg">
+                          <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                        </button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="start" alignOffset={-28} className="w-[180px]">
+                        <DropdownMenuLabel>Bullet style</DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem 
+                          onClick={() => handleBulletListStyle("disc")}
+                          className="flex items-center gap-3"
+                        >
+                          <span className="w-4 text-center text-base">•</span>
+                          <span>Disc</span>
+                          {bulletListStyle === "disc" && (
+                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                          )}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem 
+                          onClick={() => handleBulletListStyle("circle")}
+                          className="flex items-center gap-3"
+                        >
+                          <span className="w-4 text-center text-base">○</span>
+                          <span>Circle</span>
+                          {bulletListStyle === "circle" && (
+                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                          )}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem 
+                          onClick={() => handleBulletListStyle("square")}
+                          className="flex items-center gap-3"
+                        >
+                          <span className="w-4 text-center text-base">▪</span>
+                          <span>Square</span>
+                          {bulletListStyle === "square" && (
+                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                          )}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
+
+                  {/* Ordered List Split Button */}
+                  <div className={`flex h-8 w-12 items-center rounded-lg transition-all ${isOrderedList ? "bg-black/10" : "hover:bg-black/5 active:bg-black/10"}`}>
+                    <button
+                      onClick={handleOrderedList}
+                      className="flex h-8 w-[28px] items-center justify-center"
+                    >
+                      <IconNumberedList size={16} />
+                    </button>
+                    <DropdownMenu open={orderedDropdownOpen} onOpenChange={setOrderedDropdownOpen}>
+                      <DropdownMenuTrigger asChild>
+                        <button className="flex h-8 w-[20px] items-center justify-center cursor-pointer hover:bg-black/5 rounded-r-lg">
+                          <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                        </button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="start" alignOffset={-28} className="w-[200px]">
+                        <DropdownMenuLabel>Number style</DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem 
+                          onClick={() => handleOrderedListStyle("decimal")}
+                          className="flex items-center gap-3"
+                        >
+                          <span className="w-6 text-right text-xs text-muted-foreground">1.</span>
+                          <span>Numbers</span>
+                          {orderedListStyle === "decimal" && (
+                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                          )}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem 
+                          onClick={() => handleOrderedListStyle("lower-alpha")}
+                          className="flex items-center gap-3"
+                        >
+                          <span className="w-6 text-right text-xs text-muted-foreground">a.</span>
+                          <span>Lowercase letters</span>
+                          {orderedListStyle === "lower-alpha" && (
+                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                          )}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem 
+                          onClick={() => handleOrderedListStyle("upper-alpha")}
+                          className="flex items-center gap-3"
+                        >
+                          <span className="w-6 text-right text-xs text-muted-foreground">A.</span>
+                          <span>Uppercase letters</span>
+                          {orderedListStyle === "upper-alpha" && (
+                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                          )}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem 
+                          onClick={() => handleOrderedListStyle("lower-roman")}
+                          className="flex items-center gap-3"
+                        >
+                          <span className="w-6 text-right text-xs text-muted-foreground">i.</span>
+                          <span>Lowercase Roman</span>
+                          {orderedListStyle === "lower-roman" && (
+                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                          )}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem 
+                          onClick={() => handleOrderedListStyle("upper-roman")}
+                          className="flex items-center gap-3"
+                        >
+                          <span className="w-6 text-right text-xs text-muted-foreground">I.</span>
+                          <span>Uppercase Roman</span>
+                          {orderedListStyle === "upper-roman" && (
+                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                          )}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
 
                   <div className="flex h-8 items-center justify-center px-1">
                     <div className="h-3 w-px bg-border" />
@@ -914,13 +1064,13 @@ export default function Editor() {
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem>
-                        See more styles
+                        <span className="text-sm">See more styles</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem>
-                        Create style
+                        <span className="text-sm">Create style</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem>
-                        Clear formatting
+                        <span className="text-sm">Clear formatting</span>
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -1027,17 +1177,22 @@ export default function Editor() {
             onMouseLeave={handleDocumentAreaMouseLeave}
           >
             <div 
-              className="mx-auto bg-white shadow-[0px_0px_0px_1px_rgba(236,235,233,1)] p-[96px] origin-top transition-transform duration-200"
+              className="mx-auto bg-white shadow-[0px_0px_0px_1px_rgba(200,200,200,1)] p-[96px] origin-top transition-transform duration-200"
               style={{ 
                 width: '816px',
                 minHeight: '1056px',
                 transform: `scale(${Number(zoomLevel) / 100})`,
-                marginBottom: `${(Number(zoomLevel) / 100 - 1) * 1056}px`
+                transformOrigin: 'top center',
               }}
             >
               <EditorContent 
                 editor={editor} 
-                className="prose prose-sm max-w-none [&_.ProseMirror]:min-h-[800px] [&_.ProseMirror]:outline-none [&_.ProseMirror_h1]:text-center [&_.ProseMirror_h1]:text-[18px] [&_.ProseMirror_h1]:font-bold [&_.ProseMirror_h1]:mb-6 [&_.ProseMirror_h2]:text-[14px] [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_h2]:mt-6 [&_.ProseMirror_h2]:mb-3 [&_.ProseMirror_p]:text-[11px] [&_.ProseMirror_p]:leading-relaxed [&_.ProseMirror_p]:mb-4 [&_.ProseMirror_ul]:text-[11px] [&_.ProseMirror_ol]:text-[11px]"
+                className="prose prose-sm max-w-none [&_.ProseMirror]:outline-none [&_.ProseMirror_h1]:text-center [&_.ProseMirror_h1]:text-[18px] [&_.ProseMirror_h1]:font-bold [&_.ProseMirror_h1]:mb-6 [&_.ProseMirror_h2]:text-[14px] [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_h2]:mt-6 [&_.ProseMirror_h2]:mb-3 [&_.ProseMirror_p]:text-[11px] [&_.ProseMirror_p]:leading-relaxed [&_.ProseMirror_p]:mb-4 [&_.ProseMirror_ul]:text-[11px] [&_.ProseMirror_ol]:text-[11px] [&_.ProseMirror_ul]:pl-5 [&_.ProseMirror_ol]:pl-5 [&_.ProseMirror_li]:my-1"
+                style={{
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  ["--bullet-style" as any]: bulletListStyle,
+                  ["--ordered-style" as any]: orderedListStyle,
+                }}
               />
             </div>
 
