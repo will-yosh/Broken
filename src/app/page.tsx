@@ -46,6 +46,8 @@ import { IconStepForwards } from "@central-icons-react/round-outlined-radius-2-s
 import { IconColorPalette } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconColorPalette";
 import { IconChevronDoubleLeft } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronDoubleLeft";
 import { IconChevronDoubleRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronDoubleRight";
+import { IconTextIndentLeft } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconTextIndentLeft";
+import { IconTextIndentRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconTextIndentRight";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -899,6 +901,26 @@ export default function Editor() {
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </div>
+
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-black/15" />
+                  </div>
+
+                  {/* Indentation */}
+                  <Button 
+                    variant="tertiary" 
+                    size="icon"
+                    onClick={() => editor?.chain().focus().liftListItem('listItem').run()}
+                  >
+                    <IconTextIndentLeft size={16} />
+                  </Button>
+                  <Button 
+                    variant="tertiary" 
+                    size="icon"
+                    onClick={() => editor?.chain().focus().sinkListItem('listItem').run()}
+                  >
+                    <IconTextIndentRight size={16} />
+                  </Button>
 
                   <div className="flex h-8 items-center justify-center px-1">
                     <div className="h-3 w-px bg-black/15" />
