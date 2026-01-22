@@ -116,12 +116,10 @@ const initialContent = `
 `;
 
 export default function Editor() {
-  const [activeTab, setActiveTab] = useState<"home" | "insert" | "layout" | "references" | "review" | "view">("home");
-  const [documentMode, setDocumentMode] = useState<"editing" | "reviewing" | "viewing">("editing");
+  const [activeTab, setActiveTab] = useState<"home" | "insert" | "layout" | "review">("home");
   const [fontSize, setFontSize] = useState("11");
   const [isEditingFontSize, setIsEditingFontSize] = useState(false);
   const [zoomLevel, setZoomLevel] = useState("100");
-  const [separatePages, setSeparatePages] = useState(true);
   const [textStyle, setTextStyle] = useState("Normal");
   const [selectedFont, setSelectedFont] = useState("Times New Roman");
   const [fileName, setFileName] = useState("Residential Lease Agreement");
@@ -555,44 +553,12 @@ export default function Editor() {
                   Layout
                 </button>
                 <button 
-                  onClick={() => setActiveTab("references")}
-                  className={`py-1.5 text-sm font-medium border-b ${activeTab === "references" ? "border-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
-                >
-                  References
-                </button>
-                <button 
                   onClick={() => setActiveTab("review")}
                   className={`py-1.5 text-sm font-medium border-b ${activeTab === "review" ? "border-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
                 >
                   Review
                 </button>
-                <button 
-                  onClick={() => setActiveTab("view")}
-                  className={`py-1.5 text-sm font-medium border-b ${activeTab === "view" ? "border-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
-                >
-                  View
-                </button>
               </div>
-
-              {/* Mode dropdown */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="tertiary" size="sm" className="gap-1.5">
-                    <IconPencil size={12} />
-                    {documentMode === "editing" && "Editing"}
-                    {documentMode === "reviewing" && "Reviewing"}
-                    {documentMode === "viewing" && "Viewing"}
-                    <IconChevronDownSmall size={12} className="text-muted-foreground" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuRadioGroup value={documentMode} onValueChange={(value) => setDocumentMode(value as "editing" | "reviewing" | "viewing")}>
-                    <DropdownMenuRadioItem value="editing">Editing</DropdownMenuRadioItem>
-                    <DropdownMenuRadioItem value="reviewing">Reviewing</DropdownMenuRadioItem>
-                    <DropdownMenuRadioItem value="viewing">Viewing</DropdownMenuRadioItem>
-                  </DropdownMenuRadioGroup>
-                </DropdownMenuContent>
-              </DropdownMenu>
             </div>
 
             {/* Formatting toolbar */}
@@ -618,7 +584,7 @@ export default function Editor() {
                   </Button>
 
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
 
                   {/* Zoom level dropdown */}
@@ -646,7 +612,7 @@ export default function Editor() {
                   </DropdownMenu>
 
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
 
                   {/* Font dropdown */}
@@ -733,7 +699,7 @@ export default function Editor() {
                   </div>
 
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
 
                   {/* Text formatting */}
@@ -771,7 +737,7 @@ export default function Editor() {
                   </Button>
 
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
 
                   {/* Color picker */}
@@ -808,7 +774,7 @@ export default function Editor() {
                   </DropdownMenu>
 
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
 
                   {/* Lists - Split Buttons */}
@@ -935,7 +901,7 @@ export default function Editor() {
                   </div>
 
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
 
                   {/* Alignment */}
@@ -973,7 +939,7 @@ export default function Editor() {
                   </Button>
 
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
 
                   {/* Link */}
@@ -987,7 +953,7 @@ export default function Editor() {
                   </Button>
 
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
 
                   {/* Style dropdown */}
@@ -1042,13 +1008,13 @@ export default function Editor() {
                   <Button variant="tertiary">Shapes</Button>
                   <Button variant="tertiary">Chart</Button>
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
                   <Button variant="tertiary">Header</Button>
                   <Button variant="tertiary">Footer</Button>
                   <Button variant="tertiary">Page Number</Button>
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
                   <Button variant="tertiary">Comment</Button>
                 </>
@@ -1061,30 +1027,15 @@ export default function Editor() {
                   <Button variant="tertiary">Size</Button>
                   <Button variant="tertiary">Columns</Button>
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
                   <Button variant="tertiary">Breaks</Button>
                   <Button variant="tertiary">Line Numbers</Button>
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
                   <Button variant="tertiary">Indent</Button>
                   <Button variant="tertiary">Spacing</Button>
-                </>
-              )}
-
-              {activeTab === "references" && (
-                <>
-                  <Button variant="tertiary">Table of Contents</Button>
-                  <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
-                  </div>
-                  <Button variant="tertiary">Footnotes</Button>
-                  <Button variant="tertiary">Endnotes</Button>
-                  <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
-                  </div>
-                  <Button variant="tertiary">Citations</Button>
                 </>
               )}
 
@@ -1093,35 +1044,13 @@ export default function Editor() {
                   <Button variant="tertiary">Spelling and Grammar</Button>
                   <Button variant="tertiary">Word Count</Button>
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
                   <Button variant="tertiary">Translate</Button>
                   <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
+                    <div className="h-3 w-px bg-black/15" />
                   </div>
                   <Button variant="tertiary">Comments</Button>
-                </>
-              )}
-
-              {activeTab === "view" && (
-                <>
-                  <Button 
-                    variant="tertiary" 
-                    className={separatePages ? "bg-black/10" : ""}
-                    onClick={() => setSeparatePages(!separatePages)}
-                  >
-                    Separate Pages
-                  </Button>
-                  <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-border" />
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <span className="text-sm text-muted-foreground px-2">Zoom</span>
-                    <Button variant="tertiary" className="w-[70px] justify-between pl-2 pr-1.5">
-                      <span>{zoomLevel}%</span>
-                      <IconChevronDownSmall size={12} className="text-muted-foreground" />
-                    </Button>
-                  </div>
                 </>
               )}
             </div>
