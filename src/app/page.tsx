@@ -290,8 +290,7 @@ export default function Editor() {
   const handleFontSizeChange = (size: string) => {
     setFontSize(size);
     if (editor) {
-      // @ts-expect-error - custom extension command
-      editor.chain().focus().setFontSize(`${size}pt`).run();
+      (editor.chain().focus() as ReturnType<typeof editor.chain> & { setFontSize: (size: string) => ReturnType<typeof editor.chain> }).setFontSize(`${size}pt`).run();
     }
   };
 
