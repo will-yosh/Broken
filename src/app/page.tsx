@@ -58,6 +58,21 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+
+// Helper component for keyboard shortcut display
+function Kbd({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="ml-auto inline-flex items-center justify-center font-sans text-[11px] font-medium text-background/70">
+      {children}
+    </kbd>
+  );
+}
 
 // Initial document content as HTML
 const initialContent = `
@@ -376,6 +391,7 @@ export default function Editor() {
   const isOrderedList = editor?.isActive("orderedList") ?? false;
 
   return (
+    <TooltipProvider delayDuration={300}>
     <div className="flex h-screen overflow-hidden bg-accent">
       {/* Sidebar */}
       <aside className="flex w-[68px] shrink-0 flex-col items-center justify-between py-2.5">
@@ -568,22 +584,36 @@ export default function Editor() {
               {activeTab === "home" && (
                 <>
                   {/* Undo/Redo */}
-                  <Button 
-                    variant="tertiary" 
-                    size="icon"
-                    onClick={handleUndo}
-                    disabled={!editor?.can().undo()}
-                  >
-                    <IconStepBack size={16} />
-                  </Button>
-                  <Button 
-                    variant="tertiary" 
-                    size="icon" 
-                    onClick={handleRedo}
-                    disabled={!editor?.can().redo()}
-                  >
-                    <IconStepForwards size={16} />
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="tertiary" 
+                        size="icon"
+                        onClick={handleUndo}
+                        disabled={!editor?.can().undo()}
+                      >
+                        <IconStepBack size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Undo <Kbd>⌘Z</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="tertiary" 
+                        size="icon" 
+                        onClick={handleRedo}
+                        disabled={!editor?.can().redo()}
+                      >
+                        <IconStepForwards size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Redo <Kbd>⌘⇧Z</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
 
                   <div className="flex h-8 items-center justify-center px-1">
                     <div className="h-3 w-px bg-black/15" />
@@ -705,38 +735,66 @@ export default function Editor() {
                   </div>
 
                   {/* Text formatting */}
-                  <Button 
-                    variant="tertiary" 
-                    size="icon"
-                    className={isBold ? "bg-black/10" : ""}
-                    onClick={handleBold}
-                  >
-                    <IconBold size={16} />
-                  </Button>
-                  <Button 
-                    variant="tertiary" 
-                    size="icon"
-                    className={isItalic ? "bg-black/10" : ""}
-                    onClick={handleItalic}
-                  >
-                    <IconItalic size={16} />
-                  </Button>
-                  <Button 
-                    variant="tertiary" 
-                    size="icon"
-                    className={isUnderline ? "bg-black/10" : ""}
-                    onClick={handleUnderline}
-                  >
-                    <IconUnderline size={16} />
-                  </Button>
-                  <Button 
-                    variant="tertiary" 
-                    size="icon"
-                    className={isStrikethrough ? "bg-black/10" : ""}
-                    onClick={handleStrikethrough}
-                  >
-                    <IconStrikeThrough size={16} />
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="tertiary" 
+                        size="icon"
+                        className={isBold ? "bg-black/10" : ""}
+                        onClick={handleBold}
+                      >
+                        <IconBold size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Bold <Kbd>⌘B</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="tertiary" 
+                        size="icon"
+                        className={isItalic ? "bg-black/10" : ""}
+                        onClick={handleItalic}
+                      >
+                        <IconItalic size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Italic <Kbd>⌘I</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="tertiary" 
+                        size="icon"
+                        className={isUnderline ? "bg-black/10" : ""}
+                        onClick={handleUnderline}
+                      >
+                        <IconUnderline size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Underline <Kbd>⌘U</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="tertiary" 
+                        size="icon"
+                        className={isStrikethrough ? "bg-black/10" : ""}
+                        onClick={handleStrikethrough}
+                      >
+                        <IconStrikeThrough size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Strikethrough <Kbd>⌘⇧S</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
 
                   <div className="flex h-8 items-center justify-center px-1">
                     <div className="h-3 w-px bg-black/15" />
@@ -781,198 +839,261 @@ export default function Editor() {
 
                   {/* Lists - Split Buttons */}
                   {/* Bullet List Split Button */}
-                  <div className={`flex h-8 w-12 items-center rounded-lg transition-all ${isBulletList ? "bg-black/10" : "hover:bg-black/5 active:bg-black/10"}`}>
-                    <button
-                      onClick={handleBulletList}
-                      className="flex h-8 w-[28px] items-center justify-center"
-                    >
-                      <IconListBullets size={16} />
-                    </button>
-                    <DropdownMenu open={bulletDropdownOpen} onOpenChange={setBulletDropdownOpen}>
-                      <DropdownMenuTrigger asChild>
-                        <button className="flex h-8 w-[20px] items-center justify-center cursor-pointer hover:bg-black/5 rounded-r-lg">
-                          <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div className={`flex h-8 w-12 items-center rounded-lg transition-all ${isBulletList ? "bg-black/10" : "hover:bg-black/5 active:bg-black/10"}`}>
+                        <button
+                          onClick={handleBulletList}
+                          className="flex h-8 w-[28px] items-center justify-center"
+                        >
+                          <IconListBullets size={16} />
                         </button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="start" alignOffset={-28} className="w-[180px]">
-                        <DropdownMenuLabel>Bullet style</DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem 
-                          onClick={() => handleBulletListStyle("disc")}
-                          className="flex items-center gap-3"
-                        >
-                          <span className="w-4 text-center text-base">•</span>
-                          <span>Disc</span>
-                          {bulletListStyle === "disc" && (
-                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
-                          )}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem 
-                          onClick={() => handleBulletListStyle("circle")}
-                          className="flex items-center gap-3"
-                        >
-                          <span className="w-4 text-center text-base">○</span>
-                          <span>Circle</span>
-                          {bulletListStyle === "circle" && (
-                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
-                          )}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem 
-                          onClick={() => handleBulletListStyle("square")}
-                          className="flex items-center gap-3"
-                        >
-                          <span className="w-4 text-center text-base">▪</span>
-                          <span>Square</span>
-                          {bulletListStyle === "square" && (
-                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
-                          )}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </div>
+                        <DropdownMenu open={bulletDropdownOpen} onOpenChange={setBulletDropdownOpen}>
+                          <DropdownMenuTrigger asChild>
+                            <button className="flex h-8 w-[20px] items-center justify-center cursor-pointer hover:bg-black/5 rounded-r-lg">
+                              <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                            </button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="start" alignOffset={-28} className="w-[180px]">
+                            <DropdownMenuLabel>Bullet style</DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem 
+                              onClick={() => handleBulletListStyle("disc")}
+                              className="flex items-center gap-3"
+                            >
+                              <span className="w-4 text-center text-base">•</span>
+                              <span>Disc</span>
+                              {bulletListStyle === "disc" && (
+                                <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                              )}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem 
+                              onClick={() => handleBulletListStyle("circle")}
+                              className="flex items-center gap-3"
+                            >
+                              <span className="w-4 text-center text-base">○</span>
+                              <span>Circle</span>
+                              {bulletListStyle === "circle" && (
+                                <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                              )}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem 
+                              onClick={() => handleBulletListStyle("square")}
+                              className="flex items-center gap-3"
+                            >
+                              <span className="w-4 text-center text-base">▪</span>
+                              <span>Square</span>
+                              {bulletListStyle === "square" && (
+                                <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                              )}
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Bullet list <Kbd>⌘⇧8</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
 
                   {/* Ordered List Split Button */}
-                  <div className={`flex h-8 w-12 items-center rounded-lg transition-all ${isOrderedList ? "bg-black/10" : "hover:bg-black/5 active:bg-black/10"}`}>
-                    <button
-                      onClick={handleOrderedList}
-                      className="flex h-8 w-[28px] items-center justify-center"
-                    >
-                      <IconNumberedList size={16} />
-                    </button>
-                    <DropdownMenu open={orderedDropdownOpen} onOpenChange={setOrderedDropdownOpen}>
-                      <DropdownMenuTrigger asChild>
-                        <button className="flex h-8 w-[20px] items-center justify-center cursor-pointer hover:bg-black/5 rounded-r-lg">
-                          <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div className={`flex h-8 w-12 items-center rounded-lg transition-all ${isOrderedList ? "bg-black/10" : "hover:bg-black/5 active:bg-black/10"}`}>
+                        <button
+                          onClick={handleOrderedList}
+                          className="flex h-8 w-[28px] items-center justify-center"
+                        >
+                          <IconNumberedList size={16} />
                         </button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="start" alignOffset={-28} className="w-[200px]">
-                        <DropdownMenuLabel>Number style</DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem 
-                          onClick={() => handleOrderedListStyle("decimal")}
-                          className="flex items-center gap-3"
-                        >
-                          <span className="w-6 text-right text-xs text-muted-foreground">1.</span>
-                          <span>Numbers</span>
-                          {orderedListStyle === "decimal" && (
-                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
-                          )}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem 
-                          onClick={() => handleOrderedListStyle("lower-alpha")}
-                          className="flex items-center gap-3"
-                        >
-                          <span className="w-6 text-right text-xs text-muted-foreground">a.</span>
-                          <span>Lowercase letters</span>
-                          {orderedListStyle === "lower-alpha" && (
-                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
-                          )}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem 
-                          onClick={() => handleOrderedListStyle("upper-alpha")}
-                          className="flex items-center gap-3"
-                        >
-                          <span className="w-6 text-right text-xs text-muted-foreground">A.</span>
-                          <span>Uppercase letters</span>
-                          {orderedListStyle === "upper-alpha" && (
-                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
-                          )}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem 
-                          onClick={() => handleOrderedListStyle("lower-roman")}
-                          className="flex items-center gap-3"
-                        >
-                          <span className="w-6 text-right text-xs text-muted-foreground">i.</span>
-                          <span>Lowercase Roman</span>
-                          {orderedListStyle === "lower-roman" && (
-                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
-                          )}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem 
-                          onClick={() => handleOrderedListStyle("upper-roman")}
-                          className="flex items-center gap-3"
-                        >
-                          <span className="w-6 text-right text-xs text-muted-foreground">I.</span>
-                          <span>Uppercase Roman</span>
-                          {orderedListStyle === "upper-roman" && (
-                            <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
-                          )}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </div>
+                        <DropdownMenu open={orderedDropdownOpen} onOpenChange={setOrderedDropdownOpen}>
+                          <DropdownMenuTrigger asChild>
+                            <button className="flex h-8 w-[20px] items-center justify-center cursor-pointer hover:bg-black/5 rounded-r-lg">
+                              <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                            </button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="start" alignOffset={-28} className="w-[200px]">
+                            <DropdownMenuLabel>Number style</DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem 
+                              onClick={() => handleOrderedListStyle("decimal")}
+                              className="flex items-center gap-3"
+                            >
+                              <span className="w-6 text-right text-xs text-muted-foreground">1.</span>
+                              <span>Numbers</span>
+                              {orderedListStyle === "decimal" && (
+                                <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                              )}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem 
+                              onClick={() => handleOrderedListStyle("lower-alpha")}
+                              className="flex items-center gap-3"
+                            >
+                              <span className="w-6 text-right text-xs text-muted-foreground">a.</span>
+                              <span>Lowercase letters</span>
+                              {orderedListStyle === "lower-alpha" && (
+                                <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                              )}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem 
+                              onClick={() => handleOrderedListStyle("upper-alpha")}
+                              className="flex items-center gap-3"
+                            >
+                              <span className="w-6 text-right text-xs text-muted-foreground">A.</span>
+                              <span>Uppercase letters</span>
+                              {orderedListStyle === "upper-alpha" && (
+                                <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                              )}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem 
+                              onClick={() => handleOrderedListStyle("lower-roman")}
+                              className="flex items-center gap-3"
+                            >
+                              <span className="w-6 text-right text-xs text-muted-foreground">i.</span>
+                              <span>Lowercase Roman</span>
+                              {orderedListStyle === "lower-roman" && (
+                                <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                              )}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem 
+                              onClick={() => handleOrderedListStyle("upper-roman")}
+                              className="flex items-center gap-3"
+                            >
+                              <span className="w-6 text-right text-xs text-muted-foreground">I.</span>
+                              <span>Uppercase Roman</span>
+                              {orderedListStyle === "upper-roman" && (
+                                <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                              )}
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Numbered list <Kbd>⌘⇧7</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
 
                   <div className="flex h-8 items-center justify-center px-1">
                     <div className="h-3 w-px bg-black/15" />
                   </div>
 
                   {/* Indentation */}
-                  <Button 
-                    variant="tertiary" 
-                    size="icon"
-                    onClick={() => editor?.chain().focus().liftListItem('listItem').run()}
-                  >
-                    <IconTextIndentLeft size={16} />
-                  </Button>
-                  <Button 
-                    variant="tertiary" 
-                    size="icon"
-                    onClick={() => editor?.chain().focus().sinkListItem('listItem').run()}
-                  >
-                    <IconTextIndentRight size={16} />
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="tertiary" 
+                        size="icon"
+                        onClick={() => editor?.chain().focus().liftListItem('listItem').run()}
+                      >
+                        <IconTextIndentLeft size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Decrease indent <Kbd>⌘[</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="tertiary" 
+                        size="icon"
+                        onClick={() => editor?.chain().focus().sinkListItem('listItem').run()}
+                      >
+                        <IconTextIndentRight size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Increase indent <Kbd>⌘]</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
 
                   <div className="flex h-8 items-center justify-center px-1">
                     <div className="h-3 w-px bg-black/15" />
                   </div>
 
                   {/* Alignment */}
-                  <Button 
-                    variant="tertiary" 
-                    size="icon"
-                    className={isAlignLeft ? "bg-black/10" : ""}
-                    onClick={handleAlignLeft}
-                  >
-                    <IconBarsThree2 size={16} />
-                  </Button>
-                  <Button 
-                    variant="tertiary" 
-                    size="icon"
-                    className={isAlignCenter ? "bg-black/10" : ""}
-                    onClick={handleAlignCenter}
-                  >
-                    <IconAlignmentCenter size={16} />
-                  </Button>
-                  <Button 
-                    variant="tertiary" 
-                    size="icon"
-                    className={isAlignRight ? "bg-black/10" : ""}
-                    onClick={handleAlignRight}
-                  >
-                    <IconAlignmentRight size={16} />
-                  </Button>
-                  <Button 
-                    variant="tertiary" 
-                    size="icon"
-                    className={isAlignJustify ? "bg-black/10" : ""}
-                    onClick={handleAlignJustify}
-                  >
-                    <IconAlignmentJustify size={16} />
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="tertiary" 
+                        size="icon"
+                        className={isAlignLeft ? "bg-black/10" : ""}
+                        onClick={handleAlignLeft}
+                      >
+                        <IconBarsThree2 size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Align left <Kbd>⌘⇧L</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="tertiary" 
+                        size="icon"
+                        className={isAlignCenter ? "bg-black/10" : ""}
+                        onClick={handleAlignCenter}
+                      >
+                        <IconAlignmentCenter size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Align center <Kbd>⌘⇧E</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="tertiary" 
+                        size="icon"
+                        className={isAlignRight ? "bg-black/10" : ""}
+                        onClick={handleAlignRight}
+                      >
+                        <IconAlignmentRight size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Align right <Kbd>⌘⇧R</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="tertiary" 
+                        size="icon"
+                        className={isAlignJustify ? "bg-black/10" : ""}
+                        onClick={handleAlignJustify}
+                      >
+                        <IconAlignmentJustify size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Justify <Kbd>⌘⇧J</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
 
                   <div className="flex h-8 items-center justify-center px-1">
                     <div className="h-3 w-px bg-black/15" />
                   </div>
 
                   {/* Link */}
-                  <Button 
-                    variant="tertiary" 
-                    size="icon"
-                    className={editor?.isActive("link") ? "bg-black/10" : ""}
-                    onClick={handleLink}
-                  >
-                    <IconChainLink3 size={16} />
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="tertiary" 
+                        size="icon"
+                        className={editor?.isActive("link") ? "bg-black/10" : ""}
+                        onClick={handleLink}
+                      >
+                        <IconChainLink3 size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="flex items-center gap-2">
+                      Insert link <Kbd>⌘K</Kbd>
+                    </TooltipContent>
+                  </Tooltip>
 
                   <div className="flex h-8 items-center justify-center px-1">
                     <div className="h-3 w-px bg-black/15" />
@@ -1170,5 +1291,6 @@ export default function Editor() {
         </div>
       </div>
     </div>
+    </TooltipProvider>
   );
 }
