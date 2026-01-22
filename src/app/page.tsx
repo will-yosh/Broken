@@ -124,7 +124,8 @@ export default function Editor() {
   const [separatePages, setSeparatePages] = useState(true);
   const [textStyle, setTextStyle] = useState("Normal");
   const [selectedFont, setSelectedFont] = useState("Times New Roman");
-  const [fileName, setFileName] = useState("Residential Lease Agreement.docx");
+  const [fileName, setFileName] = useState("Residential Lease Agreement");
+  const fileExtension = ".docx";
   const [isEditingFileName, setIsEditingFileName] = useState(false);
   const [selectedColor, setSelectedColor] = useState("#000000");
   const [zoomSliderOpacity, setZoomSliderOpacity] = useState(0);
@@ -481,33 +482,36 @@ export default function Editor() {
                 </svg>
               </div>
               {isEditingFileName ? (
-                <input
-                  ref={fileNameInputRef}
-                  type="text"
-                  value={fileName}
-                  onChange={(e) => setFileName(e.target.value)}
-                  onBlur={() => {
-                    setIsEditingFileName(false);
-                    if (!fileName.trim()) setFileName("Untitled.docx");
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
+                <div className="flex items-center ml-0.5">
+                  <input
+                    ref={fileNameInputRef}
+                    type="text"
+                    value={fileName}
+                    onChange={(e) => setFileName(e.target.value)}
+                    onBlur={() => {
                       setIsEditingFileName(false);
-                      if (!fileName.trim()) setFileName("Untitled.docx");
-                    }
-                    if (e.key === "Escape") {
-                      setIsEditingFileName(false);
-                    }
-                  }}
-                  size={Math.max(fileName.length, 20)}
-                  className="text-sm font-medium bg-transparent outline-none ring-1 ring-foreground/50 rounded px-1.5 py-0.5"
-                />
+                      if (!fileName.trim()) setFileName("Untitled");
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        setIsEditingFileName(false);
+                        if (!fileName.trim()) setFileName("Untitled");
+                      }
+                      if (e.key === "Escape") {
+                        setIsEditingFileName(false);
+                      }
+                    }}
+                    size={Math.max(fileName.length, 10)}
+                    className="text-sm font-medium bg-transparent outline-none ring-1 ring-foreground/50 rounded px-1.5 py-0.5"
+                  />
+                  <span className="text-sm text-muted-foreground">{fileExtension}</span>
+                </div>
               ) : (
                 <button
                   onClick={() => setIsEditingFileName(true)}
-                  className="flex items-center gap-1.5 rounded-md px-1.5 py-1 -ml-1.5 hover:bg-black/5 transition-colors"
+                  className="flex items-center gap-1.5 rounded-md px-1.5 py-1 ml-0.5 -ml-1 hover:bg-black/5 transition-colors"
                 >
-                  <span className="text-sm font-medium">{fileName}</span>
+                  <span className="text-sm font-medium">{fileName}<span className="text-muted-foreground">{fileExtension}</span></span>
                   <IconPencil size={12} className="text-muted-foreground" />
                 </button>
               )}
