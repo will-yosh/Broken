@@ -290,7 +290,8 @@ export default function Editor() {
   const handleFontSizeChange = (size: string) => {
     setFontSize(size);
     if (editor) {
-      (editor.chain().focus() as ReturnType<typeof editor.chain> & { setFontSize: (size: string) => ReturnType<typeof editor.chain> }).setFontSize(`${size}pt`).run();
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (editor.chain().focus() as any).setFontSize(`${size}pt`).run();
     }
   };
 
