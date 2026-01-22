@@ -850,6 +850,34 @@ export default function Editor() {
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
+
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-border" />
+                  </div>
+
+                  {/* Zoom dropdown */}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="tertiary" className="w-[70px] justify-between gap-0.5 pl-2 pr-1.5 data-[state=open]:bg-black/10">
+                        <span>{zoomLevel}%</span>
+                        <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start" className="min-w-[80px]">
+                      {[50, 75, 90, 100, 125, 150, 200].map((zoom) => (
+                        <DropdownMenuItem 
+                          key={zoom} 
+                          onClick={() => setZoomLevel(String(zoom))}
+                          className="flex items-center justify-between"
+                        >
+                          <span>{zoom}%</span>
+                          {zoomLevel === String(zoom) && (
+                            <IconCheckmark1 size={14} className="text-muted-foreground" />
+                          )}
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </>
               )}
 
@@ -952,7 +980,15 @@ export default function Editor() {
             onMouseMove={handleDocumentAreaMouseMove}
             onMouseLeave={handleDocumentAreaMouseLeave}
           >
-            <div className="mx-auto max-w-[816px] min-h-[1056px] bg-white shadow-[0px_0px_0px_1px_rgba(236,235,233,1)] p-[96px]">
+            <div 
+              className="mx-auto bg-white shadow-[0px_0px_0px_1px_rgba(236,235,233,1)] p-[96px] origin-top transition-transform duration-200"
+              style={{ 
+                width: '816px',
+                minHeight: '1056px',
+                transform: `scale(${Number(zoomLevel) / 100})`,
+                marginBottom: `${(Number(zoomLevel) / 100 - 1) * 1056}px`
+              }}
+            >
               <EditorContent 
                 editor={editor} 
                 className="prose prose-sm max-w-none [&_.ProseMirror]:min-h-[800px] [&_.ProseMirror]:outline-none [&_.ProseMirror_h1]:text-center [&_.ProseMirror_h1]:text-[18px] [&_.ProseMirror_h1]:font-bold [&_.ProseMirror_h1]:mb-6 [&_.ProseMirror_h2]:text-[14px] [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_h2]:mt-6 [&_.ProseMirror_h2]:mb-3 [&_.ProseMirror_p]:text-[11px] [&_.ProseMirror_p]:leading-relaxed [&_.ProseMirror_p]:mb-4 [&_.ProseMirror_ul]:text-[11px] [&_.ProseMirror_ol]:text-[11px]"
