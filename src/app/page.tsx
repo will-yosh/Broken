@@ -320,13 +320,17 @@ export default function Editor() {
     }
   }, [isEditingFileName]);
 
-  // Scroll to selected suggestion when navigating
+  // Scroll to selected suggestion when navigating (only if out of view)
   useEffect(() => {
     if (isReviewMode && suggestions[currentSuggestionIndex]) {
       const suggestionId = suggestions[currentSuggestionIndex].id;
       const element = document.querySelector(`[data-suggestion="${suggestionId}"]`);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const rect = element.getBoundingClientRect();
+        const isInView = rect.top >= 0 && rect.bottom <= window.innerHeight;
+        if (!isInView) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       }
     }
   }, [currentSuggestionIndex, isReviewMode, suggestions]);
