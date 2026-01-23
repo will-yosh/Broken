@@ -53,6 +53,8 @@ import { IconParagraph } from "@central-icons-react/round-outlined-radius-2-stro
 import { IconPageAdd } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPageAdd";
 import { IconLayoutWindow } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLayoutWindow";
 import { IconImageSparkle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconImageSparkle";
+import { IconRuler } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconRuler";
+import { IconLayoutColumn } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLayoutColumn";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -69,6 +71,22 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
 
 // Toolbar item interface for overflow tracking
 interface ToolbarItem {
@@ -150,7 +168,7 @@ const initialContent = `
 `;
 
 export default function Editor() {
-  const [activeTab, setActiveTab] = useState<"home" | "insert" | "layout" | "review">("home");
+  const [activeTab, setActiveTab] = useState<"home" | "insert" | "layout">("home");
   const [fontSize, setFontSize] = useState("11");
   const [isEditingFontSize, setIsEditingFontSize] = useState(false);
   const [zoomLevel, setZoomLevel] = useState("100");
@@ -169,6 +187,11 @@ export default function Editor() {
   const [bulletDropdownOpen, setBulletDropdownOpen] = useState(false);
   const [orderedDropdownOpen, setOrderedDropdownOpen] = useState(false);
   const [overflowMenuOpen, setOverflowMenuOpen] = useState(false);
+  const [marginSetting, setMarginSetting] = useState<"normal" | "narrow" | "moderate" | "wide" | "custom">("normal");
+  const [columnSetting, setColumnSetting] = useState<"one" | "two" | "three" | "custom">("one");
+  const [customColumnsDialogOpen, setCustomColumnsDialogOpen] = useState(false);
+  const [customColumnCount, setCustomColumnCount] = useState("2");
+  const [customColumnUnit, setCustomColumnUnit] = useState<"mm" | "cm" | "inch" | "point">("inch");
   const [hiddenItemIds, setHiddenItemIds] = useState<Set<string>>(new Set());
   const fontSizeInputRef = useRef<HTMLInputElement>(null);
   const fileNameInputRef = useRef<HTMLInputElement>(null);
@@ -738,12 +761,6 @@ export default function Editor() {
                   className={`py-1.5 text-sm font-medium border-b ${activeTab === "layout" ? "border-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
                 >
                   Layout
-                </button>
-                <button 
-                  onClick={() => setActiveTab("review")}
-                  className={`py-1.5 text-sm font-medium border-b ${activeTab === "review" ? "border-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
-                >
-                  Review
                 </button>
               </div>
             </div>
@@ -1525,37 +1542,128 @@ export default function Editor() {
 
               {activeTab === "layout" && (
                 <>
-                  <Button variant="tertiary">Margins</Button>
-                  <Button variant="tertiary">Orientation</Button>
-                  <Button variant="tertiary">Size</Button>
-                  <Button variant="tertiary">Columns</Button>
-                  <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-black/15" />
-                  </div>
-                  <Button variant="tertiary">Breaks</Button>
-                  <Button variant="tertiary">Line Numbers</Button>
-                  <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-black/15" />
-                  </div>
-                  <Button variant="tertiary">Indent</Button>
-                  <Button variant="tertiary">Spacing</Button>
+                  {/* Margins dropdown */}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="tertiary" className="gap-1.5 pl-2 pr-1.5 data-[state=open]:bg-black/10">
+                        <IconRuler size={16} />
+                        <span>Margins</span>
+                        <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start" className="w-[200px]">
+                      <DropdownMenuRadioGroup value={marginSetting} onValueChange={(value) => setMarginSetting(value as typeof marginSetting)}>
+                        <DropdownMenuRadioItem value="normal" className="flex items-center gap-2">
+                          <span className="flex-1">Normal</span>
+                          <span className="text-xs text-muted-foreground">1&quot; all sides</span>
+                        </DropdownMenuRadioItem>
+                        <DropdownMenuRadioItem value="narrow" className="flex items-center gap-2">
+                          <span className="flex-1">Narrow</span>
+                          <span className="text-xs text-muted-foreground">0.5&quot; all sides</span>
+                        </DropdownMenuRadioItem>
+                        <DropdownMenuRadioItem value="moderate" className="flex items-center gap-2">
+                          <span className="flex-1">Moderate</span>
+                          <span className="text-xs text-muted-foreground">0.75&quot; all sides</span>
+                        </DropdownMenuRadioItem>
+                        <DropdownMenuRadioItem value="wide" className="flex items-center gap-2">
+                          <span className="flex-1">Wide</span>
+                          <span className="text-xs text-muted-foreground">2&quot; left/right</span>
+                        </DropdownMenuRadioItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuRadioItem value="custom" className="flex items-center gap-2">
+                          <span className="flex-1">Custom</span>
+                        </DropdownMenuRadioItem>
+                      </DropdownMenuRadioGroup>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+
+                  {/* Columns dropdown */}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="tertiary" className="gap-1.5 pl-2 pr-1.5 data-[state=open]:bg-black/10">
+                        <IconLayoutColumn size={16} />
+                        <span>Columns</span>
+                        <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start" className="w-[160px]">
+                      <DropdownMenuRadioGroup 
+                        value={columnSetting} 
+                        onValueChange={(value) => {
+                          if (value === "custom") {
+                            setCustomColumnsDialogOpen(true);
+                          } else {
+                            setColumnSetting(value as typeof columnSetting);
+                          }
+                        }}
+                      >
+                        <DropdownMenuRadioItem value="one">One</DropdownMenuRadioItem>
+                        <DropdownMenuRadioItem value="two">Two</DropdownMenuRadioItem>
+                        <DropdownMenuRadioItem value="three">Three</DropdownMenuRadioItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onClick={() => setCustomColumnsDialogOpen(true)}>
+                          Custom...
+                        </DropdownMenuItem>
+                      </DropdownMenuRadioGroup>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+
+                  {/* Custom Columns Dialog */}
+                  <Dialog open={customColumnsDialogOpen} onOpenChange={setCustomColumnsDialogOpen}>
+                    <DialogContent className="sm:max-w-[360px]">
+                      <DialogHeader>
+                        <DialogTitle>Custom Columns</DialogTitle>
+                        <DialogDescription>
+                          Configure the number of columns and spacing for your document.
+                        </DialogDescription>
+                      </DialogHeader>
+                      <div className="grid gap-4 py-4">
+                        <div className="grid gap-2">
+                          <label htmlFor="column-count" className="text-sm font-medium">
+                            Number of columns
+                          </label>
+                          <Input
+                            id="column-count"
+                            type="number"
+                            min="1"
+                            max="12"
+                            value={customColumnCount}
+                            onChange={(e) => setCustomColumnCount(e.target.value)}
+                          />
+                        </div>
+                        <div className="grid gap-2">
+                          <label htmlFor="column-unit" className="text-sm font-medium">
+                            Unit of measurement
+                          </label>
+                          <Select value={customColumnUnit} onValueChange={(value) => setCustomColumnUnit(value as typeof customColumnUnit)}>
+                            <SelectTrigger id="column-unit">
+                              <SelectValue placeholder="Select unit" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="mm">Millimeters (mm)</SelectItem>
+                              <SelectItem value="cm">Centimeters (cm)</SelectItem>
+                              <SelectItem value="inch">Inches (inch)</SelectItem>
+                              <SelectItem value="point">Points (pt)</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                      <DialogFooter>
+                        <Button variant="outline" onClick={() => setCustomColumnsDialogOpen(false)}>
+                          Cancel
+                        </Button>
+                        <Button onClick={() => {
+                          setColumnSetting("custom");
+                          setCustomColumnsDialogOpen(false);
+                        }}>
+                          Apply
+                        </Button>
+                      </DialogFooter>
+                    </DialogContent>
+                  </Dialog>
                 </>
               )}
 
-              {activeTab === "review" && (
-                <>
-                  <Button variant="tertiary">Spelling and Grammar</Button>
-                  <Button variant="tertiary">Word Count</Button>
-                  <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-black/15" />
-                  </div>
-                  <Button variant="tertiary">Translate</Button>
-                  <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-black/15" />
-                  </div>
-                  <Button variant="tertiary">Comments</Button>
-                </>
-              )}
             </div>
           </div>
 
