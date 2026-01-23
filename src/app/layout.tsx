@@ -16,10 +16,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Text Editor Prototype",
-  description: "Rapid UI prototyping playground",
+  description: "Prototype of Word Editor UI",
   openGraph: {
     title: "Text Editor Prototype",
-    description: "Rapid UI prototyping playground",
+    description: "Prototype of Word Editor UI",
     images: [
       {
         url: "/og-image.png",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Text Editor Prototype",
-    description: "Rapid UI prototyping playground",
+    description: "Prototype of Word Editor UI",
     images: ["/og-image.png"],
   },
 };
