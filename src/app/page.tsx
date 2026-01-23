@@ -1773,9 +1773,9 @@ export default function Editor() {
 
             {/* Review Bar */}
             {isReviewMode && suggestions.length > 0 && (
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center bg-[#1a1917] rounded-lg p-2 shadow-lg">
+              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center bg-[#1a1917] rounded-lg p-2 shadow-lg w-[600px]">
                 {/* Left - Navigation */}
-                <div className="flex items-center">
+                <div className="flex items-center flex-1 min-w-0">
                   <div className="flex items-center gap-1.5 pr-0.5">
                     <Button 
                       variant="ghost" 
@@ -1806,8 +1806,8 @@ export default function Editor() {
                   </div>
                   
                   {/* Title */}
-                  <div className="flex-1 pl-2.5 pr-2">
-                    <p className="text-sm text-[#f7f6f4] whitespace-nowrap">
+                  <div className="flex-1 pl-2.5 pr-2 min-w-0">
+                    <p className="text-sm text-[#f7f6f4] truncate">
                       {suggestions[currentSuggestionIndex]?.description}
                     </p>
                   </div>
