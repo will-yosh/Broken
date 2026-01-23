@@ -1823,6 +1823,11 @@ export default function Editor() {
               }}
             >
               <style>
+                {`
+                  [data-suggestion][style*="color: #083AA6"] {
+                    text-decoration: underline;
+                  }
+                `}
                 {isReviewMode && suggestions[currentSuggestionIndex] ? `
                   [data-suggestion="${suggestions[currentSuggestionIndex].id}"] {
                     background-color: var(--blue-bg);
@@ -1830,9 +1835,6 @@ export default function Editor() {
                     border-radius: 2px;
                     padding: 1px 2px;
                     margin: -1px -2px;
-                  }
-                  [data-suggestion="${suggestions[currentSuggestionIndex].id}"][style*="color: #083AA6"] {
-                    text-decoration: underline;
                   }
                 ` : ''}
               </style>
