@@ -199,14 +199,49 @@ export default function Editor() {
   const [isReviewMode, setIsReviewMode] = useState(false);
   const [currentSuggestionIndex, setCurrentSuggestionIndex] = useState(0);
   const [navigationDirection, setNavigationDirection] = useState<"left" | "right">("right");
-  const [hiddenItemIds, setHiddenItemIds] = useState<Set<string>>(new Set());
-
-  // Mock suggestions data
-  const suggestions = [
+  const [documentContent, setDocumentContent] = useState(initialContent);
+  const [suggestions, setSuggestions] = useState([
     { id: 1, description: "Simplify lease term description" },
     { id: 2, description: "Make rent payment terms friendlier" },
     { id: 3, description: "Clarify noise provision hours" },
-  ];
+  ]);
+  const [hiddenItemIds, setHiddenItemIds] = useState<Set<string>>(new Set());
+
+  // Accept a suggestion - remove deletions and keep additions as normal text
+  const acceptSuggestion = (suggestionId: number) => {
+    setDocumentContent(prev => {
+      // Create a temporary div to parse and manipulate the HTML
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(prev, 'text/html');
+      
+      // Find all elements with this suggestion id
+      const deletions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][style*="line-through"]`);
+      const additions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][style*="color: #2563EB"]`);
+      
+      // Remove deletions
+      deletions.forEach(el => el.remove());
+      
+      // Keep additions but remove the styling and data attribute
+      additions.forEach(el => {
+        const text = el.textContent;
+        const textNode = doc.createTextNode(text || '');
+        el.parentNode?.replaceChild(textNode, el);
+      });
+      
+      return doc.body.innerHTML;
+    });
+    
+    // Remove the suggestion from the list
+    setSuggestions(prev => prev.filter(s => s.id !== suggestionId));
+    
+    // Navigate to next suggestion or close review mode
+    setNavigationDirection("right");
+    if (suggestions.length <= 1) {
+      setIsReviewMode(false);
+    } else if (currentSuggestionIndex >= suggestions.length - 1) {
+      setCurrentSuggestionIndex(Math.max(0, suggestions.length - 2));
+    }
+  };
   const fontSizeInputRef = useRef<HTMLInputElement>(null);
   const fileNameInputRef = useRef<HTMLInputElement>(null);
   const documentAreaRef = useRef<HTMLDivElement>(null);
@@ -1731,7 +1766,7 @@ export default function Editor() {
                   fontFamily: "'Times New Roman', Times, serif",
                   color: '#000',
                 }}
-                dangerouslySetInnerHTML={{ __html: initialContent }}
+                dangerouslySetInnerHTML={{ __html: documentContent }}
               />
             </div>
 
@@ -1882,9 +1917,9 @@ export default function Editor() {
                     size="sm"
                     className="bg-[#f7f6f4] border-[#f7f6f4] text-[#1a1917] hover:bg-[#e5e4e2] hover:text-[#1a1917]"
                     onClick={() => {
-                      // Handle accept
-                      if (currentSuggestionIndex < suggestions.length - 1) {
-                        setCurrentSuggestionIndex(prev => prev + 1);
+                      const suggestionId = suggestions[currentSuggestionIndex]?.id;
+                      if (suggestionId) {
+                        acceptSuggestion(suggestionId);
                       }
                     }}
                   >
