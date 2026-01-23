@@ -195,7 +195,7 @@ export default function Editor() {
   const [customColumnsDialogOpen, setCustomColumnsDialogOpen] = useState(false);
   const [customColumnCount, setCustomColumnCount] = useState("2");
   const [customColumnUnit, setCustomColumnUnit] = useState<"mm" | "cm" | "inch" | "point">("inch");
-  const [isReviewMode, setIsReviewMode] = useState(true);
+  const [isReviewMode, setIsReviewMode] = useState(false);
   const [currentSuggestionIndex, setCurrentSuggestionIndex] = useState(0);
   const [hiddenItemIds, setHiddenItemIds] = useState<Set<string>>(new Set());
 
@@ -1791,7 +1791,7 @@ export default function Editor() {
 
           {/* Review Bar */}
           {isReviewMode && suggestions.length > 0 && (
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center bg-[#1a1917] rounded-lg p-2 shadow-lg w-[600px] z-50">
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center bg-[#1a1917] rounded-lg p-2 shadow-lg w-[600px] z-50 animate-in slide-in-from-bottom-8 fade-in duration-300">
               {/* Left - Navigation */}
               <div className="flex items-center flex-1 min-w-0">
                 <div className="flex items-center gap-1.5 pr-0.5">
