@@ -1790,7 +1790,7 @@ export default function Editor() {
 
             {/* Review Bar */}
             {isReviewMode && suggestions.length > 0 && (
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center bg-[#1a1917] rounded-lg p-2 shadow-lg w-[600px]">
+              <div className="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center bg-[#1a1917] rounded-lg p-2 shadow-lg w-[600px] z-50">
                 {/* Left - Navigation */}
                 <div className="flex items-center flex-1 min-w-0">
                   <div className="flex items-center gap-1.5 pr-0.5">
