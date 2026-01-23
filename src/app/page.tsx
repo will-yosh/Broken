@@ -1714,8 +1714,19 @@ export default function Editor() {
                 }
               }}
             >
+              <style>
+                {isReviewMode && suggestions[currentSuggestionIndex] ? `
+                  [data-suggestion="${suggestions[currentSuggestionIndex].id}"] {
+                    background-color: rgba(59, 130, 246, 0.1);
+                    box-decoration-break: clone;
+                    border-radius: 2px;
+                    padding: 1px 2px;
+                    margin: -1px -2px;
+                  }
+                ` : ''}
+              </style>
               <div 
-                className="prose prose-sm max-w-none [&_[data-suggestion]]:cursor-pointer [&_[data-suggestion]]:hover:opacity-80 [&_[data-suggestion]]:transition-opacity"
+                className="prose prose-sm max-w-none [&_[data-suggestion]]:cursor-pointer [&_[data-suggestion]]:hover:opacity-80 [&_[data-suggestion]]:transition-all"
                 style={{
                   fontFamily: "'Times New Roman', Times, serif",
                   color: '#000',
