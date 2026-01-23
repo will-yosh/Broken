@@ -196,7 +196,7 @@ export default function Editor() {
   const [customColumnsDialogOpen, setCustomColumnsDialogOpen] = useState(false);
   const [customColumnCount, setCustomColumnCount] = useState("2");
   const [customColumnUnit, setCustomColumnUnit] = useState<"mm" | "cm" | "inch" | "point">("inch");
-  const [isReviewMode, setIsReviewMode] = useState(false);
+  const [isReviewMode, setIsReviewMode] = useState(true);
   const [currentSuggestionIndex, setCurrentSuggestionIndex] = useState(0);
   const [navigationDirection, setNavigationDirection] = useState<"left" | "right">("right");
   const [documentContent, setDocumentContent] = useState(initialContent);
@@ -1603,6 +1603,20 @@ export default function Editor() {
                     <IconImageSparkle size={16} />
                     <span>Image</span>
                   </Button>
+
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-black/15" />
+                  </div>
+
+                  {/* Link button */}
+                  <Button 
+                    variant="tertiary" 
+                    className="gap-1.5 pl-2 pr-2"
+                    onClick={handleLink}
+                  >
+                    <IconChainLink3 size={16} />
+                    <span>Link</span>
+                  </Button>
                 </>
               )}
 
@@ -1769,11 +1783,14 @@ export default function Editor() {
               <style>
                 {isReviewMode && suggestions[currentSuggestionIndex] ? `
                   [data-suggestion="${suggestions[currentSuggestionIndex].id}"] {
-                    background-color: rgba(59, 130, 246, 0.1);
+                    background-color: var(--blue-bg);
                     box-decoration-break: clone;
                     border-radius: 2px;
                     padding: 1px 2px;
                     margin: -1px -2px;
+                  }
+                  [data-suggestion="${suggestions[currentSuggestionIndex].id}"][style*="color: #083AA6"] {
+                    text-decoration: underline;
                   }
                 ` : ''}
               </style>
