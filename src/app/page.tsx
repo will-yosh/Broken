@@ -1841,7 +1841,7 @@ export default function Editor() {
                       initial={{ opacity: 0, x: navigationDirection === "right" ? 12 : -12 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: navigationDirection === "right" ? -12 : 12 }}
-                      transition={{ duration: 0.15, ease: "easeOut" }}
+                      transition={{ duration: 0.08, ease: "easeOut" }}
                       className="text-sm text-[#f7f6f4] truncate"
                     >
                       {suggestions[currentSuggestionIndex]?.description}
