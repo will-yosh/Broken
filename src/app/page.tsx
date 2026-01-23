@@ -320,6 +320,17 @@ export default function Editor() {
     }
   }, [isEditingFileName]);
 
+  // Scroll to selected suggestion when navigating
+  useEffect(() => {
+    if (isReviewMode && suggestions[currentSuggestionIndex]) {
+      const suggestionId = suggestions[currentSuggestionIndex].id;
+      const element = document.querySelector(`[data-suggestion="${suggestionId}"]`);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }, [currentSuggestionIndex, isReviewMode, suggestions]);
+
   // ResizeObserver to track which toolbar items overflow
   useEffect(() => {
     const toolbar = toolbarRef.current;
