@@ -129,11 +129,11 @@ const initialContent = `
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE II: TERM OF LEASE</h2>
 
-<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">The term of this Lease shall be for a period of twenty-four (24) months, commencing on February 1, 2026, and terminating on January 31, 2028, unless sooner terminated or extended pursuant to the terms hereof. <span data-suggestion="1" style="color: #DC2626; text-decoration: line-through;">This period has been calculated to encompass exactly two (2) complete shedding seasons per year, totaling four (4) major shedding events, also known as "Fur Explosions" or "The Fluffening."</span><span data-suggestion="1" style="color: #2563EB;"> This two-year term allows for a comfortable settling-in period.</span></p>
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">The term of this Lease shall be for a period of twenty-four (24) months, commencing on February 1, 2026, and terminating on January 31, 2028, unless sooner terminated or extended pursuant to the terms hereof. <span data-suggestion="1" style="color: #DC2626; text-decoration: line-through;">This period has been calculated to encompass exactly two (2) complete shedding seasons per year, totaling four (4) major shedding events, also known as "Fur Explosions" or "The Fluffening."</span><span data-suggestion="1" style="color: #083AA6;"> This two-year term allows for a comfortable settling-in period.</span></p>
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE III: RENT AND PAYMENT</h2>
 
-<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant agrees to pay Landlord monthly rent in the amount of two thousand three hundred dollars ($2,300.00), payable in advance on the first day of each calendar month. Payment may be rendered in U.S. currency<span data-suggestion="2" style="color: #DC2626; text-decoration: line-through;">, certified check, or the equivalent value in premium bacon treats (market rate applies, minimum quality grade: applewood smoked)</span><span data-suggestion="2" style="color: #2563EB;"> or certified check. We're flexible and happy to discuss alternative payment arrangements if needed</span>.</p>
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant agrees to pay Landlord monthly rent in the amount of two thousand three hundred dollars ($2,300.00), payable in advance on the first day of each calendar month. Payment may be rendered in U.S. currency<span data-suggestion="2" style="color: #DC2626; text-decoration: line-through;">, certified check, or the equivalent value in premium bacon treats (market rate applies, minimum quality grade: applewood smoked)</span><span data-suggestion="2" style="color: #083AA6;"> or certified check. We're flexible and happy to discuss alternative payment arrangements if needed</span>.</p>
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE IV: FUR MANAGEMENT AND SHEDDING RESPONSIBILITIES</h2>
 
@@ -147,7 +147,7 @@ const initialContent = `
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE V: NOISE AND HOWLING PROVISIONS</h2>
 
-<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant acknowledges that the Premises are located within a residential building and agrees to limit excessive howling, awoo-ing, and dramatic vocalizations to the hours between <span data-suggestion="3" style="color: #DC2626; text-decoration: line-through;">8:00 AM and 9:00 PM</span><span data-suggestion="3" style="color: #2563EB;">9:00 AM and 8:00 PM on weekdays, and 10:00 AM to 9:00 PM on weekends</span>, except in cases of emergency (including but not limited to: mail carrier sightings, squirrel invasions, or the sound of treat bags opening anywhere within a three-block radius).</p>
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant acknowledges that the Premises are located within a residential building and agrees to limit excessive howling, awoo-ing, and dramatic vocalizations to the hours between <span data-suggestion="3" style="color: #DC2626; text-decoration: line-through;">8:00 AM and 9:00 PM</span><span data-suggestion="3" style="color: #083AA6;">9:00 AM and 8:00 PM on weekdays, and 10:00 AM to 9:00 PM on weekends</span>, except in cases of emergency (including but not limited to: mail carrier sightings, squirrel invasions, or the sound of treat bags opening anywhere within a three-block radius).</p>
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE VI: MISCELLANEOUS PROVISIONS</h2>
 
@@ -216,7 +216,7 @@ export default function Editor() {
       
       // Find all elements with this suggestion id
       const deletions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][style*="line-through"]`);
-      const additions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][style*="color: #2563EB"]`);
+      const additions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][style*="color: #083AA6"]`);
       
       // Remove deletions
       deletions.forEach(el => el.remove());
@@ -705,7 +705,7 @@ export default function Editor() {
       </aside>
 
       {/* Main content */}
-      <div className="flex min-h-0 flex-1 gap-2.5 py-2.5 pr-2.5 pl-1 overflow-x-auto">
+      <div className="flex min-h-0 flex-1 gap-2.5 py-2.5 pr-2.5 pl-1 overflow-hidden">
         {/* Chat pane */}
         {!isChatCollapsed && (
         <div className="flex w-[320px] shrink-0 flex-col rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9] overflow-hidden">
@@ -730,7 +730,7 @@ export default function Editor() {
         )}
 
         {/* Editor pane */}
-        <div className="relative flex min-h-0 min-w-[600px] flex-1 flex-col rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9] overflow-hidden">
+        <div className="relative flex min-h-0 min-w-0 flex-1 flex-col rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9] overflow-hidden">
           {/* Editor header */}
           <header className="flex items-center justify-between px-4 pt-3 pb-2">
             <div className="flex items-center gap-1.5">
@@ -748,7 +748,7 @@ export default function Editor() {
                 )}
               </Button>
               {/* Word document icon */}
-              <div className="flex size-[20px] shrink-0 items-center justify-center rounded-[4px] bg-[rgba(21,93,252,0.06)]">
+              <div className="flex size-[20px] shrink-0 items-center justify-center rounded-[4px] bg-[rgba(21,93,252,0.06)] mr-[-2px]">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                   <path d="M2 3H10" stroke="#155DFC" strokeWidth="1.5" strokeLinecap="round" />
                   <path d="M2 6H10" stroke="#155DFC" strokeWidth="1.5" strokeLinecap="round" />
@@ -1741,7 +1741,7 @@ export default function Editor() {
             onMouseLeave={handleDocumentAreaMouseLeave}
           >
             <div 
-              className="mx-auto bg-white shadow-[0px_0px_0px_1px_rgba(200,200,200,1)] p-[96px] origin-top transition-transform duration-200"
+              className="mx-auto bg-white shadow-[0px_0px_0px_1px_rgba(200,200,200,1)] p-[96px] origin-top transition-transform duration-200 max-w-full"
               style={{ 
                 width: '816px',
                 minHeight: '1056px',
@@ -1854,10 +1854,10 @@ export default function Editor() {
           <AnimatePresence>
             {isReviewMode && suggestions.length > 0 && (
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
+              initial={{ y: 72, scale: 0.92 }}
+              animate={{ y: 0, scale: 1 }}
+              exit={{ y: 72, scale: 0.92 }}
+              transition={{ duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
               className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center bg-[#1a1917] rounded-lg p-2 shadow-lg w-[600px] z-50">
               {/* Left - Navigation */}
               <div className="flex items-center flex-1 min-w-0">
