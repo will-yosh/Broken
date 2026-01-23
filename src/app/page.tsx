@@ -51,6 +51,7 @@ import { IconTextIndentLeft } from "@central-icons-react/round-outlined-radius-2
 import { IconTextIndentRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconTextIndentRight";
 import { IconParagraph } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconParagraph";
 import { IconPageAdd } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPageAdd";
+import { IconLayoutWindow } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLayoutWindow";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -154,6 +155,7 @@ export default function Editor() {
   const [zoomLevel, setZoomLevel] = useState("100");
   const [textStyle, setTextStyle] = useState("Normal");
   const [showParagraphMarks, setShowParagraphMarks] = useState(false);
+  const [tableGridHover, setTableGridHover] = useState<{ rows: number; cols: number }>({ rows: 0, cols: 0 });
   const [selectedFont, setSelectedFont] = useState("Times New Roman");
   const [fileName, setFileName] = useState("Residential Lease Agreement");
   const fileExtension = ".docx";
@@ -1414,6 +1416,56 @@ export default function Editor() {
 
               {activeTab === "insert" && (
                 <>
+                  {/* Table dropdown with grid selector */}
+                  <DropdownMenu onOpenChange={() => setTableGridHover({ rows: 0, cols: 0 })}>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="tertiary" className="gap-1.5 pl-2 pr-1.5">
+                        <IconLayoutWindow size={16} />
+                        <span>Table</span>
+                        <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start" className="p-3">
+                      <div className="mb-2 text-sm text-muted-foreground text-center">
+                        {tableGridHover.rows > 0 && tableGridHover.cols > 0 
+                          ? `${tableGridHover.cols} × ${tableGridHover.rows}` 
+                          : "Insert table"}
+                      </div>
+                      <div 
+                        className="grid gap-0.5"
+                        style={{ gridTemplateColumns: 'repeat(10, 1fr)' }}
+                        onMouseLeave={() => setTableGridHover({ rows: 0, cols: 0 })}
+                      >
+                        {Array.from({ length: 100 }).map((_, index) => {
+                          const row = Math.floor(index / 10) + 1;
+                          const col = (index % 10) + 1;
+                          const isHighlighted = row <= tableGridHover.rows && col <= tableGridHover.cols;
+                          return (
+                            <div
+                              key={index}
+                              className={cn(
+                                "w-5 h-5 border rounded-sm cursor-pointer transition-colors",
+                                isHighlighted 
+                                  ? "bg-[#409DA5] border-[#409DA5]" 
+                                  : "border-border hover:border-[#409DA5]/50"
+                              )}
+                              onMouseEnter={() => setTableGridHover({ rows: row, cols: col })}
+                              onClick={() => {
+                                // Handle table insertion here
+                                console.log(`Insert ${col}x${row} table`);
+                              }}
+                            />
+                          );
+                        })}
+                      </div>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-black/15" />
+                  </div>
+
+                  {/* Break dropdown */}
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="tertiary" className="gap-1.5 pl-2 pr-1.5">
