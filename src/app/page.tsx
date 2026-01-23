@@ -50,6 +50,7 @@ import { IconChevronDoubleRight } from "@central-icons-react/round-outlined-radi
 import { IconTextIndentLeft } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconTextIndentLeft";
 import { IconTextIndentRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconTextIndentRight";
 import { IconParagraph } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconParagraph";
+import { IconPageAdd } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPageAdd";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -1413,20 +1414,29 @@ export default function Editor() {
 
               {activeTab === "insert" && (
                 <>
-                  <Button variant="tertiary">Table</Button>
-                  <Button variant="tertiary">Picture</Button>
-                  <Button variant="tertiary">Shapes</Button>
-                  <Button variant="tertiary">Chart</Button>
-                  <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-black/15" />
-                  </div>
-                  <Button variant="tertiary">Header</Button>
-                  <Button variant="tertiary">Footer</Button>
-                  <Button variant="tertiary">Page Number</Button>
-                  <div className="flex h-8 items-center justify-center px-1">
-                    <div className="h-3 w-px bg-black/15" />
-                  </div>
-                  <Button variant="tertiary">Comment</Button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="tertiary" className="gap-1.5 pl-2 pr-1.5">
+                        <IconPageAdd size={16} />
+                        <span>Break</span>
+                        <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start" className="w-[280px]">
+                      <DropdownMenuItem className="flex flex-col items-start gap-0.5 py-2">
+                        <span className="font-medium">Page break</span>
+                        <span className="text-xs text-muted-foreground">End page and start on new page</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem className="flex flex-col items-start gap-0.5 py-2">
+                        <span className="font-medium">Section break (Next page)</span>
+                        <span className="text-xs text-muted-foreground">Insert section break and start on next page</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem className="flex flex-col items-start gap-0.5 py-2">
+                        <span className="font-medium">Section break (Continuous)</span>
+                        <span className="text-xs text-muted-foreground">Insert section break and continue on the same page</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </>
               )}
 
