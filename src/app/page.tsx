@@ -1425,14 +1425,14 @@ export default function Editor() {
                         <IconChevronDownSmall size={12} className="text-muted-foreground" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="start" className="p-3">
-                      <div className="mb-2 text-sm text-muted-foreground text-center">
+                    <DropdownMenuContent align="start" className="p-2.5">
+                      <div className="mb-1.5 text-sm text-muted-foreground text-center">
                         {tableGridHover.rows > 0 && tableGridHover.cols > 0 
                           ? `${tableGridHover.cols} × ${tableGridHover.rows}` 
                           : "Insert table"}
                       </div>
                       <div 
-                        className="grid gap-0.5"
+                        className="grid gap-px"
                         style={{ gridTemplateColumns: 'repeat(10, 1fr)' }}
                         onMouseLeave={() => setTableGridHover({ rows: 0, cols: 0 })}
                       >
@@ -1444,7 +1444,7 @@ export default function Editor() {
                             <div
                               key={index}
                               className={cn(
-                                "w-5 h-5 border rounded-sm cursor-pointer transition-colors",
+                                "w-4 h-4 border rounded-[1px] cursor-pointer transition-colors",
                                 isHighlighted 
                                   ? "bg-[#409DA5] border-[#409DA5]" 
                                   : "border-border hover:border-[#409DA5]/50"
