@@ -676,7 +676,7 @@ export default function Editor() {
         )}
 
         {/* Editor pane */}
-        <div className="flex min-h-0 min-w-[600px] flex-1 flex-col rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9] overflow-hidden">
+        <div className="relative flex min-h-0 min-w-[600px] flex-1 flex-col rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9] overflow-hidden">
           {/* Editor header */}
           <header className="flex items-center justify-between px-4 pt-3 pb-2">
             <div className="flex items-center gap-1.5">
@@ -1787,91 +1787,91 @@ export default function Editor() {
                 </button>
               </div>
             </div>}
+          </div>
 
-            {/* Review Bar */}
-            {isReviewMode && suggestions.length > 0 && (
-              <div className="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center bg-[#1a1917] rounded-lg p-2 shadow-lg w-[600px] z-50">
-                {/* Left - Navigation */}
-                <div className="flex items-center flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5 pr-0.5">
-                    <Button 
-                      variant="ghost" 
-                      size="icon-sm"
-                      className="text-[#f7f6f4] hover:bg-white/10"
-                      onClick={() => setCurrentSuggestionIndex(prev => Math.max(0, prev - 1))}
-                      disabled={currentSuggestionIndex === 0}
-                    >
-                      <IconChevronLeftSmall size={16} />
-                    </Button>
-                    <span className="text-sm text-[#f7f6f4] w-[54px] text-center">
-                      {currentSuggestionIndex + 1} of {suggestions.length}
-                    </span>
-                    <Button 
-                      variant="ghost" 
-                      size="icon-sm"
-                      className="text-[#f7f6f4] hover:bg-white/10"
-                      onClick={() => setCurrentSuggestionIndex(prev => Math.min(suggestions.length - 1, prev + 1))}
-                      disabled={currentSuggestionIndex === suggestions.length - 1}
-                    >
-                      <IconChevronRightSmall size={16} />
-                    </Button>
-                  </div>
-                  
-                  {/* Divider */}
-                  <div className="flex items-center h-full px-1">
-                    <div className="w-px h-5 bg-[#33312c] rounded-[1px]" />
-                  </div>
-                  
-                  {/* Title */}
-                  <div className="flex-1 pl-2.5 pr-2 min-w-0">
-                    <p className="text-sm text-[#f7f6f4] truncate">
-                      {suggestions[currentSuggestionIndex]?.description}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Right - Actions */}
-                <div className="flex items-center pl-2">
-                  <div className="flex items-center gap-1.5 pr-1.5">
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      className="bg-transparent border-[#33312c] text-[#f7f6f4] hover:bg-white/10 hover:text-[#f7f6f4]"
-                      onClick={() => {
-                        // Handle reject
-                        if (currentSuggestionIndex < suggestions.length - 1) {
-                          setCurrentSuggestionIndex(prev => prev + 1);
-                        }
-                      }}
-                    >
-                      Reject
-                    </Button>
-                    <Button 
-                      variant="outline"
-                      size="sm"
-                      className="bg-[#f7f6f4] border-[#f7f6f4] text-[#1a1917] hover:bg-[#e5e4e2] hover:text-[#1a1917]"
-                      onClick={() => {
-                        // Handle accept
-                        if (currentSuggestionIndex < suggestions.length - 1) {
-                          setCurrentSuggestionIndex(prev => prev + 1);
-                        }
-                      }}
-                    >
-                      Accept
-                    </Button>
-                  </div>
+          {/* Review Bar */}
+          {isReviewMode && suggestions.length > 0 && (
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center bg-[#1a1917] rounded-lg p-2 shadow-lg w-[600px] z-50">
+              {/* Left - Navigation */}
+              <div className="flex items-center flex-1 min-w-0">
+                <div className="flex items-center gap-1.5 pr-0.5">
                   <Button 
                     variant="ghost" 
                     size="icon-sm"
                     className="text-[#f7f6f4] hover:bg-white/10"
-                    onClick={() => setIsReviewMode(false)}
+                    onClick={() => setCurrentSuggestionIndex(prev => Math.max(0, prev - 1))}
+                    disabled={currentSuggestionIndex === 0}
                   >
-                    <IconCrossSmall size={16} />
+                    <IconChevronLeftSmall size={16} />
+                  </Button>
+                  <span className="text-sm text-[#f7f6f4] w-[54px] text-center">
+                    {currentSuggestionIndex + 1} of {suggestions.length}
+                  </span>
+                  <Button 
+                    variant="ghost" 
+                    size="icon-sm"
+                    className="text-[#f7f6f4] hover:bg-white/10"
+                    onClick={() => setCurrentSuggestionIndex(prev => Math.min(suggestions.length - 1, prev + 1))}
+                    disabled={currentSuggestionIndex === suggestions.length - 1}
+                  >
+                    <IconChevronRightSmall size={16} />
                   </Button>
                 </div>
+                
+                {/* Divider */}
+                <div className="flex items-center h-full px-1">
+                  <div className="w-px h-5 bg-[#33312c] rounded-[1px]" />
+                </div>
+                
+                {/* Title */}
+                <div className="flex-1 pl-2.5 pr-2 min-w-0">
+                  <p className="text-sm text-[#f7f6f4] truncate">
+                    {suggestions[currentSuggestionIndex]?.description}
+                  </p>
+                </div>
               </div>
-            )}
-          </div>
+
+              {/* Right - Actions */}
+              <div className="flex items-center pl-2">
+                <div className="flex items-center gap-1.5 pr-1.5">
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="bg-transparent border-[#33312c] text-[#f7f6f4] hover:bg-white/10 hover:text-[#f7f6f4]"
+                    onClick={() => {
+                      // Handle reject
+                      if (currentSuggestionIndex < suggestions.length - 1) {
+                        setCurrentSuggestionIndex(prev => prev + 1);
+                      }
+                    }}
+                  >
+                    Reject
+                  </Button>
+                  <Button 
+                    variant="outline"
+                    size="sm"
+                    className="bg-[#f7f6f4] border-[#f7f6f4] text-[#1a1917] hover:bg-[#e5e4e2] hover:text-[#1a1917]"
+                    onClick={() => {
+                      // Handle accept
+                      if (currentSuggestionIndex < suggestions.length - 1) {
+                        setCurrentSuggestionIndex(prev => prev + 1);
+                      }
+                    }}
+                  >
+                    Accept
+                  </Button>
+                </div>
+                <Button 
+                  variant="ghost" 
+                  size="icon-sm"
+                  className="text-[#f7f6f4] hover:bg-white/10"
+                  onClick={() => setIsReviewMode(false)}
+                >
+                  <IconCrossSmall size={16} />
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
