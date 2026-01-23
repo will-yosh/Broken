@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useEditor, EditorContent } from "@tiptap/react";
@@ -1786,8 +1787,14 @@ export default function Editor() {
           </div>
 
           {/* Review Bar */}
-          {isReviewMode && suggestions.length > 0 && (
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center bg-[#1a1917] rounded-lg p-2 shadow-lg w-[600px] z-50 animate-in slide-in-from-bottom-8 fade-in duration-300">
+          <AnimatePresence>
+            {isReviewMode && suggestions.length > 0 && (
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 20 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center bg-[#1a1917] rounded-lg p-2 shadow-lg w-[600px] z-50">
               {/* Left - Navigation */}
               <div className="flex items-center flex-1 min-w-0">
                 <div className="flex items-center gap-1.5 pr-0.5">
@@ -1866,8 +1873,9 @@ export default function Editor() {
                   <IconCrossSmall size={16} />
                 </Button>
               </div>
-            </div>
+            </motion.div>
           )}
+          </AnimatePresence>
         </div>
       </div>
     </div>
