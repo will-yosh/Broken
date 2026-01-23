@@ -325,9 +325,11 @@ export default function Editor() {
     if (isReviewMode && suggestions[currentSuggestionIndex]) {
       const suggestionId = suggestions[currentSuggestionIndex].id;
       const element = document.querySelector(`[data-suggestion="${suggestionId}"]`);
-      if (element) {
-        const rect = element.getBoundingClientRect();
-        const isInView = rect.top >= 0 && rect.bottom <= window.innerHeight;
+      const container = documentAreaRef.current;
+      if (element && container) {
+        const elementRect = element.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
+        const isInView = elementRect.top >= containerRect.top && elementRect.bottom <= containerRect.bottom;
         if (!isInView) {
           element.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
