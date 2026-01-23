@@ -51,6 +51,7 @@ import { IconChevronDoubleRight } from "@central-icons-react/round-outlined-radi
 import { IconTextIndentLeft } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconTextIndentLeft";
 import { IconTextIndentRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconTextIndentRight";
 import { IconParagraph } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconParagraph";
+import { IconLineHeight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLineHeight";
 import { IconPageAdd } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPageAdd";
 import { IconLayoutWindow } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLayoutWindow";
 import { IconImageSparkle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconImageSparkle";
@@ -188,6 +189,7 @@ export default function Editor() {
   const [isChatCollapsed, setIsChatCollapsed] = useState(false);
   const [bulletListStyle, setBulletListStyle] = useState<"disc" | "circle" | "square">("disc");
   const [orderedListStyle, setOrderedListStyle] = useState<"decimal" | "lower-alpha" | "upper-alpha" | "lower-roman" | "upper-roman">("decimal");
+  const [lineHeight, setLineHeight] = useState<"1" | "1.15" | "1.5" | "2" | "2.5" | "3">("1.15");
   const [bulletDropdownOpen, setBulletDropdownOpen] = useState(false);
   const [orderedDropdownOpen, setOrderedDropdownOpen] = useState(false);
   const [overflowMenuOpen, setOverflowMenuOpen] = useState(false);
@@ -346,8 +348,8 @@ export default function Editor() {
     const itemOrder = [
       'undo', 'redo', 'sep1', 'zoom', 'sep2', 'font', 'fontSize', 'sep3',
       'bold', 'italic', 'underline', 'strikethrough', 'sep4', 'color', 'sep5',
-      'bulletList', 'orderedList', 'sep6', 'outdent', 'indent', 'sep7',
-      'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', 'sep8', 'link', 'sep9', 'style',
+      'lineHeight', 'sep5b', 'bulletList', 'orderedList', 'sep6',
+      'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', 'sep7', 'outdent', 'indent', 'sep8', 'link', 'sep9', 'style',
       'sep10', 'paragraph'
     ];
 
@@ -620,16 +622,18 @@ export default function Editor() {
     { id: "sep4", label: "", type: "separator" },
     { id: "color", label: "Text color", type: "dropdown" },
     { id: "sep5", label: "", type: "separator" },
+    { id: "lineHeight", label: "Line height", icon: <IconLineHeight size={16} />, type: "dropdown" },
+    { id: "sep5b", label: "", type: "separator" },
     { id: "bulletList", label: "Bullet list", icon: <IconListBullets size={16} />, action: handleBulletList, isActive: isBulletList, type: "composite", shortcut: "⌘⇧8" },
     { id: "orderedList", label: "Numbered list", icon: <IconNumberedList size={16} />, action: handleOrderedList, isActive: isOrderedList, type: "composite", shortcut: "⌘⇧7" },
     { id: "sep6", label: "", type: "separator" },
-    { id: "outdent", label: "Decrease indent", icon: <IconTextIndentLeft size={16} />, action: () => editor?.chain().focus().liftListItem('listItem').run(), type: "button", shortcut: "⌘[" },
-    { id: "indent", label: "Increase indent", icon: <IconTextIndentRight size={16} />, action: () => editor?.chain().focus().sinkListItem('listItem').run(), type: "button", shortcut: "⌘]" },
-    { id: "sep7", label: "", type: "separator" },
     { id: "alignLeft", label: "Align left", icon: <IconBarsThree2 size={16} />, action: handleAlignLeft, isActive: isAlignLeft, type: "button", shortcut: "⌘⇧L" },
     { id: "alignCenter", label: "Align center", icon: <IconAlignmentCenter size={16} />, action: handleAlignCenter, isActive: isAlignCenter, type: "button", shortcut: "⌘⇧E" },
     { id: "alignRight", label: "Align right", icon: <IconAlignmentRight size={16} />, action: handleAlignRight, isActive: isAlignRight, type: "button", shortcut: "⌘⇧R" },
     { id: "alignJustify", label: "Justify", icon: <IconAlignmentJustify size={16} />, action: handleAlignJustify, isActive: isAlignJustify, type: "button", shortcut: "⌘⇧J" },
+    { id: "sep7", label: "", type: "separator" },
+    { id: "outdent", label: "Decrease indent", icon: <IconTextIndentLeft size={16} />, action: () => editor?.chain().focus().liftListItem('listItem').run(), type: "button", shortcut: "⌘[" },
+    { id: "indent", label: "Increase indent", icon: <IconTextIndentRight size={16} />, action: () => editor?.chain().focus().sinkListItem('listItem').run(), type: "button", shortcut: "⌘]" },
     { id: "sep8", label: "", type: "separator" },
     { id: "link", label: "Insert link", icon: <IconChainLink3 size={16} />, action: handleLink, isActive: editor?.isActive("link"), type: "button", shortcut: "⌘K" },
     { id: "sep9", label: "", type: "separator" },
@@ -1109,6 +1113,44 @@ export default function Editor() {
                       <div className="h-3 w-px bg-black/15" />
                     </div>
 
+                    {/* Line Height */}
+                    <div ref={setToolbarItemRef("lineHeight")} className={cn("shrink-0", hiddenItemIds.has("lineHeight") && "hidden")}>
+                      <DropdownMenu>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="tertiary" size="icon" className="data-[state=open]:bg-black/10">
+                                <IconLineHeight size={16} />
+                              </Button>
+                            </DropdownMenuTrigger>
+                          </TooltipTrigger>
+                          <TooltipContent side="bottom">
+                            Line spacing
+                          </TooltipContent>
+                        </Tooltip>
+                        <DropdownMenuContent align="start" className="w-[140px]">
+                          <DropdownMenuLabel>Line spacing</DropdownMenuLabel>
+                          <DropdownMenuSeparator />
+                          {(["1", "1.15", "1.5", "2", "2.5", "3"] as const).map((value) => (
+                            <DropdownMenuItem 
+                              key={value}
+                              onClick={() => setLineHeight(value)}
+                              className="flex items-center justify-between"
+                            >
+                              <span>{value}</span>
+                              {lineHeight === value && (
+                                <IconCheckmark1 size={14} className="text-muted-foreground" />
+                              )}
+                            </DropdownMenuItem>
+                          ))}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
+
+                    <div ref={setToolbarItemRef("sep5b")} className={cn("flex h-8 items-center justify-center px-1 shrink-0", hiddenItemIds.has("sep5b") && "hidden")}>
+                      <div className="h-3 w-px bg-black/15" />
+                    </div>
+
                     {/* Lists - Split Buttons */}
                     {/* Bullet List Split Button */}
                     <div ref={setToolbarItemRef("bulletList")} className={cn("shrink-0", hiddenItemIds.has("bulletList") && "hidden")}>
@@ -1254,44 +1296,6 @@ export default function Editor() {
                       <div className="h-3 w-px bg-black/15" />
                     </div>
 
-                    {/* Indentation */}
-                    <div ref={setToolbarItemRef("outdent")} className={cn("shrink-0", hiddenItemIds.has("outdent") && "hidden")}>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button 
-                            variant="tertiary" 
-                            size="icon"
-                            onClick={() => editor?.chain().focus().liftListItem('listItem').run()}
-                          >
-                            <IconTextIndentLeft size={16} />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent side="bottom" className="flex items-center gap-2">
-                          Decrease indent <Kbd>⌘[</Kbd>
-                        </TooltipContent>
-                      </Tooltip>
-                    </div>
-                    <div ref={setToolbarItemRef("indent")} className={cn("shrink-0", hiddenItemIds.has("indent") && "hidden")}>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button 
-                            variant="tertiary" 
-                            size="icon"
-                            onClick={() => editor?.chain().focus().sinkListItem('listItem').run()}
-                          >
-                            <IconTextIndentRight size={16} />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent side="bottom" className="flex items-center gap-2">
-                          Increase indent <Kbd>⌘]</Kbd>
-                        </TooltipContent>
-                      </Tooltip>
-                    </div>
-
-                    <div ref={setToolbarItemRef("sep7")} className={cn("flex h-8 items-center justify-center px-1 shrink-0", hiddenItemIds.has("sep7") && "hidden")}>
-                      <div className="h-3 w-px bg-black/15" />
-                    </div>
-
                     {/* Alignment */}
                     <div ref={setToolbarItemRef("alignLeft")} className={cn("shrink-0", hiddenItemIds.has("alignLeft") && "hidden")}>
                       <Tooltip>
@@ -1358,6 +1362,44 @@ export default function Editor() {
                         </TooltipTrigger>
                         <TooltipContent side="bottom" className="flex items-center gap-2">
                           Justify <Kbd>⌘⇧J</Kbd>
+                        </TooltipContent>
+                      </Tooltip>
+                    </div>
+
+                    <div ref={setToolbarItemRef("sep7")} className={cn("flex h-8 items-center justify-center px-1 shrink-0", hiddenItemIds.has("sep7") && "hidden")}>
+                      <div className="h-3 w-px bg-black/15" />
+                    </div>
+
+                    {/* Indentation */}
+                    <div ref={setToolbarItemRef("outdent")} className={cn("shrink-0", hiddenItemIds.has("outdent") && "hidden")}>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button 
+                            variant="tertiary" 
+                            size="icon"
+                            onClick={() => editor?.chain().focus().liftListItem('listItem').run()}
+                          >
+                            <IconTextIndentLeft size={16} />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent side="bottom" className="flex items-center gap-2">
+                          Decrease indent <Kbd>⌘[</Kbd>
+                        </TooltipContent>
+                      </Tooltip>
+                    </div>
+                    <div ref={setToolbarItemRef("indent")} className={cn("shrink-0", hiddenItemIds.has("indent") && "hidden")}>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button 
+                            variant="tertiary" 
+                            size="icon"
+                            onClick={() => editor?.chain().focus().sinkListItem('listItem').run()}
+                          >
+                            <IconTextIndentRight size={16} />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent side="bottom" className="flex items-center gap-2">
+                          Increase indent <Kbd>⌘]</Kbd>
                         </TooltipContent>
                       </Tooltip>
                     </div>
