@@ -1694,11 +1694,28 @@ export default function Editor() {
                 transform: `scale(${Number(zoomLevel) / 100})`,
                 transformOrigin: 'top center',
               }}
+              onClick={(e) => {
+                // Check if clicked element or any parent has data-suggestion attribute
+                let target = e.target as HTMLElement;
+                while (target && target !== e.currentTarget) {
+                  const suggestionId = target.getAttribute('data-suggestion');
+                  if (suggestionId) {
+                    // Find the suggestion index
+                    const index = suggestions.findIndex(s => s.id === parseInt(suggestionId));
+                    if (index !== -1) {
+                      setCurrentSuggestionIndex(index);
+                      setIsReviewMode(true);
+                    }
+                    break;
+                  }
+                  target = target.parentElement as HTMLElement;
+                }
+              }}
             >
               <EditorContent 
                 editor={editor} 
                 className={cn(
-                  "prose prose-sm max-w-none [&_.ProseMirror]:outline-none [&_.ProseMirror_h1]:text-center [&_.ProseMirror_h1]:text-[18px] [&_.ProseMirror_h1]:font-bold [&_.ProseMirror_h1]:mb-6 [&_.ProseMirror_h2]:text-[14px] [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_h2]:mt-6 [&_.ProseMirror_h2]:mb-3 [&_.ProseMirror_p]:text-[11px] [&_.ProseMirror_p]:leading-relaxed [&_.ProseMirror_p]:mb-4 [&_.ProseMirror_ul]:text-[11px] [&_.ProseMirror_ol]:text-[11px] [&_.ProseMirror_ul]:pl-5 [&_.ProseMirror_ol]:pl-5 [&_.ProseMirror_li]:my-1",
+                  "prose prose-sm max-w-none [&_.ProseMirror]:outline-none [&_.ProseMirror_h1]:text-center [&_.ProseMirror_h1]:text-[18px] [&_.ProseMirror_h1]:font-bold [&_.ProseMirror_h1]:mb-6 [&_.ProseMirror_h2]:text-[14px] [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_h2]:mt-6 [&_.ProseMirror_h2]:mb-3 [&_.ProseMirror_p]:text-[11px] [&_.ProseMirror_p]:leading-relaxed [&_.ProseMirror_p]:mb-4 [&_.ProseMirror_ul]:text-[11px] [&_.ProseMirror_ol]:text-[11px] [&_.ProseMirror_ul]:pl-5 [&_.ProseMirror_ol]:pl-5 [&_.ProseMirror_li]:my-1 [&_[data-suggestion]]:cursor-pointer [&_[data-suggestion]]:hover:opacity-80",
                   showParagraphMarks && "[&_.ProseMirror_p]:after:content-['¶'] [&_.ProseMirror_p]:after:text-[#409DA5] [&_.ProseMirror_p]:after:ml-0.5 [&_.ProseMirror_p]:after:opacity-60 [&_.ProseMirror_h1]:after:content-['¶'] [&_.ProseMirror_h1]:after:text-[#409DA5] [&_.ProseMirror_h1]:after:ml-0.5 [&_.ProseMirror_h1]:after:opacity-60 [&_.ProseMirror_h2]:after:content-['¶'] [&_.ProseMirror_h2]:after:text-[#409DA5] [&_.ProseMirror_h2]:after:ml-0.5 [&_.ProseMirror_h2]:after:opacity-60 [&_.ProseMirror_li]:after:content-['¶'] [&_.ProseMirror_li]:after:text-[#409DA5] [&_.ProseMirror_li]:after:ml-0.5 [&_.ProseMirror_li]:after:opacity-60"
                 )}
                 style={{
