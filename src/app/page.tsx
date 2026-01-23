@@ -49,6 +49,7 @@ import { IconChevronDoubleLeft } from "@central-icons-react/round-outlined-radiu
 import { IconChevronDoubleRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronDoubleRight";
 import { IconTextIndentLeft } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconTextIndentLeft";
 import { IconTextIndentRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconTextIndentRight";
+import { IconParagraph } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconParagraph";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -151,6 +152,7 @@ export default function Editor() {
   const [isEditingFontSize, setIsEditingFontSize] = useState(false);
   const [zoomLevel, setZoomLevel] = useState("100");
   const [textStyle, setTextStyle] = useState("Normal");
+  const [showParagraphMarks, setShowParagraphMarks] = useState(false);
   const [selectedFont, setSelectedFont] = useState("Times New Roman");
   const [fileName, setFileName] = useState("Residential Lease Agreement");
   const fileExtension = ".docx";
@@ -251,7 +253,8 @@ export default function Editor() {
       'undo', 'redo', 'sep1', 'zoom', 'sep2', 'font', 'fontSize', 'sep3',
       'bold', 'italic', 'underline', 'strikethrough', 'sep4', 'color', 'sep5',
       'bulletList', 'orderedList', 'sep6', 'outdent', 'indent', 'sep7',
-      'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', 'sep8', 'link', 'sep9', 'style'
+      'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', 'sep8', 'link', 'sep9', 'style',
+      'sep10', 'paragraph'
     ];
 
     // Measure and store all item widths when they are visible
@@ -537,7 +540,9 @@ export default function Editor() {
     { id: "link", label: "Insert link", icon: <IconChainLink3 size={16} />, action: handleLink, isActive: editor?.isActive("link"), type: "button", shortcut: "⌘K" },
     { id: "sep9", label: "", type: "separator" },
     { id: "style", label: textStyle, type: "dropdown" },
-  ], [editor, zoomLevel, selectedFont, fontSize, isBold, isItalic, isUnderline, isStrikethrough, isBulletList, isOrderedList, isAlignLeft, isAlignCenter, isAlignRight, isAlignJustify, textStyle, handleUndo, handleRedo, handleBold, handleItalic, handleUnderline, handleStrikethrough, handleBulletList, handleOrderedList, handleAlignLeft, handleAlignCenter, handleAlignRight, handleAlignJustify, handleLink]);
+    { id: "sep10", label: "", type: "separator" },
+    { id: "paragraph", label: "Show paragraph marks", icon: <IconParagraph size={16} />, action: () => setShowParagraphMarks(!showParagraphMarks), isActive: showParagraphMarks, type: "button" },
+  ], [editor, zoomLevel, selectedFont, fontSize, isBold, isItalic, isUnderline, isStrikethrough, isBulletList, isOrderedList, isAlignLeft, isAlignCenter, isAlignRight, isAlignJustify, textStyle, showParagraphMarks, handleUndo, handleRedo, handleBold, handleItalic, handleUnderline, handleStrikethrough, handleBulletList, handleOrderedList, handleAlignLeft, handleAlignCenter, handleAlignRight, handleAlignJustify, handleLink]);
 
   // Get hidden items that can be shown in overflow menu (button and composite types with actions)
   const hiddenActionItems = useMemo(() => {
@@ -1340,6 +1345,29 @@ export default function Editor() {
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>
+
+                    <div ref={setToolbarItemRef("sep10")} className={cn("flex h-8 items-center justify-center px-1 shrink-0", hiddenItemIds.has("sep10") && "hidden")}>
+                      <div className="h-3 w-px bg-black/15" />
+                    </div>
+
+                    {/* Paragraph marks toggle */}
+                    <div ref={setToolbarItemRef("paragraph")} className={cn("shrink-0", hiddenItemIds.has("paragraph") && "hidden")}>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button 
+                            variant="tertiary" 
+                            size="icon"
+                            onClick={() => setShowParagraphMarks(!showParagraphMarks)}
+                            className={showParagraphMarks ? "bg-black/10" : ""}
+                          >
+                            <IconParagraph size={16} />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent side="bottom">
+                          Show paragraph marks
+                        </TooltipContent>
+                      </Tooltip>
+                    </div>
                   </div>
 
                   {/* Overflow menu - only show when there are hidden items */}
@@ -1456,7 +1484,10 @@ export default function Editor() {
             >
               <EditorContent 
                 editor={editor} 
-                className="prose prose-sm max-w-none [&_.ProseMirror]:outline-none [&_.ProseMirror_h1]:text-center [&_.ProseMirror_h1]:text-[18px] [&_.ProseMirror_h1]:font-bold [&_.ProseMirror_h1]:mb-6 [&_.ProseMirror_h2]:text-[14px] [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_h2]:mt-6 [&_.ProseMirror_h2]:mb-3 [&_.ProseMirror_p]:text-[11px] [&_.ProseMirror_p]:leading-relaxed [&_.ProseMirror_p]:mb-4 [&_.ProseMirror_ul]:text-[11px] [&_.ProseMirror_ol]:text-[11px] [&_.ProseMirror_ul]:pl-5 [&_.ProseMirror_ol]:pl-5 [&_.ProseMirror_li]:my-1"
+                className={cn(
+                  "prose prose-sm max-w-none [&_.ProseMirror]:outline-none [&_.ProseMirror_h1]:text-center [&_.ProseMirror_h1]:text-[18px] [&_.ProseMirror_h1]:font-bold [&_.ProseMirror_h1]:mb-6 [&_.ProseMirror_h2]:text-[14px] [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_h2]:mt-6 [&_.ProseMirror_h2]:mb-3 [&_.ProseMirror_p]:text-[11px] [&_.ProseMirror_p]:leading-relaxed [&_.ProseMirror_p]:mb-4 [&_.ProseMirror_ul]:text-[11px] [&_.ProseMirror_ol]:text-[11px] [&_.ProseMirror_ul]:pl-5 [&_.ProseMirror_ol]:pl-5 [&_.ProseMirror_li]:my-1",
+                  showParagraphMarks && "[&_.ProseMirror_p]:after:content-['¶'] [&_.ProseMirror_p]:after:text-[#409DA5] [&_.ProseMirror_p]:after:ml-0.5 [&_.ProseMirror_p]:after:opacity-60 [&_.ProseMirror_h1]:after:content-['¶'] [&_.ProseMirror_h1]:after:text-[#409DA5] [&_.ProseMirror_h1]:after:ml-0.5 [&_.ProseMirror_h1]:after:opacity-60 [&_.ProseMirror_h2]:after:content-['¶'] [&_.ProseMirror_h2]:after:text-[#409DA5] [&_.ProseMirror_h2]:after:ml-0.5 [&_.ProseMirror_h2]:after:opacity-60 [&_.ProseMirror_li]:after:content-['¶'] [&_.ProseMirror_li]:after:text-[#409DA5] [&_.ProseMirror_li]:after:ml-0.5 [&_.ProseMirror_li]:after:opacity-60"
+                )}
                 style={{
                   // eslint-disable-next-line @typescript-eslint/no-explicit-any
                   ["--bullet-style" as any]: bulletListStyle,
