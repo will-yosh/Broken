@@ -198,6 +198,7 @@ export default function Editor() {
   const [customColumnUnit, setCustomColumnUnit] = useState<"mm" | "cm" | "inch" | "point">("inch");
   const [isReviewMode, setIsReviewMode] = useState(false);
   const [currentSuggestionIndex, setCurrentSuggestionIndex] = useState(0);
+  const [navigationDirection, setNavigationDirection] = useState<"left" | "right">("right");
   const [hiddenItemIds, setHiddenItemIds] = useState<Set<string>>(new Set());
 
   // Mock suggestions data
@@ -1802,7 +1803,10 @@ export default function Editor() {
                     variant="ghost" 
                     size="icon-sm"
                     className="text-[#f7f6f4] hover:bg-white/10"
-                    onClick={() => setCurrentSuggestionIndex(prev => Math.max(0, prev - 1))}
+                    onClick={() => {
+                      setNavigationDirection("left");
+                      setCurrentSuggestionIndex(prev => Math.max(0, prev - 1));
+                    }}
                     disabled={currentSuggestionIndex === 0}
                   >
                     <IconChevronLeftSmall size={16} />
@@ -1814,7 +1818,10 @@ export default function Editor() {
                     variant="ghost" 
                     size="icon-sm"
                     className="text-[#f7f6f4] hover:bg-white/10"
-                    onClick={() => setCurrentSuggestionIndex(prev => Math.min(suggestions.length - 1, prev + 1))}
+                    onClick={() => {
+                      setNavigationDirection("right");
+                      setCurrentSuggestionIndex(prev => Math.min(suggestions.length - 1, prev + 1));
+                    }}
                     disabled={currentSuggestionIndex === suggestions.length - 1}
                   >
                     <IconChevronRightSmall size={16} />
@@ -1827,10 +1834,19 @@ export default function Editor() {
                 </div>
                 
                 {/* Title */}
-                <div className="flex-1 pl-2.5 pr-2 min-w-0">
-                  <p className="text-sm text-[#f7f6f4] truncate">
-                    {suggestions[currentSuggestionIndex]?.description}
-                  </p>
+                <div className="flex-1 pl-2.5 pr-2 min-w-0 overflow-hidden">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.p
+                      key={currentSuggestionIndex}
+                      initial={{ opacity: 0, x: navigationDirection === "right" ? 12 : -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: navigationDirection === "right" ? -12 : 12 }}
+                      transition={{ duration: 0.15, ease: "easeOut" }}
+                      className="text-sm text-[#f7f6f4] truncate"
+                    >
+                      {suggestions[currentSuggestionIndex]?.description}
+                    </motion.p>
+                  </AnimatePresence>
                 </div>
               </div>
 
