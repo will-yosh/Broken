@@ -55,6 +55,9 @@ import { IconLayoutWindow } from "@central-icons-react/round-outlined-radius-2-s
 import { IconImageSparkle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconImageSparkle";
 import { IconRuler } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconRuler";
 import { IconLayoutColumn } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLayoutColumn";
+import { IconChevronLeftSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronLeftSmall";
+import { IconChevronRightSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronRightSmall";
+import { IconCrossSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCrossSmall";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -125,11 +128,11 @@ const initialContent = `
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE II: TERM OF LEASE</h2>
 
-<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">The term of this Lease shall be for a period of twenty-four (24) months, commencing on February 1, 2026, and terminating on January 31, 2028, unless sooner terminated or extended pursuant to the terms hereof. This period has been calculated to encompass exactly two (2) complete shedding seasons per year, totaling four (4) major shedding events, also known as "Fur Explosions" or "The Fluffening."</p>
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">The term of this Lease shall be for a period of twenty-four (24) months, commencing on February 1, 2026, and terminating on January 31, 2028, unless sooner terminated or extended pursuant to the terms hereof. <span data-suggestion="1" style="color: #DC2626; text-decoration: line-through;">This period has been calculated to encompass exactly two (2) complete shedding seasons per year, totaling four (4) major shedding events, also known as "Fur Explosions" or "The Fluffening."</span><span data-suggestion="1" style="color: #2563EB;"> This two-year term allows for a comfortable settling-in period.</span></p>
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE III: RENT AND PAYMENT</h2>
 
-<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant agrees to pay Landlord monthly rent in the amount of two thousand three hundred dollars ($2,300.00), payable in advance on the first day of each calendar month. Payment may be rendered in U.S. currency, certified check, or the equivalent value in premium bacon treats (market rate applies, minimum quality grade: applewood smoked).</p>
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant agrees to pay Landlord monthly rent in the amount of two thousand three hundred dollars ($2,300.00), payable in advance on the first day of each calendar month. Payment may be rendered in U.S. currency<span data-suggestion="2" style="color: #DC2626; text-decoration: line-through;">, certified check, or the equivalent value in premium bacon treats (market rate applies, minimum quality grade: applewood smoked)</span><span data-suggestion="2" style="color: #2563EB;"> or certified check. We're flexible and happy to discuss alternative payment arrangements if needed</span>.</p>
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE IV: FUR MANAGEMENT AND SHEDDING RESPONSIBILITIES</h2>
 
@@ -143,7 +146,7 @@ const initialContent = `
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE V: NOISE AND HOWLING PROVISIONS</h2>
 
-<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant acknowledges that the Premises are located within a residential building and agrees to limit excessive howling, awoo-ing, and dramatic vocalizations to the hours between 8:00 AM and 9:00 PM, except in cases of emergency (including but not limited to: mail carrier sightings, squirrel invasions, or the sound of treat bags opening anywhere within a three-block radius).</p>
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant acknowledges that the Premises are located within a residential building and agrees to limit excessive howling, awoo-ing, and dramatic vocalizations to the hours between <span data-suggestion="3" style="color: #DC2626; text-decoration: line-through;">8:00 AM and 9:00 PM</span><span data-suggestion="3" style="color: #2563EB;">9:00 AM and 8:00 PM on weekdays, and 10:00 AM to 9:00 PM on weekends</span>, except in cases of emergency (including but not limited to: mail carrier sightings, squirrel invasions, or the sound of treat bags opening anywhere within a three-block radius).</p>
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE VI: MISCELLANEOUS PROVISIONS</h2>
 
@@ -192,7 +195,16 @@ export default function Editor() {
   const [customColumnsDialogOpen, setCustomColumnsDialogOpen] = useState(false);
   const [customColumnCount, setCustomColumnCount] = useState("2");
   const [customColumnUnit, setCustomColumnUnit] = useState<"mm" | "cm" | "inch" | "point">("inch");
+  const [isReviewMode, setIsReviewMode] = useState(true);
+  const [currentSuggestionIndex, setCurrentSuggestionIndex] = useState(0);
   const [hiddenItemIds, setHiddenItemIds] = useState<Set<string>>(new Set());
+
+  // Mock suggestions data
+  const suggestions = [
+    { id: 1, description: "Simplify lease term description" },
+    { id: 2, description: "Make rent payment terms friendlier" },
+    { id: 3, description: "Clarify noise provision hours" },
+  ];
   const fontSizeInputRef = useRef<HTMLInputElement>(null);
   const fileNameInputRef = useRef<HTMLInputElement>(null);
   const documentAreaRef = useRef<HTMLDivElement>(null);
@@ -1670,7 +1682,7 @@ export default function Editor() {
           {/* Document area */}
           <div 
             ref={documentAreaRef}
-            className="relative flex-1 overflow-auto px-6 py-8"
+            className={cn("relative flex-1 overflow-auto px-6 py-8", isReviewMode && "pb-24")}
             onMouseMove={handleDocumentAreaMouseMove}
             onMouseLeave={handleDocumentAreaMouseLeave}
           >
@@ -1758,6 +1770,90 @@ export default function Editor() {
                 </button>
               </div>
             </div>}
+
+            {/* Review Bar */}
+            {isReviewMode && suggestions.length > 0 && (
+              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center bg-[#1a1917] rounded-lg p-2 shadow-lg">
+                {/* Left - Navigation */}
+                <div className="flex items-center">
+                  <div className="flex items-center gap-1.5 pr-0.5">
+                    <Button 
+                      variant="ghost" 
+                      size="icon-sm"
+                      className="text-[#f7f6f4] hover:bg-white/10"
+                      onClick={() => setCurrentSuggestionIndex(prev => Math.max(0, prev - 1))}
+                      disabled={currentSuggestionIndex === 0}
+                    >
+                      <IconChevronLeftSmall size={16} />
+                    </Button>
+                    <span className="text-sm text-[#f7f6f4] w-[54px] text-center">
+                      {currentSuggestionIndex + 1} of {suggestions.length}
+                    </span>
+                    <Button 
+                      variant="ghost" 
+                      size="icon-sm"
+                      className="text-[#f7f6f4] hover:bg-white/10"
+                      onClick={() => setCurrentSuggestionIndex(prev => Math.min(suggestions.length - 1, prev + 1))}
+                      disabled={currentSuggestionIndex === suggestions.length - 1}
+                    >
+                      <IconChevronRightSmall size={16} />
+                    </Button>
+                  </div>
+                  
+                  {/* Divider */}
+                  <div className="flex items-center h-full px-1">
+                    <div className="w-px h-5 bg-[#33312c] rounded-[1px]" />
+                  </div>
+                  
+                  {/* Title */}
+                  <div className="flex-1 pl-2.5 pr-2">
+                    <p className="text-sm text-[#f7f6f4] whitespace-nowrap">
+                      {suggestions[currentSuggestionIndex]?.description}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Right - Actions */}
+                <div className="flex items-center pl-2">
+                  <div className="flex items-center gap-1.5 pr-1.5">
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      className="bg-transparent border-[#33312c] text-[#f7f6f4] hover:bg-white/10 hover:text-[#f7f6f4]"
+                      onClick={() => {
+                        // Handle reject
+                        if (currentSuggestionIndex < suggestions.length - 1) {
+                          setCurrentSuggestionIndex(prev => prev + 1);
+                        }
+                      }}
+                    >
+                      Reject
+                    </Button>
+                    <Button 
+                      variant="outline"
+                      size="sm"
+                      className="bg-[#f7f6f4] border-[#f7f6f4] text-[#1a1917] hover:bg-[#e5e4e2] hover:text-[#1a1917]"
+                      onClick={() => {
+                        // Handle accept
+                        if (currentSuggestionIndex < suggestions.length - 1) {
+                          setCurrentSuggestionIndex(prev => prev + 1);
+                        }
+                      }}
+                    >
+                      Accept
+                    </Button>
+                  </div>
+                  <Button 
+                    variant="ghost" 
+                    size="icon-sm"
+                    className="text-[#f7f6f4] hover:bg-white/10"
+                    onClick={() => setIsReviewMode(false)}
+                  >
+                    <IconCrossSmall size={16} />
+                  </Button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
