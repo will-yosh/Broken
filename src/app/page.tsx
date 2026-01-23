@@ -52,6 +52,7 @@ import { IconTextIndentRight } from "@central-icons-react/round-outlined-radius-
 import { IconParagraph } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconParagraph";
 import { IconPageAdd } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPageAdd";
 import { IconLayoutWindow } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLayoutWindow";
+import { IconImageSparkle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconImageSparkle";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -176,6 +177,7 @@ export default function Editor() {
   const toolbarRef = useRef<HTMLDivElement>(null);
   const toolbarItemsRef = useRef<Map<string, HTMLDivElement>>(new Map());
   const toolbarItemWidthsRef = useRef<Map<string, number>>(new Map());
+  const imageInputRef = useRef<HTMLInputElement>(null);
 
   // Initialize Tiptap editor
   const editor = useEditor({
@@ -1416,6 +1418,35 @@ export default function Editor() {
 
               {activeTab === "insert" && (
                 <>
+                  {/* Break dropdown */}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="tertiary" className="gap-1.5 pl-2 pr-1.5">
+                        <IconPageAdd size={16} />
+                        <span>Break</span>
+                        <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start" className="w-[280px]">
+                      <DropdownMenuItem className="flex flex-col items-start gap-0.5 py-2">
+                        <span className="font-medium">Page break</span>
+                        <span className="text-xs text-muted-foreground">End page and start on new page</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem className="flex flex-col items-start gap-0.5 py-2">
+                        <span className="font-medium">Section break (Next page)</span>
+                        <span className="text-xs text-muted-foreground">Insert section break and start on next page</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem className="flex flex-col items-start gap-0.5 py-2">
+                        <span className="font-medium">Section break (Continuous)</span>
+                        <span className="text-xs text-muted-foreground">Insert section break and continue on the same page</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+
+                  <div className="flex h-8 items-center justify-center px-1">
+                    <div className="h-3 w-px bg-black/15" />
+                  </div>
+
                   {/* Table dropdown with grid selector */}
                   <DropdownMenu onOpenChange={() => setTableGridHover({ rows: 0, cols: 0 })}>
                     <DropdownMenuTrigger asChild>
@@ -1465,30 +1496,30 @@ export default function Editor() {
                     <div className="h-3 w-px bg-black/15" />
                   </div>
 
-                  {/* Break dropdown */}
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="tertiary" className="gap-1.5 pl-2 pr-1.5">
-                        <IconPageAdd size={16} />
-                        <span>Break</span>
-                        <IconChevronDownSmall size={12} className="text-muted-foreground" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="start" className="w-[280px]">
-                      <DropdownMenuItem className="flex flex-col items-start gap-0.5 py-2">
-                        <span className="font-medium">Page break</span>
-                        <span className="text-xs text-muted-foreground">End page and start on new page</span>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem className="flex flex-col items-start gap-0.5 py-2">
-                        <span className="font-medium">Section break (Next page)</span>
-                        <span className="text-xs text-muted-foreground">Insert section break and start on next page</span>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem className="flex flex-col items-start gap-0.5 py-2">
-                        <span className="font-medium">Section break (Continuous)</span>
-                        <span className="text-xs text-muted-foreground">Insert section break and continue on the same page</span>
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  {/* Image button */}
+                  <input
+                    ref={imageInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) {
+                        // Handle image insertion here
+                        console.log('Selected image:', file.name);
+                      }
+                      // Reset input so same file can be selected again
+                      e.target.value = '';
+                    }}
+                  />
+                  <Button 
+                    variant="tertiary" 
+                    className="gap-1.5 pl-2 pr-2"
+                    onClick={() => imageInputRef.current?.click()}
+                  >
+                    <IconImageSparkle size={16} />
+                    <span>Image</span>
+                  </Button>
                 </>
               )}
 
