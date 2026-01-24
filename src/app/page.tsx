@@ -1926,7 +1926,7 @@ export default function Editor() {
                   <Button 
                     variant="ghost" 
                     size="icon-sm"
-                    className="text-[#f7f6f4] hover:bg-white/10"
+                    className="text-[#f7f6f4] hover:bg-white/[0.08] active:bg-white/[0.04]"
                     onClick={() => {
                       setNavigationDirection("left");
                       setCurrentSuggestionIndex(prev => Math.max(0, prev - 1));
@@ -1941,7 +1941,7 @@ export default function Editor() {
                   <Button 
                     variant="ghost" 
                     size="icon-sm"
-                    className="text-[#f7f6f4] hover:bg-white/10"
+                    className="text-[#f7f6f4] hover:bg-white/[0.08] active:bg-white/[0.04]"
                     onClick={() => {
                       setNavigationDirection("right");
                       setCurrentSuggestionIndex(prev => Math.min(suggestions.length - 1, prev + 1));
@@ -1961,7 +1961,7 @@ export default function Editor() {
                 <div className="flex-1 pl-2.5 pr-2 min-w-0 overflow-hidden">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.p
-                      key={currentSuggestionIndex}
+                      key={suggestions[currentSuggestionIndex]?.id}
                       initial={{ opacity: 0, x: navigationDirection === "right" ? 12 : -12 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: navigationDirection === "right" ? -12 : 12 }}
@@ -1980,7 +1980,7 @@ export default function Editor() {
                   <Button 
                     variant="outline" 
                     size="sm"
-                    className="bg-transparent border-[#33312c] text-[#f7f6f4] hover:bg-white/10 hover:text-[#f7f6f4]"
+                    className="bg-transparent border-[#33312c] text-[#f7f6f4] hover:bg-white/[0.08] hover:border-[#33312c] hover:text-[#f7f6f4] active:bg-white/[0.04]"
                     onClick={() => {
                       // Handle reject
                       if (currentSuggestionIndex < suggestions.length - 1) {
@@ -1993,7 +1993,7 @@ export default function Editor() {
                   <Button 
                     variant="outline"
                     size="sm"
-                    className="bg-[#f7f6f4] border-[#f7f6f4] text-[#1a1917] hover:bg-[#e5e4e2] hover:text-[#1a1917]"
+                    className="bg-[#f7f6f4] border-[#f7f6f4] text-[#1a1917] hover:bg-[#e8e7e5] hover:text-[#1a1917] active:bg-[#dddcda]"
                     onClick={() => {
                       const suggestionId = suggestions[currentSuggestionIndex]?.id;
                       if (suggestionId) {
@@ -2007,7 +2007,7 @@ export default function Editor() {
                 <Button 
                   variant="ghost" 
                   size="icon-sm"
-                  className="text-[#f7f6f4] hover:bg-white/10"
+                  className="text-[#f7f6f4] hover:bg-white/[0.08] active:bg-white/[0.04]"
                   onClick={() => setIsReviewMode(false)}
                 >
                   <IconCrossSmall size={16} />
