@@ -1797,7 +1797,7 @@ export default function Editor() {
             onMouseLeave={handleDocumentAreaMouseLeave}
           >
             <div 
-              className="mx-auto bg-white shadow-[0px_0px_0px_1px_rgba(200,200,200,1)] p-[96px] origin-top transition-transform duration-200 max-w-full"
+              className="mx-auto bg-white shadow-[0px_1px_3px_0px_rgba(0,0,0,0.08)] border border-base p-[96px] origin-top transition-transform duration-200 max-w-full"
               style={{ 
                 width: '816px',
                 minHeight: '1056px',
