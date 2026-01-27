@@ -209,7 +209,15 @@ export default function Editor() {
     { id: 3, description: "Clarify noise provision hours" },
   ]);
   const [hiddenItemIds, setHiddenItemIds] = useState<Set<string>>(new Set());
-  const [showChatToast, setShowChatToast] = useState(true);
+  const [showChatToast, setShowChatToast] = useState(false);
+
+  // Show chat toast after 2 seconds
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowChatToast(true);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Accept a suggestion - remove deletions and keep additions as normal text
   const acceptSuggestion = (suggestionId: number) => {
@@ -2107,9 +2115,9 @@ export default function Editor() {
     <AnimatePresence>
       {showChatToast && (
         <motion.div
-          initial={{ opacity: 0, y: 20, x: 20 }}
-          animate={{ opacity: 1, y: 0, x: 0 }}
-          exit={{ opacity: 0, y: 20, x: 20 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
           className="fixed bottom-8 right-8 z-50 max-w-[360px] bg-background border border-border rounded-lg shadow-lg p-4"
         >
