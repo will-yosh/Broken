@@ -60,7 +60,7 @@ import { IconLayoutColumn } from "@central-icons-react/round-outlined-radius-2-s
 import { IconChevronLeftSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronLeftSmall";
 import { IconChevronRightSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronRightSmall";
 import { IconCrossSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCrossSmall";
-import { IconLab } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLab";
+import { IconExclamationCircle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconExclamationCircle";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -853,6 +853,17 @@ export default function Editor() {
                   Layout
                 </button>
               </div>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <IconExclamationCircle size={14} />
+                    Editing Word files is currently in Early Access
+                  </span>
+                </TooltipTrigger>
+                <TooltipContent>
+                  Some features may not work as expected while in Early Access
+                </TooltipContent>
+              </Tooltip>
             </div>
 
             {/* Formatting toolbar */}
@@ -1255,59 +1266,104 @@ export default function Editor() {
                                   <IconChevronDownSmall size={12} className="text-muted-foreground" />
                                 </button>
                               </DropdownMenuTrigger>
-                              <DropdownMenuContent align="start" alignOffset={-28} className="w-[200px]">
-                                <DropdownMenuLabel>Number style</DropdownMenuLabel>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuItem 
-                                  onClick={() => handleOrderedListStyle("decimal")}
-                                  className="flex items-center gap-3"
-                                >
-                                  <span className="w-6 text-right text-xs text-muted-foreground">1.</span>
-                                  <span>Numbers</span>
-                                  {orderedListStyle === "decimal" && (
-                                    <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
-                                  )}
-                                </DropdownMenuItem>
-                                <DropdownMenuItem 
-                                  onClick={() => handleOrderedListStyle("lower-alpha")}
-                                  className="flex items-center gap-3"
-                                >
-                                  <span className="w-6 text-right text-xs text-muted-foreground">a.</span>
-                                  <span>Lowercase letters</span>
-                                  {orderedListStyle === "lower-alpha" && (
-                                    <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
-                                  )}
-                                </DropdownMenuItem>
-                                <DropdownMenuItem 
-                                  onClick={() => handleOrderedListStyle("upper-alpha")}
-                                  className="flex items-center gap-3"
-                                >
-                                  <span className="w-6 text-right text-xs text-muted-foreground">A.</span>
-                                  <span>Uppercase letters</span>
-                                  {orderedListStyle === "upper-alpha" && (
-                                    <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
-                                  )}
-                                </DropdownMenuItem>
-                                <DropdownMenuItem 
-                                  onClick={() => handleOrderedListStyle("lower-roman")}
-                                  className="flex items-center gap-3"
-                                >
-                                  <span className="w-6 text-right text-xs text-muted-foreground">i.</span>
-                                  <span>Lowercase Roman</span>
-                                  {orderedListStyle === "lower-roman" && (
-                                    <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
-                                  )}
-                                </DropdownMenuItem>
-                                <DropdownMenuItem 
-                                  onClick={() => handleOrderedListStyle("upper-roman")}
-                                  className="flex items-center gap-3"
-                                >
-                                  <span className="w-6 text-right text-xs text-muted-foreground">I.</span>
-                                  <span>Uppercase Roman</span>
-                                  {orderedListStyle === "upper-roman" && (
-                                    <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
-                                  )}
-                                </DropdownMenuItem>
+                              <DropdownMenuContent align="start" alignOffset={-28} className="p-4">
+                                <div className="grid grid-cols-3 gap-3">
+                                  {/* Style 1: 1. a. b. i. 2. */}
+                                  <button
+                                    onClick={() => {
+                                      handleOrderedListStyle("decimal");
+                                      setOrderedDropdownOpen(false);
+                                    }}
+                                    className="w-[118px] h-[128px] rounded-sm border border-border overflow-hidden hover:bg-bg-base-hover transition-colors relative"
+                                  >
+                                    <span className="absolute text-xs text-muted-foreground left-4 top-[17px]">1.</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[21px] top-[37px]">a.</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[21px] top-[57px]">b.</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[34px] top-[77px]">i.</span>
+                                    <span className="absolute text-xs text-muted-foreground left-4 top-[96px]">2.</span>
+                                    <div className="absolute bg-neutral-200 h-[7px] left-8 rounded-[1px] top-[21px] w-[70px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-10 rounded-[1px] top-[41px] w-[62px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-10 rounded-[1px] top-[61px] w-[62px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-12 rounded-[1px] top-[81px] w-[54px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-8 rounded-[1px] top-[100px] w-[70px]" />
+                                  </button>
+                                  {/* Style 2: 1. 1.1 1.2 1.2.1 2. */}
+                                  <button
+                                    onClick={() => {
+                                      handleOrderedListStyle("decimal");
+                                      setOrderedDropdownOpen(false);
+                                    }}
+                                    className="w-[118px] h-[128px] rounded-sm border border-border overflow-hidden hover:bg-bg-base-hover transition-colors relative"
+                                  >
+                                    <span className="absolute text-xs text-muted-foreground left-4 top-[17px]">1.</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[21px] top-[37px]">1.1</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[21px] top-[57px]">1.2</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[34px] top-[77px]">1.2.1</span>
+                                    <span className="absolute text-xs text-muted-foreground left-4 top-[96px]">2.</span>
+                                    <div className="absolute bg-neutral-200 h-[7px] left-8 rounded-[1px] top-[21px] w-[70px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-[43px] rounded-[1px] top-[41px] w-[59px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-[43px] rounded-[1px] top-[61px] w-[59px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-[60px] rounded-[1px] top-[81px] w-[42px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-8 rounded-[1px] top-[100px] w-[70px]" />
+                                  </button>
+                                  {/* Style 3: 1) a) b) i) 2) */}
+                                  <button
+                                    onClick={() => {
+                                      handleOrderedListStyle("decimal");
+                                      setOrderedDropdownOpen(false);
+                                    }}
+                                    className="w-[118px] h-[128px] rounded-sm border border-border overflow-hidden hover:bg-bg-base-hover transition-colors relative"
+                                  >
+                                    <span className="absolute text-xs text-muted-foreground left-4 top-[17px]">1)</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[26px] top-[37px]">a)</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[26px] top-[57px]">b)</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[42px] top-[77px]">i)</span>
+                                    <span className="absolute text-xs text-muted-foreground left-4 top-[96px]">2)</span>
+                                    <div className="absolute bg-neutral-200 h-[7px] left-8 rounded-[1px] top-[21px] w-[70px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-[42px] rounded-[1px] top-[41px] w-[60px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-[42px] rounded-[1px] top-[61px] w-[60px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-[54px] rounded-[1px] top-[81px] w-[48px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-8 rounded-[1px] top-[100px] w-[70px]" />
+                                  </button>
+                                  {/* Style 4: A. a. b. i. B. */}
+                                  <button
+                                    onClick={() => {
+                                      handleOrderedListStyle("upper-alpha");
+                                      setOrderedDropdownOpen(false);
+                                    }}
+                                    className="w-[118px] h-[128px] rounded-sm border border-border overflow-hidden hover:bg-bg-base-hover transition-colors relative"
+                                  >
+                                    <span className="absolute text-xs text-muted-foreground left-4 top-[17px]">A.</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[21px] top-[37px]">a.</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[21px] top-[57px]">b.</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[34px] top-[77px]">i.</span>
+                                    <span className="absolute text-xs text-muted-foreground left-4 top-[96px]">B.</span>
+                                    <div className="absolute bg-neutral-200 h-[7px] left-8 rounded-[1px] top-[21px] w-[70px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-10 rounded-[1px] top-[41px] w-[62px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-10 rounded-[1px] top-[61px] w-[62px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-12 rounded-[1px] top-[81px] w-[54px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-8 rounded-[1px] top-[100px] w-[70px]" />
+                                  </button>
+                                  {/* Style 5: I. A. B. 1. II. */}
+                                  <button
+                                    onClick={() => {
+                                      handleOrderedListStyle("upper-roman");
+                                      setOrderedDropdownOpen(false);
+                                    }}
+                                    className="w-[118px] h-[128px] rounded-sm border border-border overflow-hidden hover:bg-bg-base-hover transition-colors relative"
+                                  >
+                                    <span className="absolute text-xs text-muted-foreground left-4 top-[17px]">I.</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[21px] top-[37px]">A.</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[21px] top-[57px]">B.</span>
+                                    <span className="absolute text-xs text-muted-foreground left-[34px] top-[77px]">1.</span>
+                                    <span className="absolute text-xs text-muted-foreground left-4 top-[96px]">II.</span>
+                                    <div className="absolute bg-neutral-200 h-[7px] left-[30px] rounded-[1px] top-[21px] w-[72px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-[42px] rounded-[1px] top-[41px] w-[60px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-[42px] rounded-[1px] top-[61px] w-[60px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-[54px] rounded-[1px] top-[81px] w-[48px]" />
+                                    <div className="absolute bg-neutral-200 h-[7px] left-[30px] rounded-[1px] top-[100px] w-[72px]" />
+                                  </button>
+                                </div>
                               </DropdownMenuContent>
                             </DropdownMenu>
                           </div>
@@ -1848,18 +1904,6 @@ export default function Editor() {
                 }
               }}
             >
-              {/* Beta badge */}
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <div className="absolute top-2 right-2 flex items-center gap-1 px-2 py-1 rounded bg-jade-bg text-jade-fg cursor-default">
-                    <IconLab size={12} />
-                    <span className="text-xs font-medium leading-4">Beta</span>
-                  </div>
-                </TooltipTrigger>
-                <TooltipContent>
-                  Editing Word files is in early access
-                </TooltipContent>
-              </Tooltip>
               <style>
                 {`
                   [data-suggestion][style*="color: #083AA6"] {

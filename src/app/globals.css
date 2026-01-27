@@ -32,6 +32,7 @@
   --color-bg-primary: var(--bg-primary);
   --color-bg-accent: var(--bg-accent);
   --color-bg-component: var(--bg-component);
+  --color-bg-base-hover: var(--bg-base-hover);
   --color-border-primary: var(--border-primary);
   --color-border-input: var(--border-input);
 
@@ -105,6 +106,7 @@
   --bg-accent: #f6f5f4;
   --bg-subtle: #f7f6f4;
   --bg-component: #f7f6f4;
+  --bg-base-hover: #f7f6f4;
 
   /* Border colors */
   --border-primary: #ecebe9;
@@ -179,6 +181,7 @@
   --bg-accent: #2a2826;
   --bg-subtle: #2a2826;
   --bg-component: #2a2826;
+  --bg-base-hover: #2a2826;
 
   /* Border colors */
   --border-primary: rgba(255, 255, 255, 0.1);
