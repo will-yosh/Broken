@@ -209,6 +209,7 @@ export default function Editor() {
     { id: 3, description: "Clarify noise provision hours" },
   ]);
   const [hiddenItemIds, setHiddenItemIds] = useState<Set<string>>(new Set());
+  const [showChatToast, setShowChatToast] = useState(true);
 
   // Accept a suggestion - remove deletions and keep additions as normal text
   const acceptSuggestion = (suggestionId: number) => {
@@ -2101,6 +2102,44 @@ export default function Editor() {
         </div>
       </div>
     </div>
+
+    {/* Chat Toast */}
+    <AnimatePresence>
+      {showChatToast && (
+        <motion.div
+          initial={{ opacity: 0, y: 20, x: 20 }}
+          animate={{ opacity: 1, y: 0, x: 0 }}
+          exit={{ opacity: 0, y: 20, x: 20 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+          className="fixed bottom-8 right-8 z-50 max-w-[360px] bg-background border border-border rounded-lg shadow-lg p-4"
+        >
+          <div className="flex gap-3">
+            <img
+              src="/david-avatar.png"
+              alt="David"
+              className="w-10 h-10 rounded-[4px] shrink-0 object-cover"
+            />
+            <div className="flex-1 min-w-0">
+              <div className="flex items-start justify-between gap-2">
+                <span className="flex flex-col">
+                  <span className="font-medium text-sm text-foreground">David</span>
+                  <span className="text-xs text-muted-foreground">Product Manager on Word editing</span>
+                </span>
+                <button
+                  onClick={() => setShowChatToast(false)}
+                  className="text-muted-foreground hover:text-foreground transition-colors -mt-0.5 -mr-1"
+                >
+                  <IconCrossSmall size={16} />
+                </button>
+              </div>
+              <p className="text-sm text-foreground mt-2.5 leading-snug">
+                YOU ARE USING AN EXPERIMENTAL EDITOR
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
     </TooltipProvider>
   );
 }
