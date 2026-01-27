@@ -36,7 +36,7 @@ import { IconAlignmentCenter } from "@central-icons-react/round-outlined-radius-
 import { IconAlignmentRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconAlignmentRight";
 import { IconAlignmentJustify } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconAlignmentJustify";
 import { IconChainLink3 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChainLink3";
-import { IconCheckmark1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCheckmark1";
+import { IconCheckmark2Small } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCheckmark2Small";
 import { IconListBullets } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconListBullets";
 import { IconNumberedList } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconNumberedList";
 import { IconChevronDownSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronDownSmall";
@@ -60,6 +60,7 @@ import { IconLayoutColumn } from "@central-icons-react/round-outlined-radius-2-s
 import { IconChevronLeftSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronLeftSmall";
 import { IconChevronRightSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronRightSmall";
 import { IconCrossSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCrossSmall";
+import { IconLab } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLab";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -297,15 +298,34 @@ export default function Editor() {
     { name: "Slate", value: "#475569" },
   ];
 
-  const fontOptions = [
-    { name: "Times New Roman", family: "'Times New Roman', Times, serif" },
-    { name: "Arial", family: "Arial, Helvetica, sans-serif" },
-    { name: "Georgia", family: "Georgia, serif" },
-    { name: "Garamond", family: "Garamond, serif" },
-    { name: "Palatino", family: "'Palatino Linotype', 'Book Antiqua', Palatino, serif" },
-    { name: "Courier New", family: "'Courier New', Courier, monospace" },
-    { name: "Verdana", family: "Verdana, Geneva, sans-serif" },
-    { name: "Trebuchet MS", family: "'Trebuchet MS', sans-serif" },
+  const fontGroups = [
+    {
+      label: "Serif",
+      fonts: [
+        { name: "Times New Roman", family: "'Times New Roman', Times, serif" },
+        { name: "Cambria", family: "Cambria, Georgia, serif" },
+        { name: "Garamond", family: "Garamond, serif" },
+        { name: "Georgia", family: "Georgia, serif" },
+        { name: "Palatino Linotype", family: "'Palatino Linotype', 'Book Antiqua', Palatino, serif" },
+      ],
+    },
+    {
+      label: "Sans Serif",
+      fonts: [
+        { name: "Calibri", family: "Calibri, sans-serif" },
+        { name: "Arial", family: "Arial, Helvetica, sans-serif" },
+        { name: "Helvetica", family: "Helvetica, Arial, sans-serif" },
+        { name: "Segoe UI", family: "'Segoe UI', Tahoma, Geneva, sans-serif" },
+        { name: "Verdana", family: "Verdana, Geneva, sans-serif" },
+      ],
+    },
+    {
+      label: "Monospace",
+      fonts: [
+        { name: "Courier New", family: "'Courier New', Courier, monospace" },
+        { name: "Consolas", family: "Consolas, 'Courier New', monospace" },
+      ],
+    },
   ];
 
   useEffect(() => {
@@ -533,7 +553,7 @@ export default function Editor() {
 
   const handleFontChange = (fontName: string) => {
     setSelectedFont(fontName);
-    const font = fontOptions.find(f => f.name === fontName);
+    const font = fontGroups.flatMap(g => g.fonts).find(f => f.name === fontName);
     if (font && editor) {
       editor.chain().focus().setFontFamily(font.family).run();
     }
@@ -899,7 +919,7 @@ export default function Editor() {
                             >
                               <span>{zoom}%</span>
                               {zoomLevel === String(zoom) && (
-                                <IconCheckmark1 size={14} className="text-muted-foreground" />
+                                <IconCheckmark2Small size={14} className="text-muted-foreground" />
                               )}
                             </DropdownMenuItem>
                           ))}
@@ -921,17 +941,23 @@ export default function Editor() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" className="w-[200px]">
-                          {fontOptions.map((font) => (
-                            <DropdownMenuItem 
-                              key={font.name} 
-                              onClick={() => handleFontChange(font.name)}
-                              className="flex items-center justify-between"
-                            >
-                              <span style={{ fontFamily: font.family }}>{font.name}</span>
-                              {selectedFont === font.name && (
-                                <IconCheckmark1 size={14} className="text-muted-foreground" />
-                              )}
-                            </DropdownMenuItem>
+                          {fontGroups.map((group, groupIndex) => (
+                            <div key={group.label}>
+                              {groupIndex > 0 && <DropdownMenuSeparator />}
+                              <DropdownMenuLabel className="text-xs text-muted-foreground">{group.label}</DropdownMenuLabel>
+                              {group.fonts.map((font) => (
+                                <DropdownMenuItem 
+                                  key={font.name} 
+                                  onClick={() => handleFontChange(font.name)}
+                                  className="flex items-center justify-between"
+                                >
+                                  <span style={{ fontFamily: font.family }}>{font.name}</span>
+                                  {selectedFont === font.name && (
+                                    <IconCheckmark2Small size={14} className="text-muted-foreground" />
+                                  )}
+                                </DropdownMenuItem>
+                              ))}
+                            </div>
                           ))}
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -988,7 +1014,7 @@ export default function Editor() {
                             >
                               <span>{size}</span>
                               {fontSize === String(size) && (
-                                <IconCheckmark1 size={14} className="text-muted-foreground" />
+                                <IconCheckmark2Small size={14} className="text-muted-foreground" />
                               )}
                             </DropdownMenuItem>
                           ))}
@@ -1096,7 +1122,7 @@ export default function Editor() {
                               />
                               <span style={{ color: color.value }}>{color.name}</span>
                               {selectedColor === color.value && (
-                                <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                                <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
                               )}
                             </DropdownMenuItem>
                           ))}
@@ -1139,7 +1165,7 @@ export default function Editor() {
                             >
                               <span>{value}</span>
                               {lineHeight === value && (
-                                <IconCheckmark1 size={14} className="text-muted-foreground" />
+                                <IconCheckmark2Small size={14} className="text-muted-foreground" />
                               )}
                             </DropdownMenuItem>
                           ))}
@@ -1179,7 +1205,7 @@ export default function Editor() {
                                   <span className="w-4 text-center text-base">•</span>
                                   <span>Disc</span>
                                   {bulletListStyle === "disc" && (
-                                    <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                                    <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
                                   )}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem 
@@ -1189,7 +1215,7 @@ export default function Editor() {
                                   <span className="w-4 text-center text-base">○</span>
                                   <span>Circle</span>
                                   {bulletListStyle === "circle" && (
-                                    <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                                    <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
                                   )}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem 
@@ -1199,7 +1225,7 @@ export default function Editor() {
                                   <span className="w-4 text-center text-base">▪</span>
                                   <span>Square</span>
                                   {bulletListStyle === "square" && (
-                                    <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                                    <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
                                   )}
                                 </DropdownMenuItem>
                               </DropdownMenuContent>
@@ -1239,7 +1265,7 @@ export default function Editor() {
                                   <span className="w-6 text-right text-xs text-muted-foreground">1.</span>
                                   <span>Numbers</span>
                                   {orderedListStyle === "decimal" && (
-                                    <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                                    <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
                                   )}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem 
@@ -1249,7 +1275,7 @@ export default function Editor() {
                                   <span className="w-6 text-right text-xs text-muted-foreground">a.</span>
                                   <span>Lowercase letters</span>
                                   {orderedListStyle === "lower-alpha" && (
-                                    <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                                    <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
                                   )}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem 
@@ -1259,7 +1285,7 @@ export default function Editor() {
                                   <span className="w-6 text-right text-xs text-muted-foreground">A.</span>
                                   <span>Uppercase letters</span>
                                   {orderedListStyle === "upper-alpha" && (
-                                    <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                                    <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
                                   )}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem 
@@ -1269,7 +1295,7 @@ export default function Editor() {
                                   <span className="w-6 text-right text-xs text-muted-foreground">i.</span>
                                   <span>Lowercase Roman</span>
                                   {orderedListStyle === "lower-roman" && (
-                                    <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                                    <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
                                   )}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem 
@@ -1279,7 +1305,7 @@ export default function Editor() {
                                   <span className="w-6 text-right text-xs text-muted-foreground">I.</span>
                                   <span>Uppercase Roman</span>
                                   {orderedListStyle === "upper-roman" && (
-                                    <IconCheckmark1 size={14} className="ml-auto text-muted-foreground" />
+                                    <IconCheckmark2Small size={14} className="ml-auto text-muted-foreground" />
                                   )}
                                 </DropdownMenuItem>
                               </DropdownMenuContent>
@@ -1531,7 +1557,7 @@ export default function Editor() {
                               <Kbd>{item.shortcut}</Kbd>
                             )}
                             {item.isActive && (
-                              <IconCheckmark1 size={14} className="text-muted-foreground" />
+                              <IconCheckmark2Small size={14} className="text-muted-foreground" />
                             )}
                           </DropdownMenuItem>
                         ))}
@@ -1797,7 +1823,7 @@ export default function Editor() {
             onMouseLeave={handleDocumentAreaMouseLeave}
           >
             <div 
-              className="mx-auto bg-white shadow-[0px_1px_3px_0px_rgba(0,0,0,0.08)] border border-base p-[96px] origin-top transition-transform duration-200 max-w-full"
+              className="relative mx-auto bg-white shadow-[0px_1px_3px_0px_rgba(0,0,0,0.08)] border border-base p-[96px] origin-top transition-transform duration-200 max-w-full"
               style={{ 
                 width: '816px',
                 minHeight: '1056px',
@@ -1822,6 +1848,18 @@ export default function Editor() {
                 }
               }}
             >
+              {/* Beta badge */}
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <div className="absolute top-2 right-2 flex items-center gap-1 px-2 py-1 rounded bg-jade-bg text-jade-fg cursor-default">
+                    <IconLab size={12} />
+                    <span className="text-xs font-medium leading-4">Beta</span>
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent>
+                  Editing Word files is in early access
+                </TooltipContent>
+              </Tooltip>
               <style>
                 {`
                   [data-suggestion][style*="color: #083AA6"] {

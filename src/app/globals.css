@@ -40,6 +40,8 @@
   --color-blue-bg: var(--blue-bg);
   --color-danger-fg: var(--danger-fg);
   --color-danger-bg: var(--danger-bg);
+  --color-jade-fg: var(--jade-fg);
+  --color-jade-bg: var(--jade-bg);
 
   /* Harvey neutrals */
   --color-neutral-200: var(--neutral-200);
@@ -121,6 +123,10 @@
   --danger-fg: #f43f5e;
   --danger-bg: #ffe4e6;
 
+  /* UI Colors - Jade */
+  --jade-fg: #1e6a71;
+  --jade-bg: #dee3e3;
+
   /* shadcn component colors - mapped to Harvey tokens */
   --card: #ffffff;
   --card-foreground: #100f0c;
@@ -190,6 +196,10 @@
   /* UI Colors - Danger */
   --danger-fg: #fb7185;
   --danger-bg: #4c1d24;
+
+  /* UI Colors - Jade */
+  --jade-fg: #4db6ac;
+  --jade-bg: #1e3a38;
 
   /* shadcn component colors - mapped to Harvey tokens */
   --card: #2a2826;
