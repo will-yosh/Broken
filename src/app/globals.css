@@ -31,10 +31,13 @@
   --color-text-muted: var(--text-muted);
   --color-bg-primary: var(--bg-primary);
   --color-bg-accent: var(--bg-accent);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-subtle-hover: var(--bg-subtle-hover);
   --color-bg-component: var(--bg-component);
   --color-bg-base-hover: var(--bg-base-hover);
   --color-border-primary: var(--border-primary);
   --color-border-input: var(--border-input);
+  --color-border-strong: var(--border-strong);
 
   /* Harvey UI colors */
   --color-blue-fg: var(--blue-fg);
@@ -105,12 +108,14 @@
   --bg-primary: #ffffff;
   --bg-accent: #f6f5f4;
   --bg-subtle: #f7f6f4;
+  --bg-subtle-hover: #efedea;
   --bg-component: #f7f6f4;
   --bg-base-hover: #f7f6f4;
 
   /* Border colors */
   --border-primary: #ecebe9;
   --border-input: #ecebe9;
+  --border-strong: #e4e1dd;
 
   /* Neutrals */
   --neutral-200: #ecebe9;
@@ -180,12 +185,14 @@
   --bg-primary: #1a1917;
   --bg-accent: #2a2826;
   --bg-subtle: #2a2826;
+  --bg-subtle-hover: #3a3836;
   --bg-component: #2a2826;
   --bg-base-hover: #2a2826;
 
   /* Border colors */
   --border-primary: rgba(255, 255, 255, 0.1);
   --border-input: rgba(255, 255, 255, 0.15);
+  --border-strong: rgba(255, 255, 255, 0.2);
 
   /* Neutrals */
   --neutral-200: #3a3836;
