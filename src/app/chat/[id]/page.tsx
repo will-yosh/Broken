@@ -55,16 +55,6 @@ interface AttachedFile {
   size: string;
 }
 
-interface ThinkingStep {
-  id: string;
-  title: string;
-  description?: string;
-  status: "completed" | "in-progress" | "pending";
-  details?: {
-    type: "file" | "terms" | "sources" | "text";
-    content: string[] | string;
-  };
-}
 
 export default function ChatThread() {
   const router = useRouter();
@@ -76,10 +66,6 @@ export default function ChatThread() {
   const [isEditingThreadName, setIsEditingThreadName] = useState(false);
   const threadNameInputRef = useRef<HTMLInputElement>(null);
   const [composerFiles, setComposerFiles] = useState<AttachedFile[]>([]);
-  const [isThinking, setIsThinking] = useState(true);
-  const [thinkingExpanded, setThinkingExpanded] = useState(true);
-  const [currentStepIndex, setCurrentStepIndex] = useState(0);
-  const [thinkingSteps, setThinkingSteps] = useState<ThinkingStep[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -103,96 +89,6 @@ export default function ChatThread() {
 
   const hasComposerContent = inputValue.trim().length > 0 || composerFiles.length > 0;
 
-  // Generate thinking steps based on query and files
-  const generateThinkingSteps = (userQuery: string, files: AttachedFile[]): ThinkingStep[] => {
-    const steps: ThinkingStep[] = [];
-    
-    // Step 1: Assessing query
-    steps.push({
-      id: "1",
-      title: "Assessing query",
-      description: `I will analyze the request${files.length > 0 ? " and review the attached documents" : ""}. I'll identify the key requirements and determine the best approach to provide a comprehensive response.`,
-      status: "pending",
-    });
-
-    // Step 2: Review files if any
-    if (files.length > 0) {
-      steps.push({
-        id: "2",
-        title: "Reviewing attached files",
-        status: "pending",
-        details: {
-          type: "file",
-          content: files.map(f => f.name),
-        },
-      });
-
-      // Step 3: Extract key terms
-      const terms = extractKeyTerms(userQuery, files);
-      steps.push({
-        id: "3",
-        title: "Checking for terms in attached files",
-        status: "pending",
-        details: {
-          type: "terms",
-          content: terms,
-        },
-      });
-    }
-
-    // Step 4: Analyzing knowledge sources
-    steps.push({
-      id: files.length > 0 ? "4" : "2",
-      title: "Analyzing knowledge sources",
-      description: `Searching internal knowledge base for relevant information about ${extractTopics(userQuery).join(", ")}.`,
-      status: "pending",
-    });
-
-    // Step 5: Synthesizing response
-    steps.push({
-      id: files.length > 0 ? "5" : "3",
-      title: "Synthesizing information",
-      description: generateSynthesisDescription(userQuery, files),
-      status: "pending",
-    });
-
-    // Step 6: Preparing response
-    steps.push({
-      id: files.length > 0 ? "6" : "4",
-      title: "Preparing response",
-      status: "pending",
-    });
-
-    return steps;
-  };
-
-  const extractKeyTerms = (query: string, files: AttachedFile[]): string[] => {
-    // Mock term extraction based on query and file types
-    const baseTerms = ["contract", "agreement", "terms", "obligations"];
-    const queryTerms = query.toLowerCase().split(" ").filter(w => w.length > 4).slice(0, 3);
-    
-    if (files.some(f => f.type === "xlsx")) {
-      baseTerms.push("financials", "data", "analysis");
-    }
-    if (files.some(f => f.type === "pdf")) {
-      baseTerms.push("provisions", "clauses", "compliance");
-    }
-    
-    return [...new Set([...queryTerms, ...baseTerms])].slice(0, 6);
-  };
-
-  const extractTopics = (query: string): string[] => {
-    const words = query.split(" ").filter(w => w.length > 3);
-    return words.slice(0, 3).map(w => w.toLowerCase());
-  };
-
-  const generateSynthesisDescription = (query: string, files: AttachedFile[]): string => {
-    if (files.length > 0) {
-      return `Correlating information from ${files.length} attached document${files.length > 1 ? "s" : ""} with the query requirements to formulate a comprehensive response.`;
-    }
-    return "Organizing the gathered information to provide a clear and actionable response.";
-  };
-
   // Load chat data from sessionStorage
   useEffect(() => {
     const chatDataStr = sessionStorage.getItem("chatData");
@@ -201,17 +97,12 @@ export default function ChatThread() {
         const chatData = JSON.parse(chatDataStr);
         setQuery(chatData.query || "");
         setAttachedFiles(chatData.files || []);
-        
-        // Generate and set thinking steps
-        const steps = generateThinkingSteps(chatData.query || "", chatData.files || []);
-        setThinkingSteps(steps);
       } catch {
         // If no data, use placeholder
         setQuery("Can you help me analyze this?");
       }
     } else {
       setQuery("Can you help me analyze this?");
-      setThinkingSteps(generateThinkingSteps("Can you help me analyze this?", []));
     }
   }, []);
 
@@ -223,39 +114,10 @@ export default function ChatThread() {
     }
   }, [isEditingThreadName]);
 
-  // Animate through thinking steps
-  useEffect(() => {
-    if (thinkingSteps.length === 0) return;
-
-    const timer = setInterval(() => {
-      setCurrentStepIndex(prev => {
-        if (prev >= thinkingSteps.length - 1) {
-          clearInterval(timer);
-          // After a brief delay, mark thinking as complete
-          setTimeout(() => setIsThinking(false), 1500);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, 1500);
-
-    return () => clearInterval(timer);
-  }, [thinkingSteps.length]);
-
-  // Update step statuses based on current index
-  useEffect(() => {
-    setThinkingSteps(prev => 
-      prev.map((step, idx) => ({
-        ...step,
-        status: idx < currentStepIndex ? "completed" : idx === currentStepIndex ? "in-progress" : "pending"
-      }))
-    );
-  }, [currentStepIndex]);
-
   // Auto-scroll to bottom
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [thinkingSteps, currentStepIndex]);
+  }, [query]);
 
   return (
     <TooltipProvider delayDuration={300}>
@@ -424,119 +286,9 @@ export default function ChatThread() {
                   </div>
                 </div>
 
-                {/* AI Response / Thinking States */}
-                <div className="flex flex-col gap-4">
-                  {/* Working header */}
-                  <button 
-                    onClick={() => setThinkingExpanded(!thinkingExpanded)}
-                    className="flex items-center gap-1 text-sm text-[#100f0c] hover:opacity-80"
-                  >
-                    <span className="font-medium">
-                      {isThinking ? "Working..." : `Completed in ${thinkingSteps.length} steps`}
-                    </span>
-                    <motion.div
-                      animate={{ rotate: thinkingExpanded ? 0 : -90 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <IconChevronDownSmall size={16} />
-                    </motion.div>
-                  </button>
-
-                  {/* Thinking steps */}
-                  <AnimatePresence>
-                    {thinkingExpanded && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="flex flex-col gap-4 pl-2 border-l-2 border-[#ecebe9]">
-                          {thinkingSteps.map((step, index) => (
-                            <motion.div
-                              key={step.id}
-                              initial={{ opacity: 0, y: 10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ delay: index * 0.1 }}
-                              className="flex gap-3"
-                            >
-                              {/* Status indicator */}
-                              <div className="flex items-start pt-1.5 -ml-[9px]">
-                                {step.status === "completed" ? (
-                                  <div className="size-4 rounded-full bg-[#100f0c] flex items-center justify-center">
-                                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                                      <path d="M2 5L4 7L8 3" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                                    </svg>
-                                  </div>
-                                ) : step.status === "in-progress" ? (
-                                  <div className="size-4 rounded-full border-2 border-[#100f0c] border-t-transparent animate-spin" />
-                                ) : (
-                                  <div className="size-4 rounded-full border-2 border-[#cccac6]" />
-                                )}
-                              </div>
-
-                              {/* Step content */}
-                              <div className="flex-1 pb-2">
-                                <p className={cn(
-                                  "text-sm font-medium",
-                                  step.status === "pending" ? "text-[#706d66]" : "text-[#100f0c]"
-                                )}>
-                                  {step.title}
-                                </p>
-                                
-                                {step.description && step.status !== "pending" && (
-                                  <p className="text-sm text-[#706d66] mt-1">
-                                    {step.description}
-                                  </p>
-                                )}
-
-                                {/* Details */}
-                                {step.details && step.status !== "pending" && (
-                                  <div className="mt-2">
-                                    {step.details.type === "file" && (
-                                      <div className="flex flex-col gap-1">
-                                        {(step.details.content as string[]).map((fileName, i) => (
-                                          <div key={i} className="flex items-center gap-2 bg-white border border-[#ecebe9] rounded px-3 py-2">
-                                            <img 
-                                              src={fileName.endsWith('.pdf') ? iconPdf : fileName.endsWith('.xlsx') ? iconSpreadsheet : iconDoc} 
-                                              alt="" 
-                                              className="w-4 h-4" 
-                                            />
-                                            <span className="text-sm text-[#100f0c] flex-1">{fileName}</span>
-                                            <span className="text-xs text-[#706d66] uppercase">
-                                              {fileName.split('.').pop()}
-                                            </span>
-                                          </div>
-                                        ))}
-                                      </div>
-                                    )}
-                                    
-                                    {step.details.type === "terms" && (
-                                      <div className="flex flex-wrap gap-1.5">
-                                        {(step.details.content as string[]).map((term, i) => (
-                                          <span 
-                                            key={i}
-                                            className="inline-flex items-center gap-1 px-2 py-1 bg-white border border-[#ecebe9] rounded text-xs text-[#524f49]"
-                                          >
-                                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                                              <circle cx="6" cy="6" r="4" stroke="currentColor" strokeWidth="1.5"/>
-                                              <path d="M6 4V6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                                            </svg>
-                                            {term}
-                                          </span>
-                                        ))}
-                                      </div>
-                                    )}
-                                  </div>
-                                )}
-                              </div>
-                            </motion.div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                {/* AI Response Placeholder */}
+                <div className="text-sm text-muted-foreground">
+                  Placeholder
                 </div>
 
                 <div ref={messagesEndRef} />

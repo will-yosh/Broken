@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { IconPaperclip1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPaperclip1";
@@ -53,11 +52,27 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+// Law-related prompts for quick access
+const lawPrompts = [
+  { id: "0", title: "Discovery responses", prompt: "Review the attached discovery requests and draft responses and objections for each interrogatory and document request. For each request: (1) assert all applicable objections including relevance, proportionality, privilege, and undue burden; (2) draft a response that preserves our objections while providing responsive information where appropriate; (3) identify any documents that may be withheld on privilege grounds for the privilege log. Flag any requests that require client input or clarification before finalizing." },
+  { id: "1", title: "Draft contract clause", prompt: "Draft a comprehensive indemnification clause for a software licensing agreement. The clause should cover intellectual property infringement, data breaches, and third-party claims. Include carve-outs for gross negligence and willful misconduct, and specify reasonable caps on liability based on the contract value." },
+  { id: "2", title: "Review for risks", prompt: "Review the attached Master Services Agreement and identify all potential legal risks from the client's perspective. Focus on liability limitations, termination provisions, intellectual property ownership, data protection obligations, and any unusual or non-standard terms that deviate from market practice." },
+  { id: "3", title: "Summarize agreement", prompt: "Provide an executive summary of the key commercial and legal terms in this Share Purchase Agreement. Include the purchase price structure, closing conditions, representations and warranties, indemnification provisions, and any material conditions precedent that must be satisfied before completion." },
+  { id: "4", title: "Compare to standard", prompt: "Compare this vendor's proposed NDA against our standard mutual NDA template. Create a redline summary highlighting all material deviations, categorize each deviation by risk level (high, medium, low), and provide recommended fallback positions for negotiation on each point." },
+  { id: "5", title: "Extract obligations", prompt: "Extract and organize all contractual obligations from this Technology License Agreement into a comprehensive compliance checklist. Group obligations by party, include all deadlines and milestone dates, payment schedules, reporting requirements, and renewal or termination notice periods." },
+  { id: "6", title: "Check compliance", prompt: "Analyze this data processing agreement for compliance with GDPR requirements. Check for adequacy of data subject rights provisions, data transfer mechanisms, sub-processor obligations, breach notification procedures, and ensure all mandatory clauses under Article 28 are properly addressed." },
+  { id: "7", title: "Draft response letter", prompt: "Draft a formal response letter to opposing counsel regarding their recent discovery requests in the pending litigation matter. The response should object to overly broad requests on relevance and proportionality grounds, propose reasonable limitations, and confirm our commitment to meet-and-confer obligations." },
+  { id: "8", title: "Analyze precedent", prompt: "Research and analyze recent case law from the Delaware Court of Chancery regarding the application of the business judgment rule in M&A transactions. Focus on cases from the last three years involving challenges to board decisions on deal protections, and summarize the key factors courts consider." },
+];
+
+const defaultPlaceholder = "Ask Harvey anything. Type @ to add sources.";
+
 export default function Home() {
   const router = useRouter();
   const [inputValue, setInputValue] = useState("");
   const [isFocused, setIsFocused] = useState(false);
   const [attachedFiles, setAttachedFiles] = useState<AttachedFile[]>([]);
+  const [placeholderText, setPlaceholderText] = useState(defaultPlaceholder);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const hasContent = inputValue.trim().length > 0 || attachedFiles.length > 0;
@@ -91,15 +106,22 @@ export default function Home() {
 
   const handleSubmit = () => {
     if (hasContent || attachedFiles.length > 0) {
-      // Store query data in sessionStorage for the chat page
+      // Store query data in sessionStorage for the chat/editor page
       const chatData = {
         query: inputValue,
         files: attachedFiles,
       };
       sessionStorage.setItem('chatData', JSON.stringify(chatData));
-      // Navigate to chat thread with unique ID
-      const threadId = Date.now().toString(36);
-      router.push(`/chat/${threadId}`);
+      
+      // Check if Residential Lease Agreement is attached - route to full editor
+      const hasResidentialLease = attachedFiles.some(f => f.name.includes("Residential Lease"));
+      if (hasResidentialLease) {
+        router.push("/thread");
+      } else {
+        // Navigate to chat thread with unique ID
+        const threadId = Date.now().toString(36);
+        router.push(`/chat/${threadId}`);
+      }
     }
   };
 
@@ -110,12 +132,11 @@ export default function Home() {
     }
   };
 
-  // Auto-resize textarea (max 3 lines)
+  // Auto-resize textarea (max 440px)
   useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.style.height = "auto";
-      // 24px per line * 3 lines = 72px max
-      textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 72)}px`;
+      textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 440)}px`;
     }
   }, [inputValue]);
 
@@ -239,10 +260,34 @@ export default function Home() {
                   <span className="text-xs font-medium text-muted-foreground">Matter</span>
                   <IconChevronDownSmall size={12} className="text-muted-foreground" />
                 </button>
-                <button className="flex items-center gap-1 px-2 py-1 rounded-md hover:bg-bg-subtle-hover transition-colors">
-                  <span className="text-xs font-medium text-muted-foreground">Prompts</span>
-                  <IconChevronDownSmall size={12} className="text-muted-foreground" />
-                </button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button className="flex items-center gap-1 px-2 py-1 rounded-md hover:bg-bg-subtle-hover data-[state=open]:bg-bg-subtle-hover transition-colors">
+                      <span className="text-xs font-medium text-muted-foreground">Prompts</span>
+                      <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-[280px]" onCloseAutoFocus={(e) => e.preventDefault()}>
+                    <DropdownMenuLabel className="text-xs text-muted-foreground font-medium">
+                      Quick prompts
+                    </DropdownMenuLabel>
+                    {lawPrompts.map((item) => (
+                      <DropdownMenuItem
+                        key={item.id}
+                        onMouseEnter={() => setPlaceholderText(item.prompt)}
+                        onMouseLeave={() => setPlaceholderText(defaultPlaceholder)}
+                        onClick={() => {
+                          setInputValue(item.prompt);
+                          setPlaceholderText(defaultPlaceholder);
+                          textareaRef.current?.focus();
+                        }}
+                        className="cursor-pointer"
+                      >
+                        <span className="truncate">{item.title}</span>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             <div
               className={cn(
@@ -253,49 +298,35 @@ export default function Home() {
               )}
             >
               {/* Attached files row */}
-              <AnimatePresence>
-                {attachedFiles.length > 0 && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-4 pt-4 pb-0">
-                      <div className="flex gap-2 flex-wrap">
-                        {attachedFiles.map((file) => (
-                          <motion.div
-                            key={file.id}
-                            initial={{ scale: 0.9, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.9, opacity: 0 }}
-                            transition={{ duration: 0.15 }}
-                            className="group relative flex items-center h-10 bg-white border border-[#ecebe9] rounded-[6px] pr-3 min-w-[160px] max-w-[200px] hover:bg-[#fafaf9] transition-colors"
-                          >
-                            {/* Close button - top right corner on hover */}
-                            <button
-                              onClick={() => removeFile(file.id)}
-                              className="absolute -top-1 -right-1 opacity-0 group-hover:opacity-100 size-[14px] rounded bg-[#cccac6] hover:bg-[#100f0c] flex items-center justify-center transition-all"
-                            >
-                              <IconCrossSmall size={10} className="text-white" />
-                            </button>
-                            <div className="p-2">
-                              <div className="rounded bg-[#f6f5f4] size-6 flex items-center justify-center">
-                                <img src={getFileIcon(file.type)} alt="" className="w-4 h-4" />
-                              </div>
-                            </div>
-                            <div className="flex-1 min-w-0 flex flex-col justify-center">
-                              <p className="text-xs font-medium text-[#100f0c] truncate leading-4">{file.name}</p>
-                              <p className="text-[10px] text-[#706d66] leading-[14px]">{file.type.toUpperCase()} · {file.size}</p>
-                            </div>
-                          </motion.div>
-                        ))}
+              {attachedFiles.length > 0 && (
+                <div className="px-4 pt-4 pb-0">
+                  <div className="flex gap-2 flex-wrap">
+                    {attachedFiles.map((file) => (
+                      <div
+                        key={file.id}
+                        className="group relative flex items-center h-10 bg-white border border-[#ecebe9] rounded-[6px] pr-3 min-w-[160px] max-w-[200px] hover:bg-[#fafaf9] transition-colors"
+                      >
+                        {/* Close button - top right corner on hover */}
+                        <button
+                          onClick={() => removeFile(file.id)}
+                          className="absolute -top-1 -right-1 opacity-0 group-hover:opacity-100 size-[14px] rounded bg-[#cccac6] hover:bg-[#100f0c] flex items-center justify-center transition-all"
+                        >
+                          <IconCrossSmall size={10} className="text-white" />
+                        </button>
+                        <div className="p-2">
+                          <div className="rounded bg-[#f6f5f4] size-6 flex items-center justify-center">
+                            <img src={getFileIcon(file.type)} alt="" className="w-4 h-4" />
+                          </div>
+                        </div>
+                        <div className="flex-1 min-w-0 flex flex-col justify-center">
+                          <p className="text-xs font-medium text-[#100f0c] truncate leading-4">{file.name}</p>
+                          <p className="text-[10px] text-[#706d66] leading-[14px]">{file.type.toUpperCase()} · {file.size}</p>
+                        </div>
                       </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Text input area */}
               <div className="px-6 pt-5 pb-4">
@@ -306,9 +337,9 @@ export default function Home() {
                   onFocus={() => setIsFocused(true)}
                   onBlur={() => setIsFocused(false)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Ask Harvey anything. Type @ to add sources."
-                  className="w-full bg-transparent text-base text-foreground placeholder:text-muted-foreground resize-none outline-none min-h-[48px]"
-                  rows={2}
+                  placeholder={placeholderText}
+                  className="w-full bg-transparent text-base text-foreground placeholder:text-muted-foreground resize-none outline-none min-h-[48px] max-h-[440px] overflow-y-auto"
+                  rows={1}
                 />
               </div>
 
