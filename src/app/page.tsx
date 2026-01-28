@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { IconPaperclip1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPaperclip1";
@@ -59,7 +60,7 @@ export default function Home() {
   const [attachedFiles, setAttachedFiles] = useState<AttachedFile[]>([]);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const hasContent = inputValue.trim().length > 0;
+  const hasContent = inputValue.trim().length > 0 || attachedFiles.length > 0;
 
   const addFile = (file: AttachedFile) => {
     // Avoid duplicates
@@ -89,9 +90,16 @@ export default function Home() {
   };
 
   const handleSubmit = () => {
-    if (hasContent) {
-      // Navigate to thread page
-      router.push("/thread");
+    if (hasContent || attachedFiles.length > 0) {
+      // Store query data in sessionStorage for the chat page
+      const chatData = {
+        query: inputValue,
+        files: attachedFiles,
+      };
+      sessionStorage.setItem('chatData', JSON.stringify(chatData));
+      // Navigate to chat thread with unique ID
+      const threadId = Date.now().toString(36);
+      router.push(`/chat/${threadId}`);
     }
   };
 
@@ -245,34 +253,49 @@ export default function Home() {
               )}
             >
               {/* Attached files row */}
-              {attachedFiles.length > 0 && (
-                <div className="px-4 pt-4 pb-0">
-                  <div className="flex gap-2 flex-wrap">
-                    {attachedFiles.map((file) => (
-                      <div
-                        key={file.id}
-                        className="group flex items-center gap-2 bg-background border border-border rounded-md pr-2 min-w-[140px] max-w-[200px]"
-                      >
-                        <div className="p-2">
-                          <div className={cn("rounded size-6 flex items-center justify-center", getFileBgColor(file.type))}>
-                            <img src={getFileIcon(file.type)} alt="" className="w-4 h-4" />
-                          </div>
-                        </div>
-                        <div className="flex-1 min-w-0 py-1.5">
-                          <p className="text-xs font-medium text-foreground truncate">{file.name}</p>
-                          <p className="text-[10px] text-muted-foreground">{file.type.toUpperCase()} · {file.size}</p>
-                        </div>
-                        <button
-                          onClick={() => removeFile(file.id)}
-                          className="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-black/5 transition-opacity"
-                        >
-                          <IconCrossSmall size={14} className="text-muted-foreground" />
-                        </button>
+              <AnimatePresence>
+                {attachedFiles.length > 0 && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-4 pt-4 pb-0">
+                      <div className="flex gap-2 flex-wrap">
+                        {attachedFiles.map((file) => (
+                          <motion.div
+                            key={file.id}
+                            initial={{ scale: 0.9, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0.9, opacity: 0 }}
+                            transition={{ duration: 0.15 }}
+                            className="group relative flex items-center h-10 bg-white border border-[#ecebe9] rounded-[6px] pr-3 min-w-[160px] max-w-[200px] hover:bg-[#fafaf9] transition-colors"
+                          >
+                            {/* Close button - top right corner on hover */}
+                            <button
+                              onClick={() => removeFile(file.id)}
+                              className="absolute -top-1 -right-1 opacity-0 group-hover:opacity-100 size-[14px] rounded bg-[#cccac6] hover:bg-[#100f0c] flex items-center justify-center transition-all"
+                            >
+                              <IconCrossSmall size={10} className="text-white" />
+                            </button>
+                            <div className="p-2">
+                              <div className="rounded bg-[#f6f5f4] size-6 flex items-center justify-center">
+                                <img src={getFileIcon(file.type)} alt="" className="w-4 h-4" />
+                              </div>
+                            </div>
+                            <div className="flex-1 min-w-0 flex flex-col justify-center">
+                              <p className="text-xs font-medium text-[#100f0c] truncate leading-4">{file.name}</p>
+                              <p className="text-[10px] text-[#706d66] leading-[14px]">{file.type.toUpperCase()} · {file.size}</p>
+                            </div>
+                          </motion.div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               {/* Text input area */}
               <div className="px-6 pt-5 pb-4">
@@ -302,7 +325,11 @@ export default function Home() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="w-[240px]">
                       <DropdownMenuGroup>
-                        <DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => {
+                            addFile({ id: "2", name: "AmpriusTechnologiesInc_2024.xlsx", type: "xlsx", size: "1.8 MB" });
+                            addFile({ id: "3", name: "Redline_MSA_Client_Comments.pdf", type: "pdf", size: "3.1 MB" });
+                            addFile({ id: "4", name: "2020-01-02_SOW_3_Product.xlsx", type: "xlsx", size: "856 KB" });
+                          }}>
                           <IconArrowOutOfBox size={16} />
                           <span>Upload files</span>
                         </DropdownMenuItem>
