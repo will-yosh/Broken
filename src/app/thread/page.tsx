@@ -297,6 +297,69 @@ export default function Editor() {
       setCurrentSuggestionIndex(Math.max(0, suggestions.length - 2));
     }
   };
+
+  // Accept all suggestions
+  const acceptAllSuggestions = () => {
+    setDocumentContent(prev => {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(prev, 'text/html');
+      
+      // Process all suggestions
+      suggestions.forEach(suggestion => {
+        const deletions = doc.querySelectorAll(`[data-suggestion="${suggestion.id}"][data-suggestion-type="deletion"]`);
+        const additions = doc.querySelectorAll(`[data-suggestion="${suggestion.id}"][data-suggestion-type="addition"]`);
+        
+        // Remove deletions
+        deletions.forEach(el => el.remove());
+        
+        // Convert additions to plain text (remove styling)
+        additions.forEach(el => {
+          const text = el.textContent || '';
+          const textNode = doc.createTextNode(text);
+          el.parentNode?.replaceChild(textNode, el);
+        });
+      });
+      
+      return doc.body.innerHTML;
+    });
+    
+    // Clear all suggestions and close review mode
+    setSuggestions([]);
+    setCurrentSuggestionIndex(0);
+    setIsReviewMode(false);
+  };
+
+  // Reject all suggestions
+  const rejectAllSuggestions = () => {
+    setDocumentContent(prev => {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(prev, 'text/html');
+      
+      // Process all suggestions
+      suggestions.forEach(suggestion => {
+        const deletions = doc.querySelectorAll(`[data-suggestion="${suggestion.id}"][data-suggestion-type="deletion"]`);
+        const additions = doc.querySelectorAll(`[data-suggestion="${suggestion.id}"][data-suggestion-type="addition"]`);
+        
+        // Remove additions
+        additions.forEach(el => el.remove());
+        
+        // Convert deletions to plain text (remove styling)
+        deletions.forEach(el => {
+          const text = el.textContent || '';
+          const textNode = doc.createTextNode(text);
+          el.parentNode?.replaceChild(textNode, el);
+        });
+      });
+      
+      return doc.body.innerHTML;
+    });
+    
+    // Clear all suggestions and close review mode
+    setSuggestions([]);
+    setCurrentSuggestionIndex(0);
+    setIsReviewMode(false);
+  };
+
   const fontSizeInputRef = useRef<HTMLInputElement>(null);
   const fileNameInputRef = useRef<HTMLInputElement>(null);
   const documentAreaRef = useRef<HTMLDivElement>(null);
@@ -2233,58 +2296,141 @@ export default function Editor() {
               {/* Right - Actions */}
               <div className="flex items-center pl-2">
                 <div className="flex items-center gap-1.5 pr-1.5">
-                  <Button 
-                    variant="outline" 
-                    size="sm"
-                    className="bg-transparent border-[#33312c] text-[#f7f6f4] hover:bg-white/[0.08] hover:border-[#33312c] hover:text-[#f7f6f4] active:bg-white/[0.04] w-[52px] rounded-sm"
-                    disabled={processingAction !== null}
-                    onClick={() => {
-                      if (processingAction !== null) return;
-                      setProcessingAction("reject");
-                      setTimeout(() => {
-                        const suggestionId = suggestions[currentSuggestionIndex]?.id;
-                        if (suggestionId) {
-                          rejectSuggestion(suggestionId);
-                        }
-                        setProcessingAction(null);
-                      }, 500);
-                    }}
-                  >
-                    {processingAction === "reject" ? (
-                      <svg className="animate-spin size-3" viewBox="0 0 24 24" fill="none">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                      </svg>
-                    ) : (
-                      "Reject"
-                    )}
-                  </Button>
-                  <Button 
-                    variant="outline"
-                    size="sm"
-                    className="bg-[#f7f6f4] border-[#f7f6f4] text-[#1a1917] hover:bg-[#e8e7e5] hover:text-[#1a1917] active:bg-[#dddcda] w-[56px] rounded-sm"
-                    disabled={processingAction !== null}
-                    onClick={() => {
-                      if (processingAction !== null) return;
-                      setProcessingAction("accept");
-                      setTimeout(() => {
-                        const suggestionId = suggestions[currentSuggestionIndex]?.id;
-                        if (suggestionId) {
-                          acceptSuggestion(suggestionId);
-                        }
-                        setProcessingAction(null);
-                      }, 500);
-                    }}
-                  >
-                    {processingAction === "accept" ? (
-                      <svg className="animate-spin size-3" viewBox="0 0 24 24" fill="none">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                      </svg>
-                    ) : (
-                      "Accept"
-                    )}
-                  </Button>
+                  {/* Reject Split Button */}
+                  <div className="flex h-7 items-center rounded-sm border border-[#33312c] overflow-hidden">
+                    <button
+                      className="h-full px-2.5 text-xs font-medium text-[#f7f6f4] hover:bg-white/[0.08] active:bg-white/[0.04] transition-colors disabled:opacity-50"
+                      disabled={processingAction !== null}
+                      onClick={() => {
+                        if (processingAction !== null) return;
+                        setProcessingAction("reject");
+                        setTimeout(() => {
+                          const suggestionId = suggestions[currentSuggestionIndex]?.id;
+                          if (suggestionId) {
+                            rejectSuggestion(suggestionId);
+                          }
+                          setProcessingAction(null);
+                        }, 500);
+                      }}
+                    >
+                      {processingAction === "reject" ? (
+                        <svg className="animate-spin size-3" viewBox="0 0 24 24" fill="none">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                        </svg>
+                      ) : (
+                        "Reject"
+                      )}
+                    </button>
+                    <div className="w-px h-full bg-[#33312c]" />
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <button 
+                          className="h-full px-1 text-[#f7f6f4] hover:bg-white/[0.08] active:bg-white/[0.04] transition-colors disabled:opacity-50"
+                          disabled={processingAction !== null}
+                        >
+                          <IconChevronDownSmall size={12} />
+                        </button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="min-w-[160px]">
+                        <DropdownMenuItem 
+                          onClick={() => {
+                            if (processingAction !== null) return;
+                            setProcessingAction("reject");
+                            setTimeout(() => {
+                              const suggestionId = suggestions[currentSuggestionIndex]?.id;
+                              if (suggestionId) {
+                                rejectSuggestion(suggestionId);
+                              }
+                              setProcessingAction(null);
+                            }, 500);
+                          }}
+                        >
+                          Reject this change
+                        </DropdownMenuItem>
+                        <DropdownMenuItem 
+                          onClick={() => {
+                            if (processingAction !== null) return;
+                            setProcessingAction("reject");
+                            setTimeout(() => {
+                              rejectAllSuggestions();
+                              setProcessingAction(null);
+                            }, 500);
+                          }}
+                        >
+                          Reject all changes
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
+
+                  {/* Accept Split Button */}
+                  <div className="flex h-7 items-center rounded-sm bg-[#f7f6f4] overflow-hidden">
+                    <button
+                      className="h-full px-2.5 text-xs font-medium text-[#1a1917] hover:bg-[#e8e7e5] active:bg-[#dddcda] transition-colors disabled:opacity-50"
+                      disabled={processingAction !== null}
+                      onClick={() => {
+                        if (processingAction !== null) return;
+                        setProcessingAction("accept");
+                        setTimeout(() => {
+                          const suggestionId = suggestions[currentSuggestionIndex]?.id;
+                          if (suggestionId) {
+                            acceptSuggestion(suggestionId);
+                          }
+                          setProcessingAction(null);
+                        }, 500);
+                      }}
+                    >
+                      {processingAction === "accept" ? (
+                        <svg className="animate-spin size-3" viewBox="0 0 24 24" fill="none">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                        </svg>
+                      ) : (
+                        "Accept"
+                      )}
+                    </button>
+                    <div className="w-px h-full bg-[#e8e7e5]" />
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <button 
+                          className="h-full px-1 text-[#1a1917] hover:bg-[#e8e7e5] active:bg-[#dddcda] transition-colors disabled:opacity-50"
+                          disabled={processingAction !== null}
+                        >
+                          <IconChevronDownSmall size={12} />
+                        </button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="min-w-[160px]">
+                        <DropdownMenuItem 
+                          onClick={() => {
+                            if (processingAction !== null) return;
+                            setProcessingAction("accept");
+                            setTimeout(() => {
+                              const suggestionId = suggestions[currentSuggestionIndex]?.id;
+                              if (suggestionId) {
+                                acceptSuggestion(suggestionId);
+                              }
+                              setProcessingAction(null);
+                            }, 500);
+                          }}
+                        >
+                          Accept this change
+                        </DropdownMenuItem>
+                        <DropdownMenuItem 
+                          onClick={() => {
+                            if (processingAction !== null) return;
+                            setProcessingAction("accept");
+                            setTimeout(() => {
+                              acceptAllSuggestions();
+                              setProcessingAction(null);
+                            }, 500);
+                          }}
+                        >
+                          Accept all changes
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
                 </div>
                 <Button 
                   variant="ghost" 
