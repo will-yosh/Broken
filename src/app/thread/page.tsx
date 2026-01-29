@@ -2213,7 +2213,7 @@ export default function Editor() {
                           rejectSuggestion(suggestionId);
                         }
                         setProcessingAction(null);
-                      }, 1000);
+                      }, 500);
                     }}
                   >
                     {processingAction === "reject" ? (
@@ -2239,7 +2239,7 @@ export default function Editor() {
                           acceptSuggestion(suggestionId);
                         }
                         setProcessingAction(null);
-                      }, 1000);
+                      }, 500);
                     }}
                   >
                     {processingAction === "accept" ? (
