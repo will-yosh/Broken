@@ -20,8 +20,6 @@ import { IconFolder1 } from "@central-icons-react/round-outlined-radius-2-stroke
 import { IconSettingsSliderHor } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconSettingsSliderHor";
 import { IconCircleQuestionmark } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCircleQuestionmark";
 import { IconPlusLarge } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPlusLarge";
-import { IconInboxEmpty } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconInboxEmpty";
-import { IconToolbox } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconToolbox";
 import { IconSquareCursor } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconSquareCursor";
 import { IconLibrary } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLibrary";
 import { IconArrowLeft } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconArrowLeft";
@@ -703,48 +701,81 @@ export default function Editor() {
           </div>
 
           {/* Create button */}
-          <button className="flex size-9 items-center justify-center rounded-md border border-border bg-background hover:bg-black/5">
-            <IconPlusLarge size={16} />
-          </button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button className="flex size-9 items-center justify-center rounded-md border border-border bg-background hover:bg-black/5">
+                <IconPlusLarge size={16} />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="right">New thread</TooltipContent>
+          </Tooltip>
 
           {/* Navigation */}
           <nav className="flex flex-col items-center">
-            <button 
-              onClick={() => router.push('/')}
-              className="flex size-9 items-center justify-center rounded-md bg-[var(--neutral-200)]"
-            >
-              <IconHomeOpen size={16} />
-            </button>
-            <button className="relative flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-              <IconInboxEmpty size={16} className="text-muted-foreground" />
-              <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-[#409DA5]" />
-            </button>
-            <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-              <IconToolbox size={16} className="text-muted-foreground" />
-            </button>
-            <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-              <IconSquareCursor size={16} className="text-muted-foreground" />
-            </button>
-            <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-              <IconClock size={16} className="text-muted-foreground" />
-            </button>
-            <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-              <IconFolder1 size={16} className="text-muted-foreground" />
-            </button>
-            <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-              <IconLibrary size={16} className="text-muted-foreground" />
-            </button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button 
+                  onClick={() => router.push('/')}
+                  className="flex size-9 items-center justify-center rounded-md bg-[var(--neutral-200)]"
+                >
+                  <IconHomeOpen size={16} />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="right">Home</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
+                  <IconSquareCursor size={16} className="text-muted-foreground" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="right">Workflows</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
+                  <IconClock size={16} className="text-muted-foreground" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="right">Recents</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
+                  <IconFolder1 size={16} className="text-muted-foreground" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="right">Files</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
+                  <IconLibrary size={16} className="text-muted-foreground" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="right">Knowledge</TooltipContent>
+            </Tooltip>
           </nav>
         </div>
 
         {/* Bottom nav */}
         <div className="flex flex-col items-center gap-1">
-          <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-            <IconSettingsSliderHor size={16} className="text-muted-foreground" />
-          </button>
-          <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-            <IconCircleQuestionmark size={16} className="text-muted-foreground" />
-          </button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
+                <IconSettingsSliderHor size={16} className="text-muted-foreground" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="right">Settings</TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
+                <IconCircleQuestionmark size={16} className="text-muted-foreground" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="right">Help</TooltipContent>
+          </Tooltip>
         </div>
       </aside>
 

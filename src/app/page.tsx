@@ -13,8 +13,6 @@ import { IconHomeOpen } from "@central-icons-react/round-filled-radius-2-stroke-
 import { IconFolder1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconFolder1";
 import { IconCircleQuestionmark } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCircleQuestionmark";
 import { IconPlusLarge } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPlusLarge";
-import { IconInboxEmpty } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconInboxEmpty";
-import { IconToolbox } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconToolbox";
 import { IconSquareCursor } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconSquareCursor";
 import { IconLibrary } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLibrary";
 import { IconClock } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconClock";
@@ -140,6 +138,15 @@ export default function Home() {
     }
   }, [inputValue]);
 
+  // Preload dropdown icons to prevent blinking on first open
+  useEffect(() => {
+    const icons = [iconImanage, iconPdf, iconDoc, iconSpreadsheet];
+    icons.forEach((src) => {
+      const img = new window.Image();
+      img.src = src;
+    });
+  }, []);
+
   return (
     <TooltipProvider delayDuration={300}>
       <div className="flex h-screen overflow-hidden bg-accent">
@@ -175,23 +182,6 @@ export default function Home() {
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">Home</TooltipContent>
-              </Tooltip>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button className="relative flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-                    <IconInboxEmpty size={16} className="text-muted-foreground" />
-                    <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-[#409DA5]" />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent side="right">Inbox</TooltipContent>
-              </Tooltip>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-                    <IconToolbox size={16} className="text-muted-foreground" />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent side="right">Tools</TooltipContent>
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -354,7 +344,7 @@ export default function Home() {
                         <span className="text-sm font-medium text-foreground">Files</span>
                       </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="start" className="w-[240px]">
+                    <DropdownMenuContent align="start" className="w-[240px] animate-none">
                       <DropdownMenuGroup>
                         <DropdownMenuItem onClick={() => {
                             addFile({ id: "2", name: "AmpriusTechnologiesInc_2024.xlsx", type: "xlsx", size: "1.8 MB" });

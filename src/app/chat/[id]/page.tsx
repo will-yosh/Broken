@@ -9,8 +9,6 @@ import { IconFolder1 } from "@central-icons-react/round-outlined-radius-2-stroke
 import { IconSettingsSliderHor } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconSettingsSliderHor";
 import { IconCircleQuestionmark } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCircleQuestionmark";
 import { IconPlusLarge } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPlusLarge";
-import { IconInboxEmpty } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconInboxEmpty";
-import { IconToolbox } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconToolbox";
 import { IconSquareCursor } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconSquareCursor";
 import { IconLibrary } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLibrary";
 import { IconClock } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconClock";
@@ -151,24 +149,18 @@ export default function ChatThread() {
                 <TooltipTrigger asChild>
                   <button 
                     onClick={() => router.push("/")}
-                    className="flex size-9 items-center justify-center rounded-md hover:bg-black/10"
+                    className="flex size-9 items-center justify-center rounded-md bg-[var(--neutral-200)]"
                   >
-                    <IconHomeOpen size={16} className="text-muted-foreground" />
+                    <IconHomeOpen size={16} />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">Home</TooltipContent>
               </Tooltip>
-              <button className="relative flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-                <IconInboxEmpty size={16} className="text-muted-foreground" />
-              </button>
-              <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-                <IconToolbox size={16} className="text-muted-foreground" />
-              </button>
               <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
                 <IconSquareCursor size={16} className="text-muted-foreground" />
               </button>
-              <button className="flex size-9 items-center justify-center rounded-md bg-[var(--neutral-200)]">
-                <IconClock size={16} />
+              <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
+                <IconClock size={16} className="text-muted-foreground" />
               </button>
               <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
                 <IconFolder1 size={16} className="text-muted-foreground" />
