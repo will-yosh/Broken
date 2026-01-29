@@ -462,6 +462,10 @@ export default function EditorPage() {
 
           {/* Document Editor */}
           <div className="relative flex min-h-0 min-w-0 flex-1 flex-col rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9] overflow-hidden">
+            {/* Early Access Banner */}
+            <div className="flex items-center justify-center bg-[#dee3e3] py-1.5 text-xs font-medium text-[#1e6a71]">
+              This feature is in Early Access. Some functionality may be incomplete or change.
+            </div>
             {/* Editor Header */}
             <header className="flex items-center justify-between px-4 py-3 border-b border-border">
               <div className="flex items-center gap-2">
