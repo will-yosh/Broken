@@ -2299,7 +2299,7 @@ export default function Editor() {
                   {/* Reject Split Button */}
                   <div className="flex h-7 items-center rounded-sm border border-[#33312c] overflow-hidden">
                     <button
-                      className="h-full px-2.5 text-xs font-medium text-[#f7f6f4] hover:bg-white/[0.08] active:bg-white/[0.04] transition-colors disabled:opacity-50"
+                      className="h-full px-2.5 text-xs font-medium text-[#f7f6f4] hover:bg-white/[0.08] active:bg-white/[0.04] transition-colors disabled:opacity-50 relative"
                       disabled={processingAction !== null}
                       onClick={() => {
                         if (processingAction !== null) return;
@@ -2313,13 +2313,12 @@ export default function Editor() {
                         }, 500);
                       }}
                     >
-                      {processingAction === "reject" ? (
-                        <svg className="animate-spin size-3" viewBox="0 0 24 24" fill="none">
+                      <span className={processingAction === "reject" ? "invisible" : ""}>Reject</span>
+                      {processingAction === "reject" && (
+                        <svg className="animate-spin size-3 absolute inset-0 m-auto" viewBox="0 0 24 24" fill="none">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                         </svg>
-                      ) : (
-                        "Reject"
                       )}
                     </button>
                     <div className="w-px h-full bg-[#33312c]" />
@@ -2367,7 +2366,7 @@ export default function Editor() {
                   {/* Accept Split Button */}
                   <div className="flex h-7 items-center rounded-sm bg-[#f7f6f4] overflow-hidden">
                     <button
-                      className="h-full px-2.5 text-xs font-medium text-[#1a1917] hover:bg-[#e8e7e5] active:bg-[#dddcda] transition-colors disabled:opacity-50"
+                      className="h-full px-2.5 text-xs font-medium text-[#1a1917] hover:bg-[#e8e7e5] active:bg-[#dddcda] transition-colors disabled:opacity-50 relative"
                       disabled={processingAction !== null}
                       onClick={() => {
                         if (processingAction !== null) return;
@@ -2381,13 +2380,12 @@ export default function Editor() {
                         }, 500);
                       }}
                     >
-                      {processingAction === "accept" ? (
-                        <svg className="animate-spin size-3" viewBox="0 0 24 24" fill="none">
+                      <span className={processingAction === "accept" ? "invisible" : ""}>Accept</span>
+                      {processingAction === "accept" && (
+                        <svg className="animate-spin size-3 absolute inset-0 m-auto" viewBox="0 0 24 24" fill="none">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                         </svg>
-                      ) : (
-                        "Accept"
                       )}
                     </button>
                     <div className="w-px h-full bg-[#e8e7e5]" />
