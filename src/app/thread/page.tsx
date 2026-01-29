@@ -821,22 +821,33 @@ export default function Editor() {
 
         {/* Editor pane */}
         <div className="relative flex min-h-0 min-w-0 flex-1 flex-col rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9] overflow-hidden">
+          {/* Early Access Banner */}
+          <div className="flex items-center justify-center bg-[#dee3e3] py-1.5 text-xs font-medium text-[#1e6a71]">
+            This feature is in Early Access. Some functionality may be incomplete or change.
+          </div>
           {/* Editor header */}
-          <header className="flex items-center justify-between px-4 pt-3 pb-2">
+          <header className="flex items-center justify-between px-2 pt-2 pb-2">
             <div className="flex items-center gap-1.5">
               {/* Collapse/Expand chat button */}
-              <Button 
-                variant="ghost" 
-                size="icon"
-                onClick={() => setIsChatCollapsed(!isChatCollapsed)}
-                className="size-8"
-              >
-                {isChatCollapsed ? (
-                  <IconChevronDoubleRight size={16} />
-                ) : (
-                  <IconChevronDoubleLeft size={16} />
-                )}
-              </Button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="icon"
+                    onClick={() => setIsChatCollapsed(!isChatCollapsed)}
+                    className="size-8"
+                  >
+                    {isChatCollapsed ? (
+                      <IconChevronDoubleRight size={16} />
+                    ) : (
+                      <IconChevronDoubleLeft size={16} />
+                    )}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">
+                  {isChatCollapsed ? "Show thread" : "Hide thread"}
+                </TooltipContent>
+              </Tooltip>
               {/* Word document icon */}
               <div className="flex size-[20px] shrink-0 items-center justify-center rounded-[4px] bg-[rgba(21,93,252,0.06)] mr-[-2px]">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -982,10 +993,10 @@ export default function Editor() {
                     <div ref={setToolbarItemRef("zoom")} className={cn("shrink-0", hiddenItemIds.has("zoom") && "hidden")}>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <button className="flex h-8 w-[62px] items-center justify-between rounded-lg hover:bg-black/5 active:bg-black/10 data-[state=open]:bg-black/10 transition-all pl-2 pr-1.5 cursor-pointer">
-                            <span className="text-sm font-medium">{zoomLevel}%</span>
-                            <IconChevronDownSmall size={12} className="text-muted-foreground" />
-                          </button>
+                          <Button variant="tertiary" className="w-[62px] justify-between gap-0.5 pl-2 pr-1.5 data-[state=open]:bg-black/10">
+                            <span>{zoomLevel}%</span>
+                            <IconChevronDownSmall size={12} className="size-3 text-muted-foreground" />
+                          </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" className="min-w-[70px]">
                           {[50, 75, 90, 100, 125, 150, 200].map((zoom) => (
@@ -1014,7 +1025,7 @@ export default function Editor() {
                         <DropdownMenuTrigger asChild>
                           <Button variant="tertiary" className="w-[160px] justify-between gap-0.5 pl-2 pr-1.5 data-[state=open]:bg-black/10">
                             <span className="flex-1 truncate text-left">{selectedFont}</span>
-                            <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                            <IconChevronDownSmall size={12} className="size-3 text-muted-foreground" />
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" className="w-[200px]">
@@ -1041,7 +1052,7 @@ export default function Editor() {
                     </div>
 
                     {/* Font size input */}
-                    <div ref={setToolbarItemRef("fontSize")} className={cn("flex h-8 w-[54px] items-center rounded-lg hover:bg-black/5 active:bg-black/10 transition-all shrink-0", hiddenItemIds.has("fontSize") && "hidden")}>
+                    <div ref={setToolbarItemRef("fontSize")} className={cn("flex h-8 items-center shrink-0 rounded-lg hover:bg-black/[0.04] transition-colors", hiddenItemIds.has("fontSize") && "hidden")}>
                       {isEditingFontSize ? (
                         <input
                           ref={fontSizeInputRef}
@@ -1070,7 +1081,7 @@ export default function Editor() {
                         />
                       ) : (
                         <button 
-                          className="h-8 w-[34px] pl-2 text-sm font-medium cursor-text text-left"
+                          className="h-8 w-[34px] pl-2 text-sm font-medium cursor-text text-left rounded-l-lg hover:bg-black/[0.06] transition-colors"
                           onClick={() => setIsEditingFontSize(true)}
                         >
                           {fontSize}
@@ -1078,7 +1089,7 @@ export default function Editor() {
                       )}
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <button className="h-8 w-[20px] flex items-center justify-center cursor-pointer hover:bg-black/5 rounded-r-lg">
+                          <button className="h-8 w-6 flex items-center justify-center cursor-pointer hover:bg-black/[0.06] rounded-r-lg transition-colors">
                             <IconChevronDownSmall size={12} className="text-muted-foreground" />
                           </button>
                         </DropdownMenuTrigger>
@@ -1183,7 +1194,7 @@ export default function Editor() {
                         <DropdownMenuTrigger asChild>
                           <Button variant="tertiary" className="w-12 justify-between pl-2 pr-1.5 data-[state=open]:bg-black/10">
                             <div className="size-3.5 rounded-full" style={{ backgroundColor: selectedColor }} />
-                            <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                            <IconChevronDownSmall size={12} className="size-3 text-muted-foreground" />
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" className="w-[180px]">
@@ -1259,16 +1270,16 @@ export default function Editor() {
                     <div ref={setToolbarItemRef("bulletList")} className={cn("shrink-0", hiddenItemIds.has("bulletList") && "hidden")}>
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <div className={`flex h-8 w-12 items-center rounded-lg transition-all ${isBulletList ? "bg-black/10" : "hover:bg-black/5 active:bg-black/10"}`}>
+                          <div className={`group flex h-8 items-center rounded-lg transition-colors ${isBulletList ? "bg-black/10" : "hover:bg-black/[0.04]"}`}>
                             <button
                               onClick={handleBulletList}
-                              className="flex h-8 w-[28px] items-center justify-center"
+                              className={`flex h-8 w-8 items-center justify-center rounded-l-lg transition-colors ${isBulletList ? "" : "hover:bg-black/[0.06]"}`}
                             >
                               <IconListBullets size={16} />
                             </button>
                             <DropdownMenu open={bulletDropdownOpen} onOpenChange={setBulletDropdownOpen}>
                               <DropdownMenuTrigger asChild>
-                                <button className="flex h-8 w-[20px] items-center justify-center cursor-pointer hover:bg-black/5 rounded-r-lg">
+                                <button className={`flex h-8 w-6 items-center justify-center cursor-pointer rounded-r-lg transition-colors ${isBulletList ? "" : "hover:bg-black/[0.06]"}`}>
                                   <IconChevronDownSmall size={12} className="text-muted-foreground" />
                                 </button>
                               </DropdownMenuTrigger>
@@ -1319,16 +1330,16 @@ export default function Editor() {
                     <div ref={setToolbarItemRef("orderedList")} className={cn("shrink-0", hiddenItemIds.has("orderedList") && "hidden")}>
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <div className={`flex h-8 w-12 items-center rounded-lg transition-all ${isOrderedList ? "bg-black/10" : "hover:bg-black/5 active:bg-black/10"}`}>
+                          <div className={`group flex h-8 items-center rounded-lg transition-colors ${isOrderedList ? "bg-black/10" : "hover:bg-black/[0.04]"}`}>
                             <button
                               onClick={handleOrderedList}
-                              className="flex h-8 w-[28px] items-center justify-center"
+                              className={`flex h-8 w-8 items-center justify-center rounded-l-lg transition-colors ${isOrderedList ? "" : "hover:bg-black/[0.06]"}`}
                             >
                               <IconNumberedList size={16} />
                             </button>
                             <DropdownMenu open={orderedDropdownOpen} onOpenChange={setOrderedDropdownOpen}>
                               <DropdownMenuTrigger asChild>
-                                <button className="flex h-8 w-[20px] items-center justify-center cursor-pointer hover:bg-black/5 rounded-r-lg">
+                                <button className={`flex h-8 w-6 items-center justify-center cursor-pointer rounded-r-lg transition-colors ${isOrderedList ? "" : "hover:bg-black/[0.06]"}`}>
                                   <IconChevronDownSmall size={12} className="text-muted-foreground" />
                                 </button>
                               </DropdownMenuTrigger>
@@ -1585,7 +1596,7 @@ export default function Editor() {
                         <DropdownMenuTrigger asChild>
                           <Button variant="tertiary" className="w-[100px] justify-between gap-0.5 pl-2 pr-1.5 data-[state=open]:bg-black/10">
                             <span className="flex-1 truncate text-left">{textStyle}</span>
-                            <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                            <IconChevronDownSmall size={12} className="size-3 text-muted-foreground" />
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" className="w-[180px]">
@@ -1697,7 +1708,7 @@ export default function Editor() {
                       <Button variant="tertiary" className="gap-1.5 pl-2 pr-1.5">
                         <IconPageAdd size={16} />
                         <span>Break</span>
-                        <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                        <IconChevronDownSmall size={12} className="size-3 text-muted-foreground" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="w-[280px]">
@@ -1726,7 +1737,7 @@ export default function Editor() {
                       <Button variant="tertiary" className="gap-1.5 pl-2 pr-1.5">
                         <IconLayoutWindow size={16} />
                         <span>Table</span>
-                        <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                        <IconChevronDownSmall size={12} className="size-3 text-muted-foreground" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="p-2.5">
@@ -1818,7 +1829,7 @@ export default function Editor() {
                       <Button variant="tertiary" className="gap-1.5 pl-2 pr-1.5 data-[state=open]:bg-black/10">
                         <IconRuler size={16} />
                         <span>Margins</span>
-                        <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                        <IconChevronDownSmall size={12} className="size-3 text-muted-foreground" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="w-[200px]">
@@ -1853,7 +1864,7 @@ export default function Editor() {
                       <Button variant="tertiary" className="gap-1.5 pl-2 pr-1.5 data-[state=open]:bg-black/10">
                         <IconLayoutColumn size={16} />
                         <span>Columns</span>
-                        <IconChevronDownSmall size={12} className="text-muted-foreground" />
+                        <IconChevronDownSmall size={12} className="size-3 text-muted-foreground" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="w-[160px]">
