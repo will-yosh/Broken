@@ -61,7 +61,6 @@ import { IconLayoutColumn } from "@central-icons-react/round-outlined-radius-2-s
 import { IconChevronLeftSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronLeftSmall";
 import { IconChevronRightSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronRightSmall";
 import { IconCrossSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCrossSmall";
-import { IconExclamationCircle } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconExclamationCircle";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -930,17 +929,6 @@ export default function Editor() {
                   Layout
                 </button>
               </div>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <IconExclamationCircle size={14} />
-                    Editing Word files is currently in Early Access
-                  </span>
-                </TooltipTrigger>
-                <TooltipContent>
-                  Some features may not work as expected while in Early Access
-                </TooltipContent>
-              </Tooltip>
             </div>
 
             {/* Formatting toolbar */}
