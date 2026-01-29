@@ -129,11 +129,11 @@ const initialContent = `
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE II: TERM OF LEASE</h2>
 
-<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">The term of this Lease shall be for a period of twenty-four (24) months, commencing on February 1, 2026, and terminating on January 31, 2028, unless sooner terminated or extended pursuant to the terms hereof. <span data-suggestion="1" style="color: #DC2626; text-decoration: line-through;">This period has been calculated to encompass exactly two (2) complete shedding seasons per year, totaling four (4) major shedding events, also known as "Fur Explosions" or "The Fluffening."</span><span data-suggestion="1" style="color: #083AA6;"> This two-year term allows for a comfortable settling-in period.</span></p>
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">The term of this Lease shall be for a period of twenty-four (24) months, commencing on February 1, 2026, and terminating on January 31, 2028, unless sooner terminated or extended pursuant to the terms hereof. <span data-suggestion="1" data-suggestion-type="deletion">This period has been calculated to encompass exactly two (2) complete shedding seasons per year, totaling four (4) major shedding events, also known as "Fur Explosions" or "The Fluffening."</span><span data-suggestion="1" data-suggestion-type="addition"> This two-year term allows for a comfortable settling-in period.</span></p>
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE III: RENT AND PAYMENT</h2>
 
-<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant agrees to pay Landlord monthly rent in the amount of two thousand three hundred dollars ($2,300.00), payable in advance on the first day of each calendar month. Payment may be rendered in U.S. currency<span data-suggestion="2" style="color: #DC2626; text-decoration: line-through;">, certified check, or the equivalent value in premium bacon treats (market rate applies, minimum quality grade: applewood smoked)</span><span data-suggestion="2" style="color: #083AA6;"> or certified check. We're flexible and happy to discuss alternative payment arrangements if needed</span>.</p>
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant agrees to pay Landlord monthly rent in the amount of two thousand three hundred dollars ($2,300.00), payable in advance on the first day of each calendar month. Payment may be rendered in U.S. currency<span data-suggestion="2" data-suggestion-type="deletion">, certified check, or the equivalent value in premium bacon treats (market rate applies, minimum quality grade: applewood smoked)</span><span data-suggestion="2" data-suggestion-type="addition"> or certified check. We're flexible and happy to discuss alternative payment arrangements if needed</span>.</p>
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE IV: FUR MANAGEMENT AND SHEDDING RESPONSIBILITIES</h2>
 
@@ -147,7 +147,7 @@ const initialContent = `
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE V: NOISE AND HOWLING PROVISIONS</h2>
 
-<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant acknowledges that the Premises are located within a residential building and agrees to limit excessive howling, awoo-ing, and dramatic vocalizations to the hours between <span data-suggestion="3" style="color: #DC2626; text-decoration: line-through;">8:00 AM and 9:00 PM</span><span data-suggestion="3" style="color: #083AA6;">9:00 AM and 8:00 PM on weekdays, and 10:00 AM to 9:00 PM on weekends</span>, except in cases of emergency (including but not limited to: mail carrier sightings, squirrel invasions, or the sound of treat bags opening anywhere within a three-block radius).</p>
+<p style="font-size: 11px; line-height: 1.6; margin-bottom: 16px;">Tenant acknowledges that the Premises are located within a residential building and agrees to limit excessive howling, awoo-ing, and dramatic vocalizations to the hours between <span data-suggestion="3" data-suggestion-type="deletion">8:00 AM and 9:00 PM</span><span data-suggestion="3" data-suggestion-type="addition">9:00 AM and 8:00 PM on weekdays, and 10:00 AM to 9:00 PM on weekends</span>, except in cases of emergency (including but not limited to: mail carrier sightings, squirrel invasions, or the sound of treat bags opening anywhere within a three-block radius).</p>
 
 <h2 style="font-size: 14px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;">ARTICLE VI: MISCELLANEOUS PROVISIONS</h2>
 
@@ -234,8 +234,8 @@ export default function Editor() {
       const doc = parser.parseFromString(prev, 'text/html');
       
       // Find all elements with this suggestion id
-      const deletions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][style*="line-through"]`);
-      const additions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][style*="color: #083AA6"]`);
+      const deletions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][data-suggestion-type="deletion"]`);
+      const additions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][data-suggestion-type="addition"]`);
       
       // Remove deletions
       deletions.forEach(el => el.remove());
@@ -270,8 +270,8 @@ export default function Editor() {
       const doc = parser.parseFromString(prev, 'text/html');
       
       // Find all elements with this suggestion id
-      const deletions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][style*="line-through"]`);
-      const additions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][style*="color: #083AA6"]`);
+      const deletions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][data-suggestion-type="deletion"]`);
+      const additions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][data-suggestion-type="addition"]`);
       
       // Remove additions (the blue suggested text)
       additions.forEach(el => el.remove());
@@ -2039,17 +2039,51 @@ export default function Editor() {
             >
               <style>
                 {`
-                  [data-suggestion][style*="color: #083AA6"] {
-                    text-decoration: underline;
+                  /* Grammarly-style suggestion highlighting */
+                  /* Default state: background only */
+                  [data-suggestion-type="addition"] {
+                    background-color: var(--blue-bg);
+                    color: var(--blue-fg);
+                    box-decoration-break: clone;
+                    -webkit-box-decoration-break: clone;
+                    transition: border-color 0.15s ease;
+                  }
+                  [data-suggestion-type="deletion"] {
+                    background-color: var(--danger-bg);
+                    text-decoration: line-through;
+                    text-decoration-color: var(--danger-fg);
+                    color: var(--danger-fg);
+                    box-decoration-break: clone;
+                    -webkit-box-decoration-break: clone;
+                    transition: border-color 0.15s ease;
+                  }
+                  /* Hover state: add underline */
+                  [data-suggestion-type="addition"]:hover {
+                    border-bottom: 2px solid var(--blue-fg);
+                  }
+                  [data-suggestion-type="deletion"]:hover {
+                    border-bottom: 2px solid var(--danger-fg);
+                  }
+                  /* When hovering on deletion, also highlight sibling addition */
+                  [data-suggestion-type="deletion"]:hover + [data-suggestion-type="addition"] {
+                    border-bottom: 2px solid var(--blue-fg);
+                  }
+                  /* When hovering on addition, use :has() to highlight preceding deletion (modern browsers) */
+                  [data-suggestion-type="deletion"]:has(+ [data-suggestion-type="addition"]:hover) {
+                    border-bottom: 2px solid var(--danger-fg);
                   }
                 `}
                 {isReviewMode && suggestions[currentSuggestionIndex] ? `
-                  [data-suggestion="${suggestions[currentSuggestionIndex].id}"] {
+                  /* Selected state: background + border */
+                  [data-suggestion="${suggestions[currentSuggestionIndex].id}"][data-suggestion-type="addition"],
+                  [data-suggestion="${suggestions[currentSuggestionIndex].id}"][data-suggestion-type="addition"]:hover {
                     background-color: var(--blue-bg);
-                    box-decoration-break: clone;
-                    border-radius: 2px;
-                    padding: 1px 2px;
-                    margin: -1px -2px;
+                    border-bottom: 2px solid var(--blue-fg);
+                  }
+                  [data-suggestion="${suggestions[currentSuggestionIndex].id}"][data-suggestion-type="deletion"],
+                  [data-suggestion="${suggestions[currentSuggestionIndex].id}"][data-suggestion-type="deletion"]:hover {
+                    background-color: var(--danger-bg);
+                    border-bottom: 2px solid var(--danger-fg);
                   }
                 ` : ''}
               </style>
