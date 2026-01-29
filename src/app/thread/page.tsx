@@ -208,6 +208,7 @@ export default function Editor() {
     { id: 3, description: "Clarify noise provision hours" },
   ]);
   const [hiddenItemIds, setHiddenItemIds] = useState<Set<string>>(new Set());
+  const [processingAction, setProcessingAction] = useState<"accept" | "reject" | null>(null);
   const [chatQuery, setChatQuery] = useState("");
   const [chatQueryFiles, setChatQueryFiles] = useState<{ id: string; name: string; type: "docx" | "xlsx" | "pdf"; size: string }[]>([]);
 
@@ -241,6 +242,42 @@ export default function Editor() {
       
       // Keep additions but remove the styling and data attribute
       additions.forEach(el => {
+        const text = el.textContent;
+        const textNode = doc.createTextNode(text || '');
+        el.parentNode?.replaceChild(textNode, el);
+      });
+      
+      return doc.body.innerHTML;
+    });
+    
+    // Remove the suggestion from the list
+    setSuggestions(prev => prev.filter(s => s.id !== suggestionId));
+    
+    // Navigate to next suggestion or close review mode
+    setNavigationDirection("right");
+    if (suggestions.length <= 1) {
+      setIsReviewMode(false);
+    } else if (currentSuggestionIndex >= suggestions.length - 1) {
+      setCurrentSuggestionIndex(Math.max(0, suggestions.length - 2));
+    }
+  };
+
+  // Reject a suggestion - remove additions and keep deletions as normal text
+  const rejectSuggestion = (suggestionId: number) => {
+    setDocumentContent(prev => {
+      // Create a temporary div to parse and manipulate the HTML
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(prev, 'text/html');
+      
+      // Find all elements with this suggestion id
+      const deletions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][style*="line-through"]`);
+      const additions = doc.querySelectorAll(`[data-suggestion="${suggestionId}"][style*="color: #083AA6"]`);
+      
+      // Remove additions (the blue suggested text)
+      additions.forEach(el => el.remove());
+      
+      // Keep deletions but remove the styling and data attribute (restore original text)
+      deletions.forEach(el => {
         const text = el.textContent;
         const textNode = doc.createTextNode(text || '');
         el.parentNode?.replaceChild(textNode, el);
@@ -2138,16 +2175,23 @@ export default function Editor() {
                 {/* Title */}
                 <div className="flex-1 pl-2.5 pr-2 min-w-0 overflow-hidden">
                   <AnimatePresence mode="wait" initial={false}>
-                    <motion.p
+                    <motion.button
                       key={suggestions[currentSuggestionIndex]?.id}
                       initial={{ opacity: 0, x: navigationDirection === "right" ? 12 : -12 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: navigationDirection === "right" ? -12 : 12 }}
                       transition={{ duration: 0.08, ease: "easeOut" }}
-                      className="text-sm text-[#f7f6f4] truncate"
+                      className="text-sm text-[#f7f6f4] truncate max-w-full text-left px-2 py-1 rounded hover:bg-white/[0.08] transition-colors"
+                      onClick={() => {
+                        const suggestionId = suggestions[currentSuggestionIndex]?.id;
+                        const element = document.querySelector(`[data-suggestion="${suggestionId}"]`);
+                        if (element) {
+                          element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                      }}
                     >
                       {suggestions[currentSuggestionIndex]?.description}
-                    </motion.p>
+                    </motion.button>
                   </AnimatePresence>
                 </div>
               </div>
@@ -2158,28 +2202,54 @@ export default function Editor() {
                   <Button 
                     variant="outline" 
                     size="sm"
-                    className="bg-transparent border-[#33312c] text-[#f7f6f4] hover:bg-white/[0.08] hover:border-[#33312c] hover:text-[#f7f6f4] active:bg-white/[0.04]"
+                    className="bg-transparent border-[#33312c] text-[#f7f6f4] hover:bg-white/[0.08] hover:border-[#33312c] hover:text-[#f7f6f4] active:bg-white/[0.04] w-[52px] rounded-sm"
+                    disabled={processingAction !== null}
                     onClick={() => {
-                      // Handle reject
-                      if (currentSuggestionIndex < suggestions.length - 1) {
-                        setCurrentSuggestionIndex(prev => prev + 1);
-                      }
+                      if (processingAction !== null) return;
+                      setProcessingAction("reject");
+                      setTimeout(() => {
+                        const suggestionId = suggestions[currentSuggestionIndex]?.id;
+                        if (suggestionId) {
+                          rejectSuggestion(suggestionId);
+                        }
+                        setProcessingAction(null);
+                      }, 1000);
                     }}
                   >
-                    Reject
+                    {processingAction === "reject" ? (
+                      <svg className="animate-spin size-3" viewBox="0 0 24 24" fill="none">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                      </svg>
+                    ) : (
+                      "Reject"
+                    )}
                   </Button>
                   <Button 
                     variant="outline"
                     size="sm"
-                    className="bg-[#f7f6f4] border-[#f7f6f4] text-[#1a1917] hover:bg-[#e8e7e5] hover:text-[#1a1917] active:bg-[#dddcda]"
+                    className="bg-[#f7f6f4] border-[#f7f6f4] text-[#1a1917] hover:bg-[#e8e7e5] hover:text-[#1a1917] active:bg-[#dddcda] w-[56px] rounded-sm"
+                    disabled={processingAction !== null}
                     onClick={() => {
-                      const suggestionId = suggestions[currentSuggestionIndex]?.id;
-                      if (suggestionId) {
-                        acceptSuggestion(suggestionId);
-                      }
+                      if (processingAction !== null) return;
+                      setProcessingAction("accept");
+                      setTimeout(() => {
+                        const suggestionId = suggestions[currentSuggestionIndex]?.id;
+                        if (suggestionId) {
+                          acceptSuggestion(suggestionId);
+                        }
+                        setProcessingAction(null);
+                      }, 1000);
                     }}
                   >
-                    Accept
+                    {processingAction === "accept" ? (
+                      <svg className="animate-spin size-3" viewBox="0 0 24 24" fill="none">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                      </svg>
+                    ) : (
+                      "Accept"
+                    )}
                   </Button>
                 </div>
                 <Button 
