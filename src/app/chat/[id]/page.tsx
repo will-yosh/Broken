@@ -121,7 +121,7 @@ export default function ChatThread() {
     <TooltipProvider delayDuration={300}>
       <div className="flex h-screen overflow-hidden bg-accent">
         {/* Sidebar */}
-        <aside className="flex w-[68px] shrink-0 flex-col items-center justify-between py-2.5">
+        <aside className="mx-1 flex w-[68px] shrink-0 flex-col items-center justify-between py-2.5">
           <div className="flex flex-col items-center gap-4">
             {/* Logo */}
             <div className="flex h-[56px] items-center justify-center">
@@ -135,7 +135,7 @@ export default function ChatThread() {
               <TooltipTrigger asChild>
                 <button 
                   onClick={() => router.push("/")}
-                  className="flex size-9 items-center justify-center rounded-md border border-border bg-background hover:bg-black/5"
+                  className="flex size-9 items-center justify-center rounded-sm border border-border bg-background hover:bg-black/5"
                 >
                   <IconPlusLarge size={16} />
                 </button>
@@ -149,24 +149,24 @@ export default function ChatThread() {
                 <TooltipTrigger asChild>
                   <button 
                     onClick={() => router.push("/")}
-                    className="flex size-9 items-center justify-center rounded-md bg-[var(--neutral-200)]"
+                    className="flex size-9 items-center justify-center rounded-sm bg-[var(--neutral-200)]"
                   >
                     <IconHomeOpen size={16} />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">Home</TooltipContent>
               </Tooltip>
-              <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-                <IconSquareCursor size={16} className="text-muted-foreground" />
+              <button className="flex size-9 items-center justify-center rounded-sm hover:bg-black/10">
+                <IconFolder1 size={16} className="text-foreground" />
               </button>
-              <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-                <IconClock size={16} className="text-muted-foreground" />
+              <button className="flex size-9 items-center justify-center rounded-sm hover:bg-black/10">
+                <IconSquareCursor size={16} className="text-foreground" />
               </button>
-              <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-                <IconFolder1 size={16} className="text-muted-foreground" />
+              <button className="flex size-9 items-center justify-center rounded-sm hover:bg-black/10">
+                <IconClock size={16} className="text-foreground" />
               </button>
-              <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-                <IconLibrary size={16} className="text-muted-foreground" />
+              <button className="flex size-9 items-center justify-center rounded-sm hover:bg-black/10">
+                <IconLibrary size={16} className="text-foreground" />
               </button>
             </nav>
           </div>
@@ -175,16 +175,16 @@ export default function ChatThread() {
           <div className="flex flex-col items-center gap-1">
             <Tooltip>
               <TooltipTrigger asChild>
-                <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-                  <IconSettingsSliderHor size={16} className="text-muted-foreground" />
+                <button className="flex size-9 items-center justify-center rounded-sm hover:bg-black/10">
+                  <IconSettingsSliderHor size={16} className="text-foreground" />
                 </button>
               </TooltipTrigger>
               <TooltipContent side="right">Settings</TooltipContent>
             </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
-                <button className="flex size-9 items-center justify-center rounded-md hover:bg-black/10">
-                  <IconCircleQuestionmark size={16} className="text-muted-foreground" />
+                <button className="flex size-9 items-center justify-center rounded-sm hover:bg-black/10">
+                  <IconCircleQuestionmark size={16} className="text-foreground" />
                 </button>
               </TooltipTrigger>
               <TooltipContent side="right">Help</TooltipContent>
