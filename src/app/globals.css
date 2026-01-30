@@ -261,11 +261,3 @@
   }
 }
 
-/* TipTap Editor List Styles */
-.ProseMirror ul {
-  list-style-type: var(--bullet-style, disc);
-}
-
-.ProseMirror ol {
-  list-style-type: var(--ordered-style, decimal);
-}

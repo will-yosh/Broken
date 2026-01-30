@@ -104,22 +104,16 @@ export default function Home() {
 
   const handleSubmit = () => {
     if (hasContent || attachedFiles.length > 0) {
-      // Store query data in sessionStorage for the chat/editor page
+      // Store query data in sessionStorage for the chat page
       const chatData = {
         query: inputValue,
         files: attachedFiles,
       };
       sessionStorage.setItem('chatData', JSON.stringify(chatData));
       
-      // Check if Residential Lease Agreement is attached - route to full editor
-      const hasResidentialLease = attachedFiles.some(f => f.name.includes("Residential Lease"));
-      if (hasResidentialLease) {
-        router.push("/thread");
-      } else {
-        // Navigate to chat thread with unique ID
-        const threadId = Date.now().toString(36);
-        router.push(`/chat/${threadId}`);
-      }
+      // Navigate to chat thread with unique ID
+      const threadId = Date.now().toString(36);
+      router.push(`/chat/${threadId}`);
     }
   };
 

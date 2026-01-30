@@ -15,24 +15,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Text Editor Prototype",
-  description: "Prototype of Word Editor UI",
+  title: "Chat",
+  description: "AI-powered chat assistant",
   openGraph: {
-    title: "Text Editor Prototype",
-    description: "Prototype of Word Editor UI",
+    title: "Chat",
+    description: "AI-powered chat assistant",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Prototype",
+        alt: "Chat",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Text Editor Prototype",
-    description: "Prototype of Word Editor UI",
+    title: "Chat",
+    description: "AI-powered chat assistant",
     images: ["/og-image.png"],
   },
 };
