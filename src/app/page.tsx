@@ -151,7 +151,7 @@ export default function Home() {
     <TooltipProvider delayDuration={300}>
       <div className="flex h-screen overflow-hidden bg-accent">
         {/* Sidebar */}
-        <aside className="mx-1 flex w-[68px] shrink-0 flex-col items-center justify-between py-2.5">
+        <aside className="ml-1 flex w-[52px] shrink-0 flex-col items-center justify-between py-2.5">
           <div className="flex flex-col items-center gap-4">
             {/* Logo */}
             <div className="flex h-[56px] items-center justify-center">
