@@ -10,6 +10,7 @@ import { IconSettingsSliderHor } from "@central-icons-react/round-outlined-radiu
 import { IconMicrophone } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconMicrophone";
 import { IconArrowRight } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconArrowRight";
 import { IconHomeOpen } from "@central-icons-react/round-filled-radius-2-stroke-2/IconHomeOpen";
+import { IconSquareBehindSquare1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconSquareBehindSquare1";
 import { IconFolder1 } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconFolder1";
 import { IconCircleQuestionmark } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCircleQuestionmark";
 import { IconPlusLarge } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconPlusLarge";
@@ -17,9 +18,13 @@ import { IconSquareCursor } from "@central-icons-react/round-outlined-radius-2-s
 import { IconLibrary } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconLibrary";
 import { IconClock } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconClock";
 import { IconChevronDownSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconChevronDownSmall";
+import { IconSidebarSimpleLeftWide } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconSidebarSimpleLeftWide";
+import { IconSidebarSimpleRightWide } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconSidebarSimpleRightWide";
 import { IconArrowOutOfBox } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconArrowOutOfBox";
 import { IconFolderPaper } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconFolderPaper";
 import { IconCrossSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCrossSmall";
+
+const SIDEBAR_STORAGE_KEY = "ui-playground-sidebar-open";
 
 // File type for attached files
 interface AttachedFile {
@@ -72,6 +77,19 @@ export default function Home() {
   const [attachedFiles, setAttachedFiles] = useState<AttachedFile[]>([]);
   const [placeholderText, setPlaceholderText] = useState(defaultPlaceholder);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  useEffect(() => {
+    const stored = typeof window !== "undefined" && localStorage.getItem(SIDEBAR_STORAGE_KEY);
+    if (stored !== null) setIsSidebarOpen(stored === "true");
+  }, []);
+  const toggleSidebar = () => {
+    setIsSidebarOpen((prev) => {
+      const next = !prev;
+      if (typeof window !== "undefined") localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next));
+      return next;
+    });
+  };
 
   const hasContent = inputValue.trim().length > 0 || attachedFiles.length > 0;
 
@@ -144,67 +162,162 @@ export default function Home() {
   return (
     <TooltipProvider delayDuration={300}>
       <div className="flex h-screen overflow-hidden bg-accent">
-        {/* Sidebar */}
-        <aside className="ml-1 flex w-[52px] shrink-0 flex-col items-center justify-between py-2.5">
-          <div className="flex flex-col items-center gap-4">
-            {/* Logo */}
-            <div className="flex h-[56px] items-center justify-center">
-              <div className="flex size-5 items-center justify-center rounded bg-foreground text-[8px] font-bold text-background">
-                WL
-              </div>
+        {/* Sidebar - expandable/collapsible */}
+        <aside
+          className={cn(
+            "ml-1 flex shrink-0 flex-col justify-between py-2.5 transition-[width] duration-200 ease-out",
+            isSidebarOpen ? "w-[220px] items-stretch px-2" : "w-[52px] items-center"
+          )}
+        >
+          <div className={cn("flex flex-col gap-4", isSidebarOpen ? "w-full" : "items-center")}>
+            {/* Top: logo + toggle (expanded) or toggle only (collapsed) */}
+            <div className="flex h-[56px] items-center justify-between gap-2">
+              {isSidebarOpen ? (
+                <>
+                  <div className="flex min-w-0 flex-1 items-center gap-2">
+                    <img
+                      src="/wl-logo.png"
+                      alt="WL"
+                      className="size-5 shrink-0 rounded object-cover"
+                      width={20}
+                      height={20}
+                    />
+                    <span className="truncate text-sm font-medium">Harvey</span>
+                  </div>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        onClick={toggleSidebar}
+                        className="flex size-9 shrink-0 items-center justify-center rounded-md hover:bg-black/10"
+                        aria-label="Collapse sidebar"
+                      >
+                        <IconSidebarSimpleLeftWide size={16} className="text-foreground" />
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent side="right" className="flex h-8 items-center py-0">
+                      Collapse sidebar
+                    </TooltipContent>
+                  </Tooltip>
+                </>
+              ) : (
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      onClick={toggleSidebar}
+                      className="flex size-9 items-center justify-center rounded-md hover:bg-black/10"
+                      aria-label="Expand sidebar"
+                    >
+                      <IconSidebarSimpleRightWide size={16} className="text-foreground" />
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent side="right" className="flex h-8 items-center py-0">
+                    Expand sidebar
+                  </TooltipContent>
+                </Tooltip>
+              )}
             </div>
 
             {/* Create button */}
             <Tooltip>
               <TooltipTrigger asChild>
-                <button className="flex size-9 items-center justify-center rounded-sm border border-border bg-background hover:bg-black/5">
+                <button
+                  className={cn(
+                    "flex rounded-sm border border-border bg-background hover:bg-black/5",
+                    isSidebarOpen ? "h-9 w-full items-center justify-center gap-2 px-3" : "size-9 items-center justify-center"
+                  )}
+                >
                   <IconPlusLarge size={16} />
+                  {isSidebarOpen && <span className="text-sm font-medium">Create</span>}
                 </button>
               </TooltipTrigger>
               <TooltipContent side="right">New thread</TooltipContent>
             </Tooltip>
 
             {/* Navigation */}
-            <nav className="flex flex-col items-center">
+            <nav className={cn("flex flex-col", isSidebarOpen ? "w-full gap-0.5" : "items-center")}>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button 
-                    onClick={() => router.push('/')}
-                    className="flex size-9 items-center justify-center rounded-sm bg-[var(--neutral-200)]"
+                  <button
+                    onClick={() => router.push("/")}
+                    className={cn(
+                      "flex items-center rounded-sm",
+                      isSidebarOpen
+                        ? "h-8 w-full gap-2.5 px-2.5 bg-[var(--neutral-200)]"
+                        : "size-9 justify-center bg-[var(--neutral-200)]"
+                    )}
                   >
                     <IconHomeOpen size={16} />
+                    {isSidebarOpen && <span className="text-sm">Assistant</span>}
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">Home</TooltipContent>
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button className="flex size-9 items-center justify-center rounded-sm hover:bg-black/10">
-                    <IconFolder1 size={16} className="text-foreground" />
+                  <button
+                    className={cn(
+                      "flex items-center rounded-sm hover:bg-black/10",
+                      isSidebarOpen ? "h-8 w-full gap-2.5 px-2.5" : "size-9 justify-center"
+                    )}
+                  >
+                    <IconSquareBehindSquare1 size={16} className="text-foreground shrink-0" />
+                    {isSidebarOpen && <span className="text-sm">Spaces</span>}
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="right">Spaces</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    className={cn(
+                      "flex items-center rounded-sm hover:bg-black/10",
+                      isSidebarOpen ? "h-8 w-full gap-2.5 px-2.5" : "size-9 justify-center"
+                    )}
+                  >
+                    <IconFolder1 size={16} className="text-foreground shrink-0" />
+                    {isSidebarOpen && <span className="text-sm">Vault</span>}
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">Vault</TooltipContent>
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button className="flex size-9 items-center justify-center rounded-sm hover:bg-black/10">
-                    <IconSquareCursor size={16} className="text-foreground" />
+                  <button
+                    className={cn(
+                      "flex items-center rounded-sm hover:bg-black/10",
+                      isSidebarOpen ? "h-8 w-full gap-2.5 px-2.5" : "size-9 justify-center"
+                    )}
+                  >
+                    <IconSquareCursor size={16} className="text-foreground shrink-0" />
+                    {isSidebarOpen && <span className="text-sm">Workflows</span>}
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">Workflows</TooltipContent>
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button className="flex size-9 items-center justify-center rounded-sm hover:bg-black/10">
-                    <IconClock size={16} className="text-foreground" />
+                  <button
+                    className={cn(
+                      "flex items-center rounded-sm hover:bg-black/10",
+                      isSidebarOpen ? "h-8 w-full gap-2.5 px-2.5" : "size-9 justify-center"
+                    )}
+                  >
+                    <IconClock size={16} className="text-foreground shrink-0" />
+                    {isSidebarOpen && <span className="text-sm">History</span>}
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">History</TooltipContent>
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button className="flex size-9 items-center justify-center rounded-sm hover:bg-black/10">
-                    <IconLibrary size={16} className="text-foreground" />
+                  <button
+                    className={cn(
+                      "flex items-center rounded-sm hover:bg-black/10",
+                      isSidebarOpen ? "h-8 w-full gap-2.5 px-2.5" : "size-9 justify-center"
+                    )}
+                  >
+                    <IconLibrary size={16} className="text-foreground shrink-0" />
+                    {isSidebarOpen && <span className="text-sm">Library</span>}
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">Library</TooltipContent>
@@ -213,19 +326,31 @@ export default function Home() {
           </div>
 
           {/* Bottom nav */}
-          <div className="flex flex-col items-center gap-1">
+          <div className={cn("flex flex-col gap-1", !isSidebarOpen && "items-center")}>
             <Tooltip>
               <TooltipTrigger asChild>
-                <button className="flex size-9 items-center justify-center rounded-sm hover:bg-black/10">
-                  <IconSettingsSliderHor size={16} className="text-foreground" />
+                <button
+                  className={cn(
+                    "flex items-center rounded-sm hover:bg-black/10",
+                    isSidebarOpen ? "h-8 w-full gap-2.5 px-2.5" : "size-9 justify-center"
+                  )}
+                >
+                  <IconSettingsSliderHor size={16} className="text-foreground shrink-0" />
+                  {isSidebarOpen && <span className="text-sm">Settings</span>}
                 </button>
               </TooltipTrigger>
               <TooltipContent side="right">Settings</TooltipContent>
             </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
-                <button className="flex size-9 items-center justify-center rounded-sm hover:bg-black/10">
-                  <IconCircleQuestionmark size={16} className="text-foreground" />
+                <button
+                  className={cn(
+                    "flex items-center rounded-sm hover:bg-black/10",
+                    isSidebarOpen ? "h-8 w-full gap-2.5 px-2.5" : "size-9 justify-center"
+                  )}
+                >
+                  <IconCircleQuestionmark size={16} className="text-foreground shrink-0" />
+                  {isSidebarOpen && <span className="text-sm">Help</span>}
                 </button>
               </TooltipTrigger>
               <TooltipContent side="right">Help</TooltipContent>
