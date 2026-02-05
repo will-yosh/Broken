@@ -20,6 +20,20 @@ import { IconChevronDownSmall } from "@central-icons-react/round-outlined-radius
 import { IconArrowOutOfBox } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconArrowOutOfBox";
 import { IconFolderPaper } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconFolderPaper";
 import { IconCrossSmall } from "@central-icons-react/round-outlined-radius-2-stroke-2/IconCrossSmall";
+import { AnimatePresence } from "framer-motion";
+import { SuggestionBar } from "@/components/suggestion-bar";
+
+// Sample suggestions for the demo
+const sampleSuggestions = [
+  {
+    id: "1",
+    title: "Set first paragraph tone to friendly",
+  },
+  {
+    id: "2", 
+    title: "Add transition sentence between sections",
+  },
+];
 
 // File type for attached files
 interface AttachedFile {
@@ -71,6 +85,7 @@ export default function Home() {
   const [isFocused, setIsFocused] = useState(false);
   const [attachedFiles, setAttachedFiles] = useState<AttachedFile[]>([]);
   const [placeholderText, setPlaceholderText] = useState(defaultPlaceholder);
+  const [showSuggestionBar, setShowSuggestionBar] = useState(true);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const hasContent = inputValue.trim().length > 0 || attachedFiles.length > 0;
@@ -235,7 +250,29 @@ export default function Home() {
 
         {/* Main content */}
         <div className="flex min-h-0 flex-1 gap-2.5 py-2.5 pr-2.5 pl-1 overflow-hidden">
-          <div className="flex flex-1 flex-col items-center justify-center rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9]">
+          <div className="relative flex flex-1 flex-col items-center justify-center rounded-lg bg-background shadow-[0px_1px_4px_0px_rgba(0,0,0,0.08),0px_0px_0px_0.5px_#ECEBE9]">
+            {/* Suggestion Bar - floating at bottom */}
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-50">
+              <AnimatePresence>
+                {showSuggestionBar && (
+                  <SuggestionBar
+                    suggestions={sampleSuggestions}
+                    onAccept={(s) => console.log("Accepted:", s)}
+                    onReject={(s) => console.log("Rejected:", s)}
+                    onSeeMore={(s) => console.log("See more:", s)}
+                    onClose={() => setShowSuggestionBar(false)}
+                  />
+                )}
+              </AnimatePresence>
+              {!showSuggestionBar && (
+                <button
+                  onClick={() => setShowSuggestionBar(true)}
+                  className="px-3 py-1.5 bg-foreground text-background text-sm rounded-md hover:opacity-90"
+                >
+                  Show Suggestion Bar
+                </button>
+              )}
+            </div>
             {/* Chat Composer */}
             <div className="w-full max-w-[694px]">
               {/* Matter and Prompts row */}
